@@ -1,5 +1,11 @@
 # BLOCKERS.md — заблокированные треки и темы
 
+## 2026-12-09 — docs/research/ai-factory-benchmark.md (GOAL_EVIDENCE, контекст)
+**Причина:** внешний research-отчёт, на который ссылается GOAL_EVIDENCE.md, не был прислан в этой сессии (ни текстом, ни файлом). Сохранить «полный присланный отчёт» невозможно без самого отчёта; содержимое не выдумывается.
+**Трек:** evidence (контекст)
+**Статус:** открыт
+**Действие:** человеку прислать отчёт целиком → сохранить в docs/research/ai-factory-benchmark.md. Не блокирует треки A–E.
+
 ## 2026-12-09 — живой тест Kaggle (P1.11)
 **Причина:** `kaggle` CLI 2.2.5 отклоняет сохранённые `KAGGLE_USERNAME`/`KAGGLE_KEY`: `Authentication required to call the Kaggle API`. Нужен `KAGGLE_API_TOKEN` (новый формат) или OAuth `kaggle auth login` — это может сделать только человек.
 **Трек:** O/P1.11
