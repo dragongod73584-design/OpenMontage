@@ -57,8 +57,13 @@ brief:
   visual:
     style_playbook: corporate-falls
     render_runtime: hyperframes    # ffmpeg | remotion | hyperframes
+    composition_mode: atelier      # обязательно для corporate-falls
     asset_source: mock             # kaggle (GPU) / mock (тесты) / сток / local
     timeline_spine: true           # таймлайн присутствует на протяжении ролика
+    visual_diversity:              # проверка scripts/visual_diversity_check.py
+      min_types: 4
+      max_share: 0.40
+      types: [diagram, abstract_2d, kinetic_type, comparison, archival]
 
   # --- Аудио ---
   audio:

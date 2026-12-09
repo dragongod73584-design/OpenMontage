@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-09 (сеанс 4) — track/visual: анти-слоп пересборка пилота corporate-falls
+
+### Сделано
+- `composition_mode: atelier` зафиксирован в стиле, пайплайне, шаблоне брифа и docs/NICHE_corporate-falls.md.
+- `scripts/visual_diversity_check.py` (+ `lib/visual_diversity.py`, 11 тестов): квота ≥4 типов, доля ≤40%.
+- Пилот corporate-falls-topic-04 пересобран: 25 авторских сцен, 4 типа подачи (31,2% / 29,1% / 23,2% / 16,4%), переходы fade/slide/wipe/cut чередуются, сцены ≤8 с.
+- Источники архивных кадров проверены; ручной чек-лист отбора описан (source_media_review не классифицирует людей/логотипы).
+- QA: `qa_check.py` pass, `visual_diversity_check.py` pass; publish остаётся awaiting_human.
+- Отчёт: docs/GOAL_VISUAL_REPORT.md.
+
+### Далее
+- Утвердить публикацию пилота (ручной гейт).
+- При желании добавить архивную атмосферную съёмку после ручного отбора кадров.
+
+### Заблокировано
+- нет
+
 ## 2026-12-09 (сеанс 3) — завершение GOAL_FULL (track/P)
 
 ### Сделано

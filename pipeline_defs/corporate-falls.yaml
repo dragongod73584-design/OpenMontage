@@ -3,7 +3,9 @@ version: '2.0'
 description: 'Ниша «Взлёты и падения» (corporate-falls): документальные истории
   о подъёме, пике и падении компаний, брендов и отраслей. База — animated-explainer
   (research -> script -> scene_plan -> assets -> edit -> compose), визуал: плоская
-  2D-анимация, графики, сквозной таймлайн. Язык по умолчанию ru, подготовлен en.'
+  2D-анимация, графики, сквозной таймлайн. Язык по умолчанию ru, подготовлен en.
+  composition_mode: atelier (обязателен для ниши; HyperFrames inherently atelier).
+  Visual diversity quota: ≥4 типов подачи на видео >90s, ни один тип >40%.'
 category: generated
 stability: production
 default_checkpoint_policy: guided
@@ -81,6 +83,8 @@ stages:
   human_approval_default: true
   review_focus:
   - Concept options are genuinely different (structure, hook, audience)
+  - 'Composition mode is atelier for corporate-falls (HyperFrames) and logged in
+    decision_log with category composition_mode'
   - Each concept is grounded in research findings, not generic
   - Production plan reflects actual tool availability from preflight
   - Cost estimate is itemized and honest
@@ -141,12 +145,17 @@ stages:
   human_approval_default: true
   review_focus:
   - Full script duration covered with no gaps
-  - 'Visual variety: no 3+ consecutive scenes of same type'
+  - 'Visual diversity quota: для видео >90s минимум 4 разных типа подачи
+    (diagram, abstract_2d, kinetic_type, comparison, archival); ни один тип не
+    более 40% хронометража'
+  - 'Distinctness review: сцену нельзя спутать с другим выпуском этого канала'
+  - 'No scene runs >8s without a visual focus change; no more than 2 identical
+    transitions in a row'
   - Asset feasibility - every required_asset uses a tool from the production plan
   - Playbook adherence - transitions, colors, pacing rules
   success_criteria:
   - Schema-valid scene_plan with required_assets per scene
-  - At least 3 different scene types used
+  - 'scene_plan.metadata.visual_types classifies every scene; scripts/visual_diversity_check.py passes'
 - name: assets
   skill: pipelines/explainer/asset-director
   required_artifacts_in:
