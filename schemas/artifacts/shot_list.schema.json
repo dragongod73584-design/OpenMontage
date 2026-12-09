@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/shot_list",
+  "title": "Shot List",
+  "description": "Per-phrase visual plan for a business documentary: each beat has a frame idea, camera move, search queries and source hints. Produced by the shot_list stage of the business-documentary pipeline.",
+  "type": "object",
+  "required": ["version", "beats"],
+  "properties": {
+    "version": { "type": "string", "const": "1.0" },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "project_id": { "type": "string" },
+        "real_footage_target": { "type": "number", "minimum": 0, "maximum": 1 },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["beat_id", "phrase", "shot", "shot_size", "camera", "queries", "sources", "visual_type"],
+        "properties": {
+          "beat_id": { "type": "string", "pattern": "^b-[A-Za-z0-9_-]+$" },
+          "phrase": { "type": "string", "minLength": 3 },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "shot": { "type": "string", "minLength": 5, "description": "What we see in the frame." },
+          "shot_size": {
+            "type": "string",
+            "enum": ["wide", "medium", "closeup", "macro", "archival", "graphic"]
+          },
+          "camera": {
+            "type": "string",
+            "enum": ["static", "pan-left", "pan-right", "tilt-up", "tilt-down", "zoom-in", "zoom-out", "handheld", "parallax", "cut-on-beat"]
+          },
+          "queries": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 2 },
+            "minItems": 2,
+            "maxItems": 3
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "archive_org", "wikimedia", "loc", "nara", "company_press", "company_ir",
+                "pexels", "pixabay", "unsplash", "openverse", "nasa", "esa", "noaa",
+                "own_archive", "2d_animation", "chart"
+              ]
+            },
+            "minItems": 1
+          },
+          "visual_type": {
+            "type": "string",
+            "enum": ["real_video", "archive_photo", "document", "2d_animation", "chart"]
+          },
+          "gap": { "type": "boolean", "default": false },
+          "gap_note": { "type": "string", "description": "What to show honestly if the shot cannot be found." }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}
