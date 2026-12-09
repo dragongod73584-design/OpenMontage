@@ -17,7 +17,26 @@
 
 ---
 
-## 2026-12-09 — track/E: возобновляемость (коммит 048318a)
+## 2026-12-09 (сеанс 2) — track/H: e2e без ключей (коммит 18fd032, ветка track/H)
+
+### Сделано
+- P0.1: docs/PROGRESS.md, scripts/resume_check.sh, раздел «продолжение в новом аккаунте» в docs/FACTORY.md (слито в main).
+- P0.2: scripts/factory_doctor.py + make factory-doctor (слито в main).
+- P0.3: tools/audio/edge_tts.py (ru/kk/en, бесплатно) + docs/VOICES.md (слито в main).
+- P0.4: scripts/e2e_demo.sh <id> работает: pass на валидном, fail на подменённом ассете. По пути исправлен баг qa_check.py (blackdetect искался как «black_detect», а ffmpeg пишет «blackdetect»).
+
+### Далее
+- Слить track/H в main.
+- P0.5: scripts/new_niche.py + docs/NICHE_PACK.md.
+- P0.6: factory-run.md, factory.yaml, queue/results.csv.
+- P0.7: учёт квоты Kaggle + usage_report.py.
+- P1: thumbnail_gen, youtube_publish, субтитры ru/kk, живой Kaggle smoke.
+
+### Заблокировано
+нет
+
+
+## 2026-12-09 (сеанс 1) — track/E: возобновляемость (коммит 048318a)
 
 ### Сделано
 - GOAL_FULL.md создан (полный текст с Git-правилами G1–G7, P0/P1/P2).
