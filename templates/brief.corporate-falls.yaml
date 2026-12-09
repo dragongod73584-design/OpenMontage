@@ -1,0 +1,37 @@
+brief:
+  topic_id: ''
+  title: '[ПЛЕЙСХОЛДЕР] corporate-falls'
+  language: ru
+  duration: 60s
+  format: shorts
+  platform: ''
+  niche:
+    id: corporate-falls
+    description: '[ПЛЕЙСХОЛДЕР] ниша не выбрана — заполните после выбора'
+  visual:
+    style_playbook: clean-professional
+    render_runtime: hyperframes
+    asset_source: kaggle
+  audio:
+    narration: true
+    tts_provider: edge_tts
+    music_source: '[ПЛЕЙСХОЛДЕР] музыка не выбрана'
+    voice: ru-RU-DmitryNeural
+  pipeline: corporate-falls
+  stages:
+  - idea
+  - script
+  - scene_plan
+  - assets
+  - edit
+  - compose
+  - publish
+  gates:
+    idea: true
+    script: true
+    scene_plan: true
+    assets: true
+    compose: false
+    publish: false
+  created_at: ''
+  status: pending
