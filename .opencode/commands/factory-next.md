@@ -32,6 +32,8 @@
    duration, format, pipeline). Поля ниши оставить плейсхолдерами.
 
 5. **Провести пайплайн с гейтами** (`idea -> script -> scene_plan -> assets -> edit -> compose -> publish`):
+   - политики гейтов — из `factory.yaml`: `script` и `publish` всегда ручные;
+     остальные авто-одобрять только через явную запись `approval_policy` в decision_log;
    - На каждом этапе записать `in_progress` чекпоинт через `lib/checkpoint.py`.
    - Выполнить этап, написать канонический артефакт в `artifacts/`.
    - Если для этапа `human_approval_default: true` (manifest пайплайна) — записать чекпоинт
@@ -44,7 +46,13 @@
    - `completed` — после этапа `compose` (final.mp4 собран);
    - `blocked` — если этап не пройден (причину записать в `BLOCKERS.md` и перейти к следующей теме).
 
-7. **Отчитаться.** Кратко: project_id, этап, статус, путь к final.mp4 (если есть).
+7. **Записать итог в results.csv.** Добавить строку в `queue/results.csv`
+   (`id,дата,длительность,стоимость,qa,путь,просмотры,удержание,ctr`):
+   результат `scripts/qa_check.py <project_id>`, суммарная стоимость
+   инструментов, путь к `renders/final.mp4`. Колонки просмотров/удержания/ctr
+   оставить пустыми (ручное заполнение после публикации, см. docs/ANALYTICS.md).
+
+8. **Отчитаться.** Кратко: project_id, этап, статус, путь к final.mp4 (если есть).
 
 ## Правила
 - Ядро OpenMontage не править. Только новые файлы (tools/, scripts/, docs/, .opencode/commands/, kaggle/, queue/).
