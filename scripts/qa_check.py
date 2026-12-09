@@ -69,7 +69,7 @@ def _has_black_segments(final_mp4: Path, threshold_seconds: float = 0.5) -> bool
         [
             "ffmpeg",
             "-v",
-            "error",
+            "info",
             "-i",
             str(final_mp4),
             "-vf",
@@ -81,7 +81,7 @@ def _has_black_segments(final_mp4: Path, threshold_seconds: float = 0.5) -> bool
         ]
     )
     stderr = (proc.stderr or "").strip()
-    return any("black_detect" in line.lower() for line in stderr.splitlines())
+    return any("blackdetect" in line.lower() for line in stderr.splitlines())
 
 
 def _load_manifest(project_dir: Path) -> dict[str, Any] | None:
