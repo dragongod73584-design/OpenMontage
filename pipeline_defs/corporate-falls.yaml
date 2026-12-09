@@ -1,7 +1,9 @@
 name: corporate-falls
 version: '2.0'
-description: '[ПЛЕЙСХОЛДЕР] ниша ''corporate-falls'' не выбрана. Копия пайплайна ''animated-explainer''
-  с нишей-параметром. Настройте под свою нишу.'
+description: 'Ниша «Взлёты и падения» (corporate-falls): документальные истории
+  о подъёме, пике и падении компаний, брендов и отраслей. База — animated-explainer
+  (research -> script -> scene_plan -> assets -> edit -> compose), визуал: плоская
+  2D-анимация, графики, сквозной таймлайн. Язык по умолчанию ru, подготовлен en.'
 category: generated
 stability: production
 default_checkpoint_policy: guided
