@@ -17,6 +17,22 @@
 
 ---
 
+## 2026-12-09 (сеанс 3) — niche-corporate-falls (ветка track/niche-corporate-falls)
+
+### Сделано
+- Нишевый пакет «Взлёты и падения»: styles/pipeline/templates (треки A–C), 5 черновых тем (D), docs/NICHE_corporate-falls.md (E).
+- База: animated-explainer (documentary-montage отклонён из-за реальных кадров, cinematic — из-за слабой фактологии).
+- Пилот corporate-falls-topic-04 (кризис печатной прессы): HyperFrames-рендер 166,3 с, qa_check pass, publish оставлен ручным.
+- Озвучка: локальный Silero TTS (edge_tts недоступен из сети), музыка — локальный ffmpeg-дрон.
+- Отчёт: docs/GOAL_NICHE_REPORT.md.
+
+### Далее
+- Утвердить конкретные компании для тем 01–05 и голос канала.
+- Пройти гейт publish вручную, если пилот одобрен.
+
+### Заблокировано
+- нет
+
 ## 2026-12-09 (сеанс 2) — track/H: e2e без ключей (коммит 18fd032, ветка track/H)
 
 ### Сделано
