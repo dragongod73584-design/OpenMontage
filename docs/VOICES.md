@@ -48,3 +48,16 @@
 | ru | «Привет. Это тестовая фраза. Третья фраза для проверки.» | ✅ `ru-RU-DmitryNeural`, WAV 21 КБ |
 | en | «Hello. This is a test. Third phrase.» | ✅ `en-US-EmmaNeural`, WAV 21 КБ |
 | kk | «Сәлеметсіз бе. Бұл тексеру сөзі.» | ✅ `kk-KZ-AigulNeural`, WAV 23 КБ |
+
+## Субтитры ru / kk (P1.10)
+
+| проверка | результат |
+|----------|-----------|
+| `subtitle_gen` ru (SRT/VTT, кириллица) | ✅ текст без потерь, тайминги из word-level |
+| `subtitle_gen` kk (SRT/VTT, казахские буквы ә ұ қ ң ө і) | ✅ текст без потерь, тайминги `00:00:02,500 --> …` |
+| Remotion: встроенные шрифты | ⚠️ latin-only (`unicodeRange: LATIN` в `localFonts.ts`) — кириллица идёт системным fallback |
+| Системный fallback на этом хосте | ✅ DejaVu Sans покрывает ru и kk (`fc-list :charset=04d9` → DejaVu Sans) |
+| Портативная гарантия | ✅ добавлены `remotion-composer/src/fonts/cyrillic/DejaVuSans(-Bold).ttf` + README для ателье-композиций (ядро не менялось) |
+| Тесты | ✅ `tests/contracts/test_subtitle_ru_kk.py` (4 passed) |
+
+Исправления выполнены только добавлением файлов (шрифты + README), как требует GOAL_FULL.
