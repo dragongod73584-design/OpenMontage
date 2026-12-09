@@ -1,106 +1,177 @@
 identity:
-  name: corporate-falls (niche placeholder)
+  name: corporate-falls
   category: custom
-  mood: '[ПЛЕЙСХОЛДЕР] настроение ниши не выбрано'
+  mood: 'Аналитическое напряжение: подъём, пик, падение. Серьёзно и фактологично,
+    без злорадства.'
   pace: moderate
-  best_for: '[ПЛЕЙСХОЛДЕР] ниша ''corporate-falls'' не выбрана — плейбук унаследован
-    от ''clean-professional'', настройте под свою нишу'
+  best_for: 'Документальные истории о взлёте и падении компаний, брендов и отраслей
+    с оригинальной плоской 2D-анимацией, графиками и сквозным таймлайном.'
 visual_language:
   color_palette:
     primary:
-    - '#2563EB'
-    - '#1E40AF'
+    - '#94A3B8'
+    - '#CBD5E1'
     accent:
     - '#F59E0B'
-    - '#10B981'
-    background: '#FFFFFF'
-    text: '#1F2937'
-    muted: '#6B7280'
-  composition: centered, generous whitespace, rule-of-thirds for key visuals
-  texture: clean flat, no grain, no noise
+    background: '#0B1020'
+    text: '#E5E7EB'
+    muted: '#94A3B8'
+  composition: 'Тёмный кадр, крупная цифра или график в центре, заголовок слева сверху,
+    таймлайн-ось внизу кадра. Много воздуха, никакой тесноты.'
+  texture: 'Плоская векторная графика без зерна; допускается очень слабая тёмная
+    виньетка для фокуса.'
 typography:
   headings:
     font: Inter
-    weight: 700
-    tracking: -0.02em
+    weight: 800
+    tracking: -0.03em
   body:
     font: Inter
     weight: 400
     line_height: 1.6
   code:
     font: JetBrains Mono
-    weight: 400
+    weight: 500
   stat_card:
     font: Inter
-    weight: 800
-    size_multiplier: 3.0
+    weight: 900
+    size_multiplier: 3.2
   scale_system: major_third
   weight_matrix:
-    title: 800
-    heading: 700
+    title: 900
+    heading: 800
     body: 400
-    caption: 400
+    caption: 500
 motion:
   transitions:
   - fade
   - dissolve
-  - slide-left
-  animation_style: ease-in-out, clean, no bounce
+  animation_style: 'Сдержанный ease-in-out: графики прорисовываются слева направо,
+    цифры считаются один раз, без bounce, overshoot и глитчей.'
   pacing_rules:
-    min_scene_hold_seconds: 2.5
-    max_scene_hold_seconds: 12
-    text_card_hold_seconds: 3.5
-    stat_card_hold_seconds: 3.0
-    transition_duration_seconds: 0.4
-  entrance: fade-up with slight scale (0.95 -> 1.0)
+    min_scene_hold_seconds: 3.0
+    max_scene_hold_seconds: 14
+    text_card_hold_seconds: 4.0
+    stat_card_hold_seconds: 3.5
+    transition_duration_seconds: 0.5
+  entrance: fade-in с подъёмом на 4px; линия графика рисуется слева направо
   exit: fade-out
 audio:
-  voice_style: '[ПЛЕЙСХОЛДЕР] голос ниши не выбран (см. docs/VOICES.md)'
-  music_mood: '[ПЛЕЙСХОЛДЕР] музыка не выбрана'
-  music_volume: 0.08
-  sfx_style: subtle clicks, soft whooshes on transitions
+  voice_style: 'ru: ru-RU-DmitryNeural (edge_tts) — один мужской голос канала;
+    en: en-US-BrianNeural (edge_tts). Один голос на канал, без смены голоса между
+    эпизодами.'
+  music_mood: 'Минималистичная напряжённая подложка без бита: низкие дроны, редкие
+    удары, сустейн струнных. Источник: music_library/ или royalty-free (Pixabay),
+    без ИИ-генерации с живыми голосами.'
+  music_volume: 0.1
+  sfx_style: 'Редкие тихие whoosh на смене акта (подъём/пик/падение), без кликов и
+    «кислотных» эффектов.'
   ducking_threshold_db: -3
+  voice_variation_allowed: false
+  hero_moment_voice_shift: 'Чуть медленнее и тише на пиковой цифре, пауза после неё.'
+  transition_voice_shift: 'Короткая пауза перед сменой акта, затем обычный темп.'
 asset_generation:
-  image_prompt_prefix: '[ПЛЕЙСХОЛДЕР] стиль изображений для ниши ''corporate-falls'',
-    clean professional flat illustration, corporate style, white background,'
-  image_negative_prompt: photorealistic, 3d render, dark, grungy, cluttered, low quality
-  diagram_style: clean lines, rounded nodes, subtle shadows
+  image_prompt_prefix: 'flat 2D editorial documentary illustration, dark navy
+    near-black background #0B1020, single warm amber accent #F59E0B, geometric
+    icons and chart motifs, timeline elements, abstract silhouettes only, no
+    portraits, no logos, no text,'
+  image_negative_prompt: 'photorealistic, photograph, portrait, face, realistic
+    person, celebrity likeness, official logo, brand mark, 3d render, neon, glitch,
+    clutter, low quality, text artifacts'
+  diagram_style: 'Плоские векторные графики (линия/область/столбцы), кривая роста
+    и обвала, ось таймлайна, иконки зданий, заводов, газет, киноплёнки; штрих 2px,
+    без теней и градиентов.'
   consistency_anchors:
-  - Blue (#2563EB) as primary accent in all illustrations
-  - White/light gray backgrounds throughout
-  - Flat illustration style, no 3D or photorealism
-  - 'Consistent lighting: soft, even, no dramatic shadows'
+  - 'Фон всегда тёмно-синий почти чёрный (#0B1020)'
+  - 'Один акцентный цвет на видео: янтарь #F59E0B по умолчанию'
+  - 'Плоская 2D-графика, без фотореализма и 3D'
+  - 'Люди — только абстрактные силуэты или подписи «имя, должность»'
+  - 'Логотипы не копируются: только текст названия или авторская стилизация'
+  - 'Таймлайн-ось присутствует на протяжении всего ролика'
 overlays:
   stat_card:
-    bg: '#F3F4F6'
-    border: '#2563EB'
-    radius: 8
-    shadow: 0 2px 8px rgba(0,0,0,0.08)
+    bg: '#111A2E'
+    border: '#F59E0B'
+    text: '#E5E7EB'
+    radius: 6
+    shadow: 0 4px 16px rgba(0,0,0,0.45)
+    accent: '#F59E0B'
   key_term:
-    bg: '#EFF6FF'
-    text: '#1E40AF'
+    bg: '#1E293B'
+    text: '#F8FAFC'
     radius: 4
   code_block:
-    bg: '#1F2937'
-    text: '#E5E7EB'
+    bg: '#020617'
+    text: '#E2E8F0'
     highlight: '#F59E0B'
+  section_title:
+    bg: '#0B1020'
+    text: '#E5E7EB'
+    accent: '#F59E0B'
+  stat_reveal:
+    bg: '#111A2E'
+    text: '#F8FAFC'
+    accent: '#F59E0B'
+  hero_title:
+    bg: '#0B1020'
+    text: '#F8FAFC'
+    accent: '#F59E0B'
 quality_rules:
-- Minimum contrast ratio 4.5:1 for all text
-- No more than 3 colors on screen at once (excluding background)
-- Text must be readable at 720p
-- Every generated image uses the blue-white-gray palette
-- Hold establishing shots for 2.5s minimum
-- No rapid cuts — minimum 2s between transitions
-- '[NICHE=corporate-falls] происхождение каждого ассета явное (mock/stock/kaggle/local)
-  — тихая подмена запрещена'
+- 'Minimum contrast ratio 4.5:1 for all text'
+- 'Один акцентный цвет на видео. Правило выбора на эпизод: янтарь #F59E0B для
+  историй подъёма/пика, красный #E11D48 для историй обвала, голубой #38BDF8 для
+  кризиса отрасли. Выбранный акцент фиксируется до рендера и не меняется посреди
+  видео.'
+- 'Никаких реальных фотографий и фотореалистичных изображений живых людей:
+  основатели и руководители — только текстом (имя, должность) или абстрактной
+  иконкой/силуэтом.'
+- 'Логотипы и бренды: текстовое упоминание названия; при необходимости визуала —
+  авторская стилизованная графика в похожей цветовой гамме, не копия логотипа.'
+- 'Каждый фактический тезис имеет источник в research_brief; спорные факты
+  приводятся с указанием разногласия источников.'
+- 'Для действующих компаний текущие проблемы формулируются с датой и источником
+  («по данным отчёта за Q3 2026»), без обобщения на «сейчас».'
+- 'Судебные обвинения называются обвинениями, не приговором; официальная позиция
+  стороны излагается, если она есть.'
+- 'Тон аналитический, не оскорбительный; без прямых обвинений ныне живущих людей.'
+- 'Таймлайн как сквозной элемент: зритель всегда понимает, где он на шкале
+  времени.'
+- 'No rapid cuts, no glitch, no bounce: тема серьёзная, движение сдержанное'
+- 'Происхождение каждого ассета явное (mock/stock/kaggle/local) — тихая подмена
+  запрещена'
 chart_palette:
-- '#2563EB'
 - '#F59E0B'
-- '#10B981'
-- '#8B5CF6'
-- '#EF4444'
-- '#06B6D4'
+- '#38BDF8'
+- '#E11D48'
+- '#A3E635'
+- '#C084FC'
+- '#94A3B8'
 color_rules:
-  harmony_type: analogous
+  harmony_type: complementary
   contrast_validation: true
   colorblind_safe: true
+taste_profile:
+  design_read: 'Финансовый документальный триллер в плоской 2D-графике: спокойный
+    голос, крупные цифры, график как главный герой, таймлайн как позвоночник.
+    Доверие через точность, не через драму.'
+  visual_variance: 5
+  motion_intensity: 3
+  information_density: 7
+  palette_discipline: 'Тёмный фон + один акцент на эпизод; красный и зелёный не
+    используются одновременно для «плохо/хорошо».'
+  layout_variation: 'Крупная цифра / график / таймлайн / текстовый тезис / иконка
+    отрасли — чередовать, не повторять один тип три сцены подряд.'
+  reference_strategy: 'Оригинальная графика; не опираться на официальные логотипы,
+    брендовые шрифты или фотографии.'
+  anti_patterns:
+  - 'Фотореализм и портреты людей'
+  - 'Копии официальных логотипов'
+  - 'Кислотная анимация, глитч, overshoot'
+  - 'Сенсационность и злорадство'
+  - 'Непроверенные обвинения как факт'
+  - 'Смена акцента посреди видео'
+  quality_gates:
+  - 'Все числа, проценты и даты сверены с источниками'
+  - 'Спорные утверждения помечены как спорные'
+  - 'Живые люди не изображены портретно'
+  - 'Публикация только после ручного approve'
