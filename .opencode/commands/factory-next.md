@@ -34,6 +34,9 @@
 5. **Провести пайплайн с гейтами** (`idea -> script -> scene_plan -> assets -> edit -> compose -> publish`):
    - политики гейтов — из `factory.yaml`: `script` и `publish` всегда ручные;
      остальные авто-одобрять только через явную запись `approval_policy` в decision_log;
+   - перед утверждением proposal запустить `scripts/originality_check.py <project_id>`:
+     если схожесть с последними 10 проектами ниши выше порога, гейт proposal требует
+     явного подтверждения человека (не авто-проход);
    - На каждом этапе записать `in_progress` чекпоинт через `lib/checkpoint.py`.
    - Выполнить этап, написать канонический артефакт в `artifacts/`.
    - Если для этапа `human_approval_default: true` (manifest пайплайна) — записать чекпоинт
