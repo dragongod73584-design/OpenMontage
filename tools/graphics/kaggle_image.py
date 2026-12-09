@@ -40,9 +40,16 @@ from tools.graphics._kaggle_bridge import (
     write_text_file,
 )
 
-# Single GPU process per kernel; T4 has no bf16 so kernels target fp16 and
-# offload CPU tensors as needed.
+# Учёт квоты: путь журнала можно переопределить inputs-ом (P0.7).
 KAGGLE_IMAGE_KERNEL_NAME = "om-kaggle-flux-image"
+
+
+def _quota_log(inputs: dict[str, Any]):
+    """Путь журнала квоты из inputs (None = путь по умолчанию logs/kaggle_usage.jsonl)."""
+    from pathlib import Path as _Path
+
+    value = inputs.get("quota_log_path")
+    return _Path(value) if value else None
 
 
 class KaggleImage(BaseTool):
@@ -208,6 +215,7 @@ class KaggleImage(BaseTool):
                     output_dir=output_dir,
                     poll_timeout=int(inputs.get("poll_timeout_seconds", DEFAULT_POLL_TIMEOUT_SECONDS)),
                     poll_interval=int(inputs.get("poll_interval_seconds", DEFAULT_POLL_INTERVAL_SECONDS)),
+                    quota_log_path=_quota_log(inputs),
                 )
             except KaggleBridgeError as exc:
                 return ToolResult(success=False, error=str(exc))

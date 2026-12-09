@@ -174,6 +174,128 @@ def download_output(slug: str, out_dir: Path, *, timeout: int = 600) -> list[Pat
     return files
 
 
+# --- Учёт квоты Kaggle (P0.7) ----------------------------------------------
+# Каждое реальное задание моста пишется в logs/kaggle_usage.jsonl.
+# Предохранитель: если сумма GPU-часов за последние 7 дней выше лимита
+# (KAGGLE_WEEKLY_GPU_HOURS или kaggle.weekly_gpu_hours_limit в factory.yaml,
+# по умолчанию 20 — ПРОВЕРЬ СВОЮ КВОТУ), задание не отправляется.
+
+WEEKLY_LIMIT_ENV = "KAGGLE_WEEKLY_GPU_HOURS"
+USAGE_LOG_ENV = "OPENMONTAGE_KAGGLE_USAGE_LOG"
+DEFAULT_WEEKLY_GPU_HOURS = 20.0
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+DEFAULT_USAGE_LOG = _REPO_ROOT / "logs" / "kaggle_usage.jsonl"
+
+
+def usage_log_path(log_path: Path | None = None) -> Path:
+    if log_path is not None:
+        return Path(log_path)
+    env = os.environ.get(USAGE_LOG_ENV)
+    return Path(env) if env else DEFAULT_USAGE_LOG
+
+
+def weekly_gpu_hours_limit() -> float:
+    """Лимит GPU-часов в неделю: env -> factory.yaml -> 20 (проверь свою квоту)."""
+    raw = os.environ.get(WEEKLY_LIMIT_ENV)
+    if raw:
+        try:
+            return float(raw)
+        except ValueError:
+            pass
+    factory = _REPO_ROOT / "factory.yaml"
+    if factory.is_file():
+        try:
+            import yaml
+
+            data = yaml.safe_load(factory.read_text(encoding="utf-8")) or {}
+            value = ((data.get("kaggle") or {}).get("weekly_gpu_hours_limit"))
+            if value is not None:
+                return float(value)
+        except Exception:
+            pass
+    return DEFAULT_WEEKLY_GPU_HOURS
+
+
+def _parse_timestamp(value: Any):
+    from datetime import datetime, timezone
+
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
+def weekly_gpu_hours(log_path: Path | None = None, *, now=None) -> float:
+    """Сумма gpu_hours из usage-лога за последние 7 дней."""
+    from datetime import datetime, timedelta, timezone
+
+    path = usage_log_path(log_path)
+    if not path.is_file():
+        return 0.0
+    current = now or datetime.now(timezone.utc)
+    cutoff = current - timedelta(days=7)
+    total = 0.0
+    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        ts = _parse_timestamp(entry.get("ts"))
+        if ts is None or ts < cutoff or ts > current:
+            continue
+        try:
+            total += float(entry.get("gpu_hours") or 0.0)
+        except (TypeError, ValueError):
+            continue
+    return total
+
+
+def assert_within_weekly_quota(log_path: Path | None = None, *, limit: float | None = None) -> None:
+    """Блокирует отправку задания при превышении недельного лимита GPU-часов."""
+    effective_limit = weekly_gpu_hours_limit() if limit is None else float(limit)
+    used = weekly_gpu_hours(log_path)
+    if used >= effective_limit:
+        raise KaggleBridgeError(
+            f"Недельная квота Kaggle превышена: использовано {used:.2f} GPU-ч "
+            f"при лимите {effective_limit:.2f} (KAGGLE_WEEKLY_GPU_HOURS / "
+            f"factory.yaml kaggle.weekly_gpu_hours_limit; проверь свою квоту). "
+            f"Задание не отправлено. Журнал: {usage_log_path(log_path)}."
+        )
+
+
+def log_kaggle_usage(
+    *,
+    job: str,
+    slug: str = "",
+    status: str,
+    gpu_hours: float,
+    log_path: Path | None = None,
+) -> Path:
+    """Дописывает запись о задании в usage-журнал (JSONL)."""
+    from datetime import datetime, timezone
+
+    path = usage_log_path(log_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "job": job,
+        "slug": slug,
+        "status": status,
+        "gpu_hours": round(float(gpu_hours), 4),
+    }
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return path
+
+
 def run_kaggle_job(
     *,
     kernel_dir: Path,
@@ -182,11 +304,37 @@ def run_kaggle_job(
     poll_interval: int = DEFAULT_POLL_INTERVAL_SECONDS,
     push_timeout: int = 300,
     download_timeout: int = 600,
+    quota_log_path: Path | None = None,
 ) -> list[Path]:
-    """Full transport: push -> poll -> download. Never resubmits on poll retry."""
-    slug = push_kernel(kernel_dir, timeout=push_timeout)
-    poll_status(slug, timeout=poll_timeout, interval=poll_interval)
-    return download_output(slug, output_dir, timeout=download_timeout)
+    """Full transport: push -> poll -> download. Never resubmits on poll retry.
+
+    Предохранитель квоты (P0.7): перед отправкой проверяется недельный лимит
+    GPU-часов; каждое реальное задание писается в logs/kaggle_usage.jsonl.
+    """
+    assert_within_weekly_quota(quota_log_path)
+    started = time.time()
+    slug = ""
+    try:
+        slug = push_kernel(kernel_dir, timeout=push_timeout)
+        poll_status(slug, timeout=poll_timeout, interval=poll_interval)
+        files = download_output(slug, output_dir, timeout=download_timeout)
+    except KaggleBridgeError:
+        log_kaggle_usage(
+            job=str(kernel_dir),
+            slug=slug,
+            status="failed",
+            gpu_hours=(time.time() - started) / 3600.0,
+            log_path=quota_log_path,
+        )
+        raise
+    log_kaggle_usage(
+        job=str(kernel_dir),
+        slug=slug,
+        status="complete",
+        gpu_hours=(time.time() - started) / 3600.0,
+        log_path=quota_log_path,
+    )
+    return files
 
 
 def write_text_file(path: Path, content: str) -> None:
