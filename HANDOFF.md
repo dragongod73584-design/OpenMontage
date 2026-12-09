@@ -1,0 +1,91 @@
+# HANDOFF.md — business-documentary pipeline
+
+## Ветка и worktree
+
+- Ветка: `feature/business-documentary-footage-first`
+- Worktree: `../OpenMontage-business-documentary` (отдельно от основной рабочей папки)
+- База: `origin/main` `1342d4a` (зафиксирован в начале работы)
+- Запушено: `git push -u origin feature/business-documentary-footage-first`
+- Обратное слияние в main **не выполнялось** (по правилам задачи).
+
+## Архитектура
+
+Отдельный pipeline `business-documentary` для 20–40-минутных бизнес-документальных
+фильмов; существующие конвейеры не переписывались.
+
+```
+pipeline_defs/business-documentary.yaml      манифест (8 стадий)
+skills/pipelines/business-documentary/*      director skills (idea → publish)
+schemas/artifacts/shot_list.schema.json      схема shot list
+lib/shot_list.py                            валидация, покрытие, доля real_video
+lib/source_provenance.py                    provenance (url/creator/license/restrictions/date)
+scripts/business_doc_qa.py                  QA документалистики
+scripts/sample_business_doc.py              сборка sample 45–60 с
+tests/contracts/test_shot_list.py           тесты shot list
+tests/contracts/test_source_provenance.py   тесты provenance
+tests/contracts/test_business_doc_qa.py     тесты QA
+samples/business-doc-sample/                артефакты пилота (контакт-лист, таймлайн, SRT)
+```
+
+Стадии пайплайна: `idea → script → shot_list → scene_plan → assets → edit → compose → publish`
+(гейты: все ручные, кроме compose; publish всегда ручной).
+
+### Ключевые принципы
+- Реальные движущиеся кадры — основа (цель 60–70% хронометража).
+- Происхождение каждого ассета явное: `mock` / `stock` / `kaggle` / `local`.
+- Пробел в кадрах фиксируется (`gap: true`), а не подменяется молча графикой.
+- Никаких узнаваемых лиц крупным планом и чужих логотипов; бренд называется текстом.
+- Никакой AI-реконструкции под исторический материал.
+- 2D-анимация объясняет бизнес-модель/деньги, а не декорирует.
+
+## Изменения (коммиты)
+
+1. `business-doc: pipeline manifest + director skills (footage-first)`
+2. `business-doc: shot_list schema+lib, source_provenance`
+3. `business-doc: business_doc_qa.py + contract tests (42 новых)` *(фактически 27 в этом коммите + позже)*
+4. `business-doc: sample_business_doc.py + 54s пилот (контакт-лист, таймлайн, SRT, manifest)`
+
+## Тесты и проверки
+
+Команда (из worktree):
+
+```
+/workspaces/OpenMontage/.venv/bin/python -m pytest tests/contracts/ -q
+```
+
+Результат на момент передачи: **1692 passed, 9 skipped** (полный контрактный набор
+репозитория, включая новые тесты shot_list / source_provenance / business_doc_qa).
+
+Sample (54 с):
+
+```
+ffprobe: h264 1280x720 + aac, duration=54.292
+business_doc_qa: passed=true
+  - доля реального видео: 62% (ориентир 60–70%)
+  - статичных отрезков > 8 c: нет
+  - повторов ассетов: нет
+  - битых файлов/лицензий: нет
+```
+
+Проверено живьём: реальные клипы из archive.org и Wikimedia Commons, edge-tts
+озвучка (ru), локальные 2D-сцены (Pillow), монтаж FFmpeg, SRT, контакт-лист.
+Только в mock: CLIP/vision-ранжирование (torch/transformers в окружении нет) —
+ручная проверка по контакт-листу; Kaggle-генерация ключом не проверялась
+(Kaggle CLI требует `KAGGLE_API_TOKEN`).
+
+## Ограничения окружения
+
+- CLIP retrieval (`clip_search`) недоступен без `torch`/`transformers` →
+  используется `direct_clip_search` (без CLIP) + ручной отбор по контакт-листам.
+- Бесплатные источники без ключей: archive_org, loc, wikimedia, nasa, openverse, coverr.
+  С ключом: pexels, pixabay, unsplash, nara и др.
+- edge-tts нестабилен: голос `ru-RU-DmitryNeural` периодически отказывает,
+  `ru-RU-SvetlanaNeural` работает (в sample используется Svetlana).
+
+## Следующий шаг
+
+1. Утвердить sample (контакт-лист `samples/business-doc-sample/contact_sheet.jpg`,
+   таймлайн `samples/business-doc-sample/artifacts/edit_decisions.json`).
+2. Установить `torch`+`transformers` (или согласовать) для CLIP-проверки эпохи/качества.
+3. Прогнать полный 20–40-минутный эпизод через `/goal`-manifest с утверждёнными кадрами.
+4. По решению человека: слить ветку в main (`git merge --no-ff`) вручную.
