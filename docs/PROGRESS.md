@@ -17,7 +17,25 @@
 
 ---
 
-## 2026-12-09 (сеанс 2) — track/H: e2e без ключей (коммит 18fd032, ветка track/H)
+## 2026-12-09 (сеанс 3) — завершение GOAL_FULL (track/P)
+
+### Сделано
+- P0.5 new_niche.py + NICHE_PACK.md (track/I); P0.6 factory.yaml/factory-run/results.csv (track/J);
+  P0.7 учёт квоты Kaggle + usage_report.py (track/K); P1.8 thumbnail_gen (track/L);
+  P1.9 youtube_publish dry-run + PUBLISH.md (track/M); P1.10 субтитры ru/kk + кириллические шрифты (track/N);
+  P1.11 kaggle live smoke — заблокирован авторизацией Kaggle (track/O, BLOCKERS.md).
+- P2: Makefile-цели (factory-doctor, e2e, new-niche, usage), ANALYTICS.md, единая инструкция в FACTORY.md.
+- factory_doctor: реальная проверка авторизации Kaggle (warn при отказе).
+- Итоговый отчёт: docs/GOAL_FULL_REPORT.md.
+
+### Далее
+- Человеку: выбрать нишу → `new_niche.py`; при необходимости выдать `KAGGLE_API_TOKEN` для живого Kaggle.
+
+### Заблокировано
+- Живой Kaggle smoke: нужен `KAGGLE_API_TOKEN`/OAuth от человека (BLOCKERS.md).
+
+
+## 2026-12-09 (сеанс 2) — track/H: e2e без ключей
 
 ### Сделано
 - P0.1: docs/PROGRESS.md, scripts/resume_check.sh, раздел «продолжение в новом аккаунте» в docs/FACTORY.md (слито в main).
