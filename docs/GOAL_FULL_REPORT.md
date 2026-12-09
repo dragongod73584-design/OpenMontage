@@ -47,6 +47,8 @@
 
 ## Последние 20 коммитов
 ```
+a77e347 P: P2-инструкция, честный Kaggle-чек, PROGRESS, GOAL_FULL_REPORT
+7413a2a P: P2-инструкция FACTORY.md, честный Kaggle-чек в factory_doctor, PROGRESS, GOAL_FULL_REPORT
 42f8df0 O: Kaggle live smoke (заблокирован auth) + фиксы kernel id/path (P1.11)
 5eb56f6 O: kaggle live smoke (заблокирован auth), kernel id/path фиксы, тесты (P1.11)
 6e6a3fc N: субтитры ru/kk + кириллические шрифты Remotion (P1.10)
@@ -65,8 +67,6 @@ d383d79 I: BLOCKERS.md — хардкод провайдеров в test_phase3 
 5d62858 I: new_niche.py (генератор нишевого пакета) + docs/NICHE_PACK.md (P0.5)
 405b68e H: e2e без ключей + qa_check blackdetect fix (P0.4)
 83b94df H: PROGRESS.md — состояние на паузу
-18fd032 H: e2e_demo.sh (бесплатный сквозной тест) + qa_check blackdetect fix
-40e4b6b G: docs/VOICES.md — язык × инструмент × голоса × проверено (P0.3)
 ```
 
 ## Что человеку сделать дальше
