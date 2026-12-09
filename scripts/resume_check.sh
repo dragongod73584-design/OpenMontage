@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$REPO_PROGRESS_DIR:-$REPO_ROOT"
+cd "${REPO_PROGRESS_DIR:-$REPO_ROOT}"
 
 echo "===== resume_check: $(date) ====="
 echo "repository: $REPO_ROOT"
