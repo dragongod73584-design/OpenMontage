@@ -1,0 +1,234 @@
+name: business-documentary
+version: "1.0"
+description: >
+  Business documentary pipeline (20-40 minutes): footage-first storytelling from
+  REAL moving footage, archival photos/documents and original 2D animation.
+  Builds a per-phrase shot list, acquires licensed footage from free archives
+  (Internet Archive/Prelinger, Wikimedia Commons, Library of Congress, NARA when
+  configured, company press/IR pages, Pexels/Pixabay when keys exist), verifies
+  candidates (era, relevance, quality, duplicates), assembles a narration-mastered
+  edit with sound design, and composes via Remotion/HyperFrames. Target mix:
+  60-70% real video, the rest authentic stills/documents, original 2D animation
+  and charts. Never presents AI reconstruction as historical material.
+category: documentary
+stability: beta
+default_checkpoint_policy: guided
+
+reference_input:
+  supported: false
+
+orchestration:
+  mode: executive-producer
+  skill: pipelines/business-documentary/executive-producer
+  budget_default_usd: 1.00
+  max_revisions_per_stage: 3
+  max_send_backs: 2
+  max_wall_time_minutes: 90
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: false
+
+required_skills:
+  - pipelines/business-documentary/executive-producer
+  - pipelines/business-documentary/idea-director
+  - pipelines/business-documentary/script-director
+  - pipelines/business-documentary/shot-list-director
+  - pipelines/business-documentary/scene-director
+  - pipelines/business-documentary/asset-director
+  - pipelines/business-documentary/edit-director
+  - pipelines/business-documentary/compose-director
+  - meta/reviewer
+  - meta/checkpoint-protocol
+
+compatible_playbooks:
+  custom_allowed: true
+
+stages:
+  - name: idea
+    skill: pipelines/business-documentary/idea-director
+    produces:
+      - brief
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - The subject is ONE company/industry/decision with a documented public record
+      - The brief states the business question (money, model, competition, supply chain)
+      - Target duration 20-40 minutes and platform are concrete
+      - Source expectations listed (archives, filings, press pages) with licensing stance
+      - No real-person closeups or copied logos planned
+    success_criteria:
+      - Schema-valid brief artifact
+      - metadata.business_question present
+      - metadata.source_plan present
+
+  - name: script
+    skill: pipelines/business-documentary/script-director
+    required_artifacts_in:
+      - brief
+    produces:
+      - script
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Every factual claim has a source or is flagged (fact-check layer)
+      - Phrases are short enough for one visual beat each
+      - Narration is the audio master (measured, documentary register)
+      - Business mechanism explained in plain language, not jargon soup
+    success_criteria:
+      - Schema-valid script artifact
+      - Every section has an id, text and time range
+      - claims extracted to the evidence ledger (skills/meta/claim-extraction)
+
+  - name: shot_list
+    skill: pipelines/business-documentary/shot-list-director
+    required_artifacts_in:
+      - script
+      - brief
+    produces:
+      - shot_list
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Every script phrase has at least one shot with a frame idea
+      - Each shot has a shot size / camera movement and 2-3 search queries
+      - Each shot names preferred sources (archive, wiki, LOC, press page, stock)
+      - Gaps are declared explicitly, never silently replaced by a graphic
+      - Planned visual mix respects 60-70% real moving footage
+    success_criteria:
+      - Schema-valid shot_list artifact
+      - metadata.real_footage_target present
+      - every beat has queries and source hints
+
+  - name: scene_plan
+    skill: pipelines/business-documentary/scene-director
+    required_artifacts_in:
+      - shot_list
+      - brief
+    produces:
+      - scene_plan
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Scenes map 1:1 to shot-list beats (no orphan scenes)
+      - Each scene declares visual_type (real_video, archive_photo, document, 2d_animation, chart)
+      - Still scenes include camera motion (ken burns, parallax, montage)
+      - 2D animation scenes explain a business mechanism, not decorate
+      - Charts only for concrete data with correct scales and sources
+    success_criteria:
+      - Schema-valid scene_plan artifact
+      - no scene longer than 8s without a visual focus change
+      - transitions vary (no more than 2 identical transitions in a row)
+
+  - name: assets
+    skill: pipelines/business-documentary/asset-director
+    required_artifacts_in:
+      - scene_plan
+      - shot_list
+    produces:
+      - asset_manifest
+    required_tools: []
+    optional_tools:
+      - direct_clip_search
+      - corpus_builder
+      - clip_search
+      - pexels_video
+      - pixabay_video
+      - archive_org
+      - wikimedia
+    tools_available:
+      - direct_clip_search
+      - corpus_builder
+      - clip_search
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Every scene has a chosen asset or an explicit declared gap
+      - Provenance (url, creator, license, commercial restrictions, access date) on every asset
+      - Candidates inspected via contact sheet; irrelevant/era-mismatch rejected with reasons
+      - No copied logos and no recognizable real people in closeups
+      - No AI reconstruction presented as historical material
+    success_criteria:
+      - Schema-valid asset_manifest artifact
+      - every asset has provenance fields
+      - rejected_picks log with reasons
+
+  - name: edit
+    skill: pipelines/business-documentary/edit-director
+    required_artifacts_in:
+      - scene_plan
+      - asset_manifest
+      - script
+    produces:
+      - edit_decisions
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Cut timings follow the narration phrases and pauses
+      - Static segments never exceed 8s without motion or focus change
+      - Shot sizes vary (no two adjacent cuts share subject AND scale)
+      - Transition vocabulary at most 4 distinct values, no 2 identical in a row
+      - Music/sound design plan present
+      - Every cut has a reason
+    success_criteria:
+      - Schema-valid edit_decisions artifact
+      - timeline duration within 10% of narration duration
+
+  - name: compose
+    skill: pipelines/business-documentary/compose-director
+    required_artifacts_in:
+      - edit_decisions
+      - asset_manifest
+      - brief
+    produces:
+      - render_report
+    required_tools:
+      - video_compose
+    optional_tools:
+      - audio_mixer
+      - color_grade
+      - video_trimmer
+      - video_stitch
+      - subtitle_gen
+    tools_available:
+      - video_compose
+      - audio_mixer
+      - color_grade
+      - video_trimmer
+      - video_stitch
+      - subtitle_gen
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Output exists and passes ffprobe (video + audio streams)
+      - Real-footage share is within the plan (60-70%) or a gap is declared
+      - Subtitles present for the narration language
+      - Color grade consistent across mixed-era footage
+      - Sound design mixed under narration
+    success_criteria:
+      - Schema-valid render_report artifact
+      - Output file exists and passes ffprobe validation
+      - business_doc_qa report written and passing (or explicit gaps listed)
+
+  - name: publish
+    skill: pipelines/business-documentary/compose-director
+    required_artifacts_in:
+      - render_report
+    produces:
+      - publish_log
+    tools_available:
+      - youtube_publish
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Publish gate stays manual (awaiting_human)
+      - Metadata prepared, no real upload unless explicitly enabled
+    success_criteria:
+      - publish_log draft or explicit human approval
