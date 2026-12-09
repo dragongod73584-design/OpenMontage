@@ -1,0 +1,94 @@
+{
+  "scenes": [
+    {
+      "cut_id": "s01",
+      "t": 3.2,
+      "rgb": [
+        112,
+        112,
+        92
+      ],
+      "luma": 110.6,
+      "visual_type": "real_video"
+    },
+    {
+      "cut_id": "s02",
+      "t": 9.8,
+      "rgb": [
+        142,
+        129,
+        119
+      ],
+      "luma": 130.6,
+      "visual_type": "real_video"
+    },
+    {
+      "cut_id": "s03",
+      "t": 16.5,
+      "rgb": [
+        129,
+        122,
+        120
+      ],
+      "luma": 123.1,
+      "visual_type": "real_video"
+    },
+    {
+      "cut_id": "s04",
+      "t": 23.0,
+      "rgb": [
+        138,
+        88,
+        105
+      ],
+      "luma": 100.0,
+      "visual_type": "archive_photo"
+    },
+    {
+      "cut_id": "s05",
+      "t": 29.0,
+      "rgb": [
+        30,
+        46,
+        60
+      ],
+      "luma": 43.6,
+      "visual_type": "2d_animation"
+    },
+    {
+      "cut_id": "s06",
+      "t": 36.4,
+      "rgb": [
+        24,
+        49,
+        73
+      ],
+      "luma": 45.8,
+      "visual_type": "chart"
+    },
+    {
+      "cut_id": "s07",
+      "t": 44.3,
+      "rgb": [
+        117,
+        85,
+        89
+      ],
+      "luma": 92.0,
+      "visual_type": "real_video"
+    },
+    {
+      "cut_id": "s08",
+      "t": 51.0,
+      "rgb": [
+        136,
+        93,
+        102
+      ],
+      "luma": 103.1,
+      "visual_type": "real_video"
+    }
+  ],
+  "luma_std": 30.51,
+  "verdict": "ok"
+}

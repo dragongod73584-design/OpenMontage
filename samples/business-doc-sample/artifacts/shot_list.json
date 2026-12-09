@@ -1,0 +1,162 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "project_id": "business-doc-sample",
+    "real_footage_target": 0.65
+  },
+  "beats": [
+    {
+      "beat_id": "b-001",
+      "phrase": "Товар начинается на заводе.",
+      "start": 0.0,
+      "end": 6.5,
+      "shot": "заводской цех, сборка на конвейере",
+      "shot_size": "wide",
+      "camera": "pan-right",
+      "queries": [
+        "factory assembly line 1950s",
+        "manufacturing plant workers",
+        "industrial production footage"
+      ],
+      "sources": [
+        "wikimedia",
+        "archive_org"
+      ],
+      "visual_type": "real_video",
+      "gap": false
+    },
+    {
+      "beat_id": "b-002",
+      "phrase": "Оттуда он едет на склад, а потом в универмаг.",
+      "start": 6.5,
+      "end": 13.0,
+      "shot": "интерьер универмага, покупатели",
+      "shot_size": "medium",
+      "camera": "handheld",
+      "queries": [
+        "department store interior",
+        "shopping mall 1990s",
+        "retail shoppers footage"
+      ],
+      "sources": [
+        "wikimedia"
+      ],
+      "visual_type": "real_video",
+      "gap": false
+    },
+    {
+      "beat_id": "b-003",
+      "phrase": "Универмаг двадцатого века продавал всё: одежду, мебель, инст",
+      "start": 13.0,
+      "end": 19.98,
+      "shot": "витрины и залы универмага",
+      "shot_size": "wide",
+      "camera": "pan-left",
+      "queries": [
+        "department store display",
+        "retail store aisles",
+        "vintage shop interior"
+      ],
+      "sources": [
+        "wikimedia"
+      ],
+      "visual_type": "real_video",
+      "gap": false
+    },
+    {
+      "beat_id": "b-004",
+      "phrase": "Но каждый магазин - это аренда, склад и сотни сотрудников.",
+      "start": 19.98,
+      "end": 26.03,
+      "shot": "архивный чёрно-белый кадр с медленным zoom",
+      "shot_size": "archival",
+      "camera": "zoom-in",
+      "queries": [
+        "department store closing 1990s",
+        "old retail black and white",
+        "archive store footage"
+      ],
+      "sources": [
+        "archive_org"
+      ],
+      "visual_type": "archive_photo",
+      "gap": false
+    },
+    {
+      "beat_id": "b-005",
+      "phrase": "Постоянные расходы растут, а покупатели уходят в интернет.",
+      "start": 26.03,
+      "end": 31.91,
+      "shot": "схема: аренда + склад + люди, растущая полоса расходов",
+      "shot_size": "graphic",
+      "camera": "static",
+      "queries": [
+        "business model fixed costs explained",
+        "retail cost structure",
+        "store operating costs"
+      ],
+      "sources": [
+        "2d_animation"
+      ],
+      "visual_type": "2d_animation",
+      "gap": false
+    },
+    {
+      "beat_id": "b-006",
+      "phrase": "Выручка Sears упала с 47 миллиардов долларов в 2008 до 17 ми",
+      "start": 31.91,
+      "end": 40.79,
+      "shot": "бар-чарт: выручка Sears 2008-2017 с источником",
+      "shot_size": "graphic",
+      "camera": "static",
+      "queries": [
+        "Sears revenue by year",
+        "Sears annual report revenue",
+        "retail revenue decline chart"
+      ],
+      "sources": [
+        "chart"
+      ],
+      "visual_type": "chart",
+      "gap": false
+    },
+    {
+      "beat_id": "b-007",
+      "phrase": "В 2018 году Sears подал на банкротство и начал закрывать маг",
+      "start": 40.78,
+      "end": 47.79,
+      "shot": "закрытие магазина, новостной сюжет",
+      "shot_size": "wide",
+      "camera": "pan-right",
+      "queries": [
+        "store closing news footage",
+        "retail bankruptcy 2018",
+        "department store closing"
+      ],
+      "sources": [
+        "archive_org"
+      ],
+      "visual_type": "real_video",
+      "gap": false
+    },
+    {
+      "beat_id": "b-008",
+      "phrase": "Это история не одного магазина, а целой бизнес-модели.",
+      "start": 47.79,
+      "end": 54.29,
+      "shot": "продолжение кадров закрытия магазина",
+      "shot_size": "wide",
+      "camera": "pan-left",
+      "queries": [
+        "store closing footage",
+        "retail bankruptcy news",
+        "department store closure"
+      ],
+      "sources": [
+        "archive_org"
+      ],
+      "visual_type": "real_video",
+      "gap": false
+    }
+  ]
+}

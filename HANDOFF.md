@@ -69,14 +69,23 @@ business_doc_qa: passed=true
 
 Проверено живьём: реальные клипы из archive.org и Wikimedia Commons, edge-tts
 озвучка (ru), локальные 2D-сцены (Pillow), монтаж FFmpeg, SRT, контакт-лист.
-Только в mock: CLIP/vision-ранжирование (torch/transformers в окружении нет) —
-ручная проверка по контакт-листу; Kaggle-генерация ключом не проверялась
-(Kaggle CLI требует `KAGGLE_API_TOKEN`).
+CLIP/vision-проверка кандидатов выполнена: CPU-версия torch+transformers
+установлена локально в `projects/business-doc-sample/.pydeps` (вне git),
+`lib/clip_embedder` прогнан по 16 скачанным кандидатам
+(топ: department-store 0.294 к слоту «store», конвейер 0.281 к «factory»).
+Kaggle-генерация ключом не проверялась (Kaggle CLI требует `KAGGLE_API_TOKEN`).
+
+Дополнительные артефакты пилота (`samples/business-doc-sample/artifacts/`):
+- `shot_list.json` — 8 битов: кадр, план/движение камеры, 2–3 запроса и источники на каждый бит; валидирован `lib/shot_list.py` (61.7% real_video).
+- `color_consistency.json` — яркость по сценам: luma std 30.5 (вердикт ok).
+- `editorial_review.md` — редакционная проверка (состав, замечания, вердикт `awaiting_human`).
 
 ## Ограничения окружения
 
-- CLIP retrieval (`clip_search`) недоступен без `torch`/`transformers` →
-  используется `direct_clip_search` (без CLIP) + ручной отбор по контакт-листам.
+- CLIP retrieval (`clip_search`) в основном venv недоступен, но CPU-torch
+  установлен локально: `PYTHONPATH=projects/business-doc-sample/.pydeps`.
+  Для tool-пути `clip_search` нужен полноценный venv, для проверки кандидатов
+  достаточно `lib/clip_embedder`.
 - Бесплатные источники без ключей: archive_org, loc, wikimedia, nasa, openverse, coverr.
   С ключом: pexels, pixabay, unsplash, nara и др.
 - edge-tts нестабилен: голос `ru-RU-DmitryNeural` периодически отказывает,
@@ -84,8 +93,9 @@ business_doc_qa: passed=true
 
 ## Следующий шаг
 
-1. Утвердить sample (контакт-лист `samples/business-doc-sample/contact_sheet.jpg`,
-   таймлайн `samples/business-doc-sample/artifacts/edit_decisions.json`).
-2. Установить `torch`+`transformers` (или согласовать) для CLIP-проверки эпохи/качества.
+1. Утвердить sample: контакт-лист `samples/business-doc-sample/contact_sheet.jpg`,
+   таймлайн `samples/business-doc-sample/artifacts/edit_decisions.json`,
+   редакционное ревью `samples/business-doc-sample/artifacts/editorial_review.md`.
+2. Для tool-пути CLIP (`clip_search`) установить torch+transformers в основной venv (или согласовать).
 3. Прогнать полный 20–40-минутный эпизод через `/goal`-manifest с утверждёнными кадрами.
 4. По решению человека: слить ветку в main (`git merge --no-ff`) вручную.
