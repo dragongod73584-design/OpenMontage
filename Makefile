@@ -108,6 +108,9 @@ test-contracts: ensure-venv
 preflight: ensure-venv
 	"$(RUN_PYTHON)" -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.provider_menu(), indent=2))"
 
+factory-doctor: ensure-venv
+	"$(RUN_PYTHON)" scripts/factory_doctor.py
+
 hyperframes-doctor: ensure-venv
 	@echo "==> Probing HyperFrames runtime (node/ffmpeg/npx + hyperframes doctor)..."
 	"$(RUN_PYTHON)" -c "from tools.video.hyperframes_compose import HyperFramesCompose; r=HyperFramesCompose().execute({'operation':'doctor'}); import json; print(json.dumps(r.data, indent=2)); print('OK' if r.success else f'FAIL: {r.error}')"
