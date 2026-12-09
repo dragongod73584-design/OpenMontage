@@ -202,7 +202,7 @@ class KaggleVideo(BaseTool):
             kernel_dir.mkdir(parents=True, exist_ok=True)
 
             metadata = {
-                "id": f"openmontage/{KAGGLE_VIDEO_KERNEL_NAME}",
+                "id": f"{os.environ.get('KAGGLE_USERNAME', 'openmontage')}/{KAGGLE_VIDEO_KERNEL_NAME}",
                 "title": KAGGLE_VIDEO_KERNEL_NAME,
                 "code_file": "kernel.py",
                 "language": "python",

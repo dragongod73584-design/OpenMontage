@@ -188,7 +188,7 @@ class KaggleImage(BaseTool):
 
             # Kernel metadata.
             metadata = {
-                "id": f"openmontage/{KAGGLE_IMAGE_KERNEL_NAME}",
+                "id": f"{os.environ.get('KAGGLE_USERNAME', 'openmontage')}/{KAGGLE_IMAGE_KERNEL_NAME}",
                 "title": KAGGLE_IMAGE_KERNEL_NAME,
                 "code_file": "kernel.py",
                 "language": "python",
