@@ -55,7 +55,7 @@
 - Тесты: `tests/contracts/test_editorial_thesis_gate.py` (16 тестов, включая валидацию схемы).
 
 ### E. Спайк Motion Canvas и ECharts (не интеграция)
-- Ветка `track/renderer-spike` (не слита): `docs/RENDERER_SPIKE.md` с замерами.
+- Ветка `track/renderer-spike` (не слита): docs/RENDERER_SPIKE.md с замерами.
 - ECharts 6.1.0: установка 2.7 с; SSR-рендер 1280×720 line chart — **62.6 мс/кадр** (SVG 4801 байт);
   экстраполяция: 3 с @30fps ≈ 5.6 с. Работает в чистом Node без браузера.
 - Motion Canvas 3.17.2: установка 13.3 с; в Node не импортируется (directory imports), в браузере через
