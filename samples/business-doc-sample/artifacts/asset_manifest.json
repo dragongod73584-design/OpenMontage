@@ -1,0 +1,158 @@
+{
+  "version": "1.0",
+  "expected_source": "local",
+  "assets": [
+    {
+      "id": "a01",
+      "type": "video",
+      "path": "assets/video/scene_01.mp4",
+      "source_tool": "direct_clip_search",
+      "scene_id": "s01",
+      "provider": "factory",
+      "model": "archive footage",
+      "visual_type": "real_video",
+      "mock": false,
+      "provenance": {
+        "url": "https://commons.wikimedia.org/wiki/File:RV_assembly_at_Jayco.webm",
+        "creator": "Doug Coldwell",
+        "license": "CC BY-SA 3.0",
+        "commercial_restrictions": "attribution required; share-alike",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "real_video: Товар начинается на заводе."
+    },
+    {
+      "id": "a02",
+      "type": "video",
+      "path": "assets/video/scene_02.mp4",
+      "source_tool": "direct_clip_search",
+      "scene_id": "s02",
+      "provider": "store",
+      "model": "archive footage",
+      "visual_type": "real_video",
+      "mock": false,
+      "provenance": {
+        "url": "https://commons.wikimedia.org/wiki/File:Department_Store_Dec09_A.webm",
+        "creator": "Andrew Lehman",
+        "license": "CC BY-SA 2.0",
+        "commercial_restrictions": "attribution required; share-alike",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "real_video: Оттуда он едет на склад, а потом в универмаг."
+    },
+    {
+      "id": "a03",
+      "type": "video",
+      "path": "assets/video/scene_03.mp4",
+      "source_tool": "direct_clip_search",
+      "scene_id": "s03",
+      "provider": "store",
+      "model": "archive footage",
+      "visual_type": "real_video",
+      "mock": false,
+      "provenance": {
+        "url": "https://commons.wikimedia.org/wiki/File:Department_Store_Dec09_A.webm",
+        "creator": "Andrew Lehman",
+        "license": "CC BY-SA 2.0",
+        "commercial_restrictions": "attribution required; share-alike",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "real_video: Универмаг двадцатого века продавал всё: одежду, ме"
+    },
+    {
+      "id": "a04",
+      "type": "video",
+      "path": "assets/video/scene_04.mp4",
+      "source_tool": "sample_business_doc",
+      "scene_id": "s04",
+      "provider": "archive_org",
+      "model": "still from archive footage",
+      "visual_type": "archive_photo",
+      "mock": false,
+      "provenance": {
+        "url": "local://business-doc-sample/archive-still.jpg",
+        "creator": "кадр из Wolf Wyle closing (Internet Archive)",
+        "license": "Public Domain / CC (archive.org - verify per item)",
+        "commercial_restrictions": "verify on archive.org item page",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "archive_photo: Но каждый магазин - это аренда, склад и сотни сотр"
+    },
+    {
+      "id": "a05",
+      "type": "video",
+      "path": "assets/video/scene_05.mp4",
+      "source_tool": "sample_business_doc",
+      "scene_id": "s05",
+      "provider": "openmontage",
+      "model": "pillow-2d-animation",
+      "visual_type": "2d_animation",
+      "mock": false,
+      "provenance": {
+        "url": "local://business-doc-sample/model.mp4",
+        "creator": "OpenMontage",
+        "license": "generated locally",
+        "commercial_restrictions": "none",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "2d_animation: Постоянные расходы растут, а покупатели уходят в и"
+    },
+    {
+      "id": "a06",
+      "type": "video",
+      "path": "assets/video/scene_06.mp4",
+      "source_tool": "sample_business_doc",
+      "scene_id": "s06",
+      "provider": "openmontage",
+      "model": "pillow-chart (Sears 10-K data)",
+      "visual_type": "chart",
+      "mock": false,
+      "provenance": {
+        "url": "local://business-doc-sample/chart.mp4",
+        "creator": "OpenMontage",
+        "license": "generated locally",
+        "commercial_restrictions": "none",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "chart: Выручка Sears упала с 47 миллиардов долларов в 200"
+    },
+    {
+      "id": "a07",
+      "type": "video",
+      "path": "assets/video/scene_07.mp4",
+      "source_tool": "direct_clip_search",
+      "scene_id": "s07",
+      "provider": "closing",
+      "model": "archive footage",
+      "visual_type": "real_video",
+      "mock": false,
+      "provenance": {
+        "url": "https://archive.org/details/wolf-wyle-closing",
+        "creator": "Lexington Herald Leader (item uploaded to Internet Archive)",
+        "license": "Public Domain / CC (archive.org - verify per item)",
+        "commercial_restrictions": "verify on archive.org item page",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "real_video: В 2018 году Sears подал на банкротство и начал зак"
+    },
+    {
+      "id": "a08",
+      "type": "video",
+      "path": "assets/video/scene_08.mp4",
+      "source_tool": "direct_clip_search",
+      "scene_id": "s08",
+      "provider": "closing",
+      "model": "archive footage",
+      "visual_type": "real_video",
+      "mock": false,
+      "provenance": {
+        "url": "https://archive.org/details/wolf-wyle-closing",
+        "creator": "Lexington Herald Leader (item uploaded to Internet Archive)",
+        "license": "Public Domain / CC (archive.org - verify per item)",
+        "commercial_restrictions": "verify on archive.org item page",
+        "accessed_at": "2026-12-09"
+      },
+      "generation_summary": "real_video: Это история не одного магазина, а целой бизнес-мод"
+    }
+  ]
+}

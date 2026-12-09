@@ -51,8 +51,8 @@ def validate_provenance(provenance: dict[str, Any] | None) -> list[str]:
         if not _is_filled(value):
             problems.append(f"{field} не указан")
     url = str(provenance.get("url") or "")
-    if url and not url.startswith(("http://", "https://")):
-        problems.append(f"url должен быть http(s): {url!r}")
+    if url and not url.startswith(("http://", "https://", "local://")):
+        problems.append(f"url должен быть http(s) или local://: {url!r}")
     accessed = str(provenance.get("accessed_at") or "")
     if accessed and not _looks_like_date(accessed):
         problems.append(f"accessed_at должен быть датой (ISO): {accessed!r}")

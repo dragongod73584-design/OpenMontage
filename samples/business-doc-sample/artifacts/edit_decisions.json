@@ -1,0 +1,98 @@
+{
+  "cuts": [
+    {
+      "cut_id": "s01",
+      "scene_id": "s01",
+      "source": "a01",
+      "start": 0.0,
+      "duration": 6.5,
+      "transition": "cut",
+      "reason": "Товар начинается на заводе.",
+      "visual_type": "real_video",
+      "focus_change": false
+    },
+    {
+      "cut_id": "s02",
+      "scene_id": "s02",
+      "source": "a02",
+      "start": 6.5,
+      "duration": 6.5,
+      "transition": "cut",
+      "reason": "Оттуда он едет на склад, а потом в универмаг.",
+      "visual_type": "real_video",
+      "focus_change": false
+    },
+    {
+      "cut_id": "s03",
+      "scene_id": "s03",
+      "source": "a03",
+      "start": 13.0,
+      "duration": 6.98,
+      "transition": "cut",
+      "reason": "Универмаг двадцатого века продавал всё: одежду, мебель, инст",
+      "visual_type": "real_video",
+      "focus_change": false
+    },
+    {
+      "cut_id": "s04",
+      "scene_id": "s04",
+      "source": "a04",
+      "start": 19.98,
+      "duration": 6.05,
+      "transition": "cut",
+      "reason": "Но каждый магазин - это аренда, склад и сотни сотрудников.",
+      "visual_type": "archive_photo",
+      "focus_change": false
+    },
+    {
+      "cut_id": "s05",
+      "scene_id": "s05",
+      "source": "a05",
+      "start": 26.03,
+      "duration": 5.88,
+      "transition": "cut",
+      "reason": "Постоянные расходы растут, а покупатели уходят в интернет.",
+      "visual_type": "2d_animation",
+      "focus_change": false
+    },
+    {
+      "cut_id": "s06",
+      "scene_id": "s06",
+      "source": "a06",
+      "start": 31.91,
+      "duration": 8.88,
+      "transition": "cut",
+      "reason": "Выручка Sears упала с 47 миллиардов долларов в 2008 до 17 ми",
+      "visual_type": "chart",
+      "focus_change": true
+    },
+    {
+      "cut_id": "s07",
+      "scene_id": "s07",
+      "source": "a07",
+      "start": 40.78,
+      "duration": 7.01,
+      "transition": "cut",
+      "reason": "В 2018 году Sears подал на банкротство и начал закрывать маг",
+      "visual_type": "real_video",
+      "focus_change": false
+    },
+    {
+      "cut_id": "s08",
+      "scene_id": "s08",
+      "source": "a08",
+      "start": 47.79,
+      "duration": 6.5,
+      "transition": "cut",
+      "reason": "Это история не одного магазина, а целой бизнес-модели.",
+      "visual_type": "real_video",
+      "focus_change": false
+    }
+  ],
+  "total_duration_seconds": 54.29,
+  "audio": {
+    "narration": "assets/audio/mix.wav",
+    "music": null
+  },
+  "render_runtime": "ffmpeg"
+}
