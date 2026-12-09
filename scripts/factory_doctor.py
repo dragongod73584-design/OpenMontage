@@ -60,7 +60,19 @@ def _kaggle_available() -> tuple[str, str]:
     has_key = bool(os.environ.get("KAGGLE_KEY"))
     has_cli = shutil.which("kaggle") is not None
     if has_user and has_key and has_cli:
-        return "ok", "KAGGLE_USERNAME/KAGGLE_KEY заданы, kaggle CLI есть"
+        # Реальная проверка авторизации (бесплатный вызов, без GPU).
+        try:
+            probe = subprocess.run(
+                ["kaggle", "kernels", "list", "-m", "--page-size", "1"],
+                capture_output=True, text=True, timeout=60,
+                env={**os.environ},
+            )
+            if probe.returncode == 0:
+                return "ok", "Kaggle API авторизован (kernels list ok)"
+            detail = ((probe.stderr or probe.stdout or "").strip().splitlines() or [""])[0]
+            return "warn", f"ключи есть, но авторизация Kaggle не проходит: {detail[:90]}"
+        except subprocess.TimeoutExpired:
+            return "warn", "ключи есть, но Kaggle API не ответил за 60 с"
     if has_user or has_key:
         return "warn", "частичные учётные данные Kaggle (нужны оба + CLI)"
     if has_cli:

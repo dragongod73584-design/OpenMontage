@@ -136,3 +136,20 @@ Mock- и сток-файлы там, где ожидался Kaggle, счита�
 5. Прочитать `docs/PROGRESS.md` — посмотреть, что сделано, что дальше, что заблокировано.
 6. Продолжить с ближайшего незавершённого пункта P0/P1/P2 из `GOAL_FULL.md`.
 7. Перед концом сеанса обновить `docs/PROGRESS.md` (сделано / дальше / заблокировано, последний коммит), закоммитить и запушить (см. G6, G7).
+
+## Единая инструкция: от выбора ниши до публикации
+
+1. **Выбор ниши.** Решите нишу (человек) → `scripts/new_niche.py <slug> --base animated-explainer --lang ru`
+   создаёт `styles/<slug>.yaml`, `pipeline_defs/<slug>.yaml`, `templates/brief.<slug>.yaml` и тему в
+   `queue/topics.yaml`. Детали: `docs/NICHE_PACK.md`.
+2. **Настройка пакета.** Отредактировать стиль (цвета/шрифты/голос), бриф и тему (см. NICHE_PACK).
+3. **Проверка окружения.** `make factory-doctor` (таблица ok/warn/fail), `make test-contracts`.
+4. **Запуск.** `/factory-run N` (или `/factory-next` для одной темы): проекты создаются в `projects/<id>/`,
+   пайплайн идёт по гейтам из `factory.yaml` (`script` и `publish` ручные).
+5. **QA.** `python scripts/qa_check.py <project_id>` — pass обязателен перед публикацией.
+6. **Миниатюра.** `thumbnail_gen` (1280×720, цвета плейбука).
+7. **Публикация.** `youtube_publish` по умолчанию только dry-run (`publish/metadata.json`);
+   реальная загрузка — только при `YOUTUBE_UPLOAD_ENABLED=true` и явном гейте publish (см. `docs/PUBLISH.md`).
+8. **Аналитика.** После публикации вручную заполнить просмотры/удержание/CTR в `queue/results.csv`
+   (см. `docs/ANALYTICS.md`), сводка — `/factory-status`.
+9. **Возобновление.** После остановки Codespace: `scripts/resume_check.sh` → `docs/PROGRESS.md`.
