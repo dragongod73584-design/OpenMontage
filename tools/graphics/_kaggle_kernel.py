@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-TEMPLATE_PATH = Path(__file__).resolve().parent.parent / "kaggle" / "kernel_template.py"
+TEMPLATE_PATH = Path(__file__).resolve().parent.parent.parent / "kaggle" / "kernel_template.py"
 
 
 def _load_template() -> str:

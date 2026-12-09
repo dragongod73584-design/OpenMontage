@@ -1,5 +1,12 @@
 # BLOCKERS.md — заблокированные треки и темы
 
+## 2026-12-09 — живой тест Kaggle (P1.11)
+**Причина:** `kaggle` CLI 2.2.5 отклоняет сохранённые `KAGGLE_USERNAME`/`KAGGLE_KEY`: `Authentication required to call the Kaggle API`. Нужен `KAGGLE_API_TOKEN` (новый формат) или OAuth `kaggle auth login` — это может сделать только человек.
+**Трек:** O/P1.11
+**Статус:** открыт
+**Действие:** человеку сгенерировать токен на kaggle.com/settings/api и задать `KAGGLE_API_TOKEN`, затем запустить `python scripts/kaggle_live_smoke.py`. Не блокирует остальные треки.
+
+
 ## 2026-12-09 — тест test_registry_catalog_views (edge_tts)
 **Причина:** новый официальный провайдер `edge_tts` (capability=tts) корректно подхватывается авто-дискавери реестра, поэтому жестко прописанный в тесте набор провайдеров `test_phase3_contracts.py::TestCapabilityMetadata::test_registry_catalog_views` теперь не совпадает (появился 'edge_tts'). Тест в ядре; по GOAL_FULL.md ядро не правим.
 **Трек:** F/P0.3 (edge_tts)
