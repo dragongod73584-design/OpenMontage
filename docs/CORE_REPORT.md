@@ -7,7 +7,7 @@
 ### Трек A — Окружение и разведка
 - Python 3.14.2 (требуется ≥3.10), Node v24.22.2 (требуется ≥22.23.4), FFmpeg 4.4 + ffprobe — все OK.
 - `make setup` — venv, зависимости, Remotion (`npm install`), HyperFrames (npx кэширован, v0.10.23), `.env` из `.env.example`.
-- `make test-contracts` — зелёный (1515 passed, 9 skipped до новых тестов; 1542 passed, 9 skipped после всех новых: +19 kaggle +8 qa_check).
+- `make test-contracts` — зелёный (1515 passed, 9 skipped до новых тестов; 1550 passed, 9 skipped после всех новых: +19 kaggle +8 qa_check + tests/test_qa_check.py).
 - `make demo` — рендер `animated-reel-20s` через Remotion прошёл (2.0 МБ).
 - `npx --yes hyperframes doctor` — проходит (опциональные предупреждения: /dev/shm 64МБ, whisper-cpp, Kokoro, MusicGen — не блокируют ядро).
 - `registry.provider_menu_summary()` получена и записана в отчёт.
