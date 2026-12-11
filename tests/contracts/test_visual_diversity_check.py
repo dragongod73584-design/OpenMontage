@@ -1,4 +1,4 @@
-"""Тесты визуальной квоты corporate-falls (GOAL_VISUAL, трек B)."""
+"""Тесты визуальной квоты corporate-falls (GOAL_VISUAL_FIX, трек B)."""
 
 from __future__ import annotations
 
@@ -28,13 +28,22 @@ def _scenes(durations: list[float], scene_type: str = "animation") -> list[dict]
             "type": scene_type,
             "start_seconds": round(t, 3),
             "end_seconds": round(t + dur, 3),
+            "transition_in": ["fade", "slide", "wipe", "cut"][(i - 1) % 4],
         })
         t += dur
     return scenes
 
 
+def _balanced_mapping(scenes: list[dict]) -> dict[str, str]:
+    return {s["id"]: VISUAL_MODES[i % 4] for i, s in enumerate(scenes)}
+
+
+def _base() -> list[dict]:
+    return _scenes([8.0] * 13)  # 104 s
+
+
 def test_all_charts_fails() -> None:
-    scenes = _scenes([10.0] * 10, "diagram")
+    scenes = _scenes([8.0] * 13, "diagram")
     report = check_visual_diversity(scenes)
     assert report["passed"] is False
     assert report["unique_types"] == 1
@@ -43,34 +52,38 @@ def test_all_charts_fails() -> None:
 
 
 def test_four_types_passes() -> None:
-    scenes = _scenes([25.0] * 4)
-    mapping = {f"s{i:02d}": mode for i, mode in enumerate(VISUAL_MODES[:4], 1)}
-    report = check_visual_diversity(scenes, mapping)
+    scenes = _base()
+    report = check_visual_diversity(scenes, _balanced_mapping(scenes))
     assert report["passed"] is True
     assert report["unique_types"] == 4
-    assert all(share == pytest.approx(0.25) for share in report["shares"].values())
+    assert max(report["shares"].values()) <= 0.40
 
 
 def test_five_types_balanced_passes() -> None:
-    scenes = _scenes([20.0] * 5)
-    mapping = {f"s{i:02d}": mode for i, mode in enumerate(VISUAL_MODES, 1)}
+    scenes = _base()
+    mapping = {s["id"]: VISUAL_MODES[i % 5] for i, s in enumerate(scenes)}
     report = check_visual_diversity(scenes, mapping)
     assert report["passed"] is True
     assert report["unique_types"] == 5
 
 
 def test_dominant_type_fails() -> None:
-    scenes = _scenes([60.0, 15.0, 15.0, 15.0])
-    mapping = {"s01": "diagram", "s02": "kinetic_type", "s03": "comparison", "s04": "abstract_2d"}
+    scenes = _scenes([8.0] * 12)  # 96 s
+    mapping = {s["id"]: VISUAL_MODES[i % 4] for i, s in enumerate(scenes)}
+    other = [m for m in VISUAL_MODES if m != "diagram"]
+    for i, s in enumerate(scenes[:8]):
+        mapping[s["id"]] = "diagram"  # 64 s = 66.7%
+    for i, s in enumerate(scenes[8:]):
+        mapping[s["id"]] = other[i % len(other)]
     report = check_visual_diversity(scenes, mapping)
     assert report["passed"] is False
-    assert any("diagram" in f and "57.1%" in f for f in report["failures"])
+    assert any("diagram" in f and "66.7%" in f for f in report["failures"])
     assert not any("типов визуальной подачи" in f for f in report["failures"])
 
 
 def test_short_video_quota_not_applied() -> None:
-    scenes = _scenes([20.0, 20.0, 20.0])
-    mapping = {"s01": "diagram", "s02": "kinetic_type", "s03": "diagram"}
+    scenes = _scenes([8.0] * 8)  # 64 s
+    mapping = {s["id"]: ("diagram" if i % 2 else "kinetic_type") for i, s in enumerate(scenes)}
     report = check_visual_diversity(scenes, mapping)
     assert report["passed"] is True
     assert report["unique_types"] == 2
@@ -78,36 +91,38 @@ def test_short_video_quota_not_applied() -> None:
 
 
 def test_boundary_exactly_90s_not_checked() -> None:
-    scenes = _scenes([45.0, 45.0])
-    mapping = {"s01": "diagram", "s02": "kinetic_type"}
+    scenes = _scenes([8.0] * 11 + [2.0])  # 90.0 s
+    mapping = {s["id"]: ("diagram" if i % 2 else "kinetic_type") for i, s in enumerate(scenes)}
     report = check_visual_diversity(scenes, mapping)
+    assert report["total_seconds"] == pytest.approx(90.0)
     assert report["passed"] is True
 
 
 def test_inference_from_scene_type() -> None:
-    types = ["text_card", "animation", "diagram", "broll"]
-    scenes = _scenes([25.0] * 4)
-    for scene, scene_type in zip(scenes, types):
+    scenes = _scenes([8.0] * 4)
+    for scene, scene_type in zip(scenes, ["text_card", "animation", "diagram", "broll"]):
         scene["type"] = scene_type
     report = check_visual_diversity(scenes)
-    assert report["passed"] is True
     assert report["unique_types"] == 4
     assert any("тип выведен" in w for w in report["warnings"])
 
 
 def test_transition_scene_ignored() -> None:
-    scenes = _scenes([40.0, 5.0, 40.0, 40.0])
+    scenes = _scenes([8.0] * 13)
     scenes[1]["type"] = "transition"
-    mapping = {"s01": "diagram", "s03": "kinetic_type", "s04": "comparison"}
+    mapping = {
+        s["id"]: VISUAL_MODES[i % 3]
+        for i, s in enumerate(sc for sc in scenes if sc["type"] != "transition")
+    }
     report = check_visual_diversity(scenes, mapping)
-    assert report["total_seconds"] == pytest.approx(120.0)
+    assert report["total_seconds"] == pytest.approx(96.0)
     assert report["unique_types"] == 3
     assert report["passed"] is False
 
 
 def test_unknown_mode_raises() -> None:
     with pytest.raises(VisualDiversityError):
-        check_visual_diversity(_scenes([10.0]), {"s01": "motion_graphics"})
+        check_visual_diversity(_scenes([8.0]), {"s01": "motion_graphics"})
 
 
 def test_infer_unknown_scene_type_raises() -> None:
@@ -115,16 +130,68 @@ def test_infer_unknown_scene_type_raises() -> None:
         infer_visual_type("hologram")
 
 
+def test_three_identical_transitions_fail() -> None:
+    scenes = _base()
+    report = check_visual_diversity(
+        scenes, _balanced_mapping(scenes),
+        transitions=["fade", "fade", "fade", "slide"],
+    )
+    assert report["passed"] is False
+    assert any("подряд" in f for f in report["transition_failures"])
+
+
+def test_two_identical_transitions_pass() -> None:
+    scenes = _base()
+    report = check_visual_diversity(
+        scenes, _balanced_mapping(scenes),
+        transitions=["fade", "fade", "slide", "wipe"],
+    )
+    assert report["passed"] is True
+    assert report["transition_failures"] == []
+
+
+def test_scene_over_8s_without_focus_fails() -> None:
+    scenes = _scenes([10.0] + [8.0] * 12)  # 106 s
+    report = check_visual_diversity(scenes, _balanced_mapping(scenes))
+    assert report["passed"] is False
+    assert any("без смены визуального фокуса" in f for f in report["focus_failures"])
+
+
+def test_scene_over_8s_with_focus_passes() -> None:
+    scenes = _scenes([10.0] + [8.0] * 12)  # 106 s
+    report = check_visual_diversity(
+        scenes, _balanced_mapping(scenes), focus_changes={"s01": [5.0]}
+    )
+    assert report["passed"] is True
+    assert report["focus_failures"] == []
+
+
+def test_focus_too_late_fails() -> None:
+    scenes = _scenes([12.0] + [8.0] * 12)
+    report = check_visual_diversity(
+        scenes, _balanced_mapping(scenes), focus_changes={"s01": [9.0]}
+    )
+    assert report["passed"] is False
+    assert any("s01" in f for f in report["focus_failures"])
+
+
+def test_self_test_mode_passes() -> None:
+    proc = subprocess.run([sys.executable, str(SCRIPT), "--self-test"], capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "self-test OK" in proc.stdout
+
+
 def test_cli_pass_and_fail(tmp_path: Path) -> None:
     def write(name: str, mapping: dict) -> Path:
-        scenes = _scenes([25.0] * len(mapping))
+        scenes = _scenes([8.0] * len(mapping))
         payload = {"version": "1.0", "scenes": scenes, "metadata": {"visual_types": mapping}}
         path = tmp_path / name
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return path
 
-    good = write("good.json", {"s01": "diagram", "s02": "kinetic_type", "s03": "comparison", "s04": "abstract_2d"})
-    bad = write("bad.json", {"s01": "diagram", "s02": "diagram", "s03": "diagram", "s04": "diagram"})
+    scenes = _base()
+    good = write("good.json", _balanced_mapping(scenes))
+    bad = write("bad.json", {s["id"]: "diagram" for s in scenes})
 
     ok = subprocess.run([sys.executable, str(SCRIPT), "--scene-plan", str(good), "--json"],
                         capture_output=True, text=True)

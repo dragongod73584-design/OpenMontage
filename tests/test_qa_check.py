@@ -52,6 +52,19 @@ def project(tmp_path, monkeypatch):
     return tmp_path / PROJECTS_DIR_NAME
 
 
+def _write_scene_plan(project_dir: Path, scenes: list[dict],
+                     visual_types: dict[str, str], **meta) -> None:
+    (project_dir / "artifacts").mkdir(parents=True, exist_ok=True)
+    payload = {
+        "version": "1.0",
+        "scenes": scenes,
+        "metadata": {"visual_types": visual_types, **meta},
+    }
+    (project_dir / "artifacts" / "scene_plan.json").write_text(
+        json.dumps(payload, indent=2), encoding="utf-8"
+    )
+
+
 def _run_qa(project_id: str) -> dict:
     from scripts import qa_check
     return qa_check.qa_check(project_id)
@@ -162,3 +175,36 @@ class TestFail:
         report = _run_qa("does-not-exist")
         assert report["passed"] is False
         assert "error" in report
+
+
+class TestVisualDiversityGate:
+    def test_all_charts_blocks_qa(self, project):
+        proj = project / "demo-08"
+        _make_video(proj / "renders" / "final.mp4")
+        _write_manifest(proj, None, [{"path": "assets/a.wav", "provider": "local", "model": "tts"}])
+        scenes = [
+            {"id": f"s{i:02d}", "type": "diagram",
+             "start_seconds": (i - 1) * 10.0, "end_seconds": i * 10.0}
+            for i in range(1, 11)
+        ]
+        _write_scene_plan(proj, scenes, {s["id"]: "diagram" for s in scenes})
+        report = _run_qa("demo-08")
+        assert report["passed"] is False
+        assert report["visual_diversity"]["passed"] is False
+        assert any("visual diversity" in f for f in report["failures"])
+
+    def test_diverse_plan_passes_qa(self, project):
+        proj = project / "demo-09"
+        _make_video(proj / "renders" / "final.mp4")
+        _write_manifest(proj, None, [{"path": "assets/a.wav", "provider": "local", "model": "tts"}])
+        modes = ["diagram", "abstract_2d", "kinetic_type", "comparison"]
+        scenes = [
+            {"id": f"s{i:02d}", "type": "animation",
+             "start_seconds": (i - 1) * 8.0, "end_seconds": i * 8.0,
+             "transition_in": modes[i % 4] and ["fade", "slide", "wipe", "cut"][i % 4]}
+            for i in range(1, 14)
+        ]
+        _write_scene_plan(proj, scenes, {s["id"]: modes[i % 4] for i, s in enumerate(scenes)})
+        report = _run_qa("demo-09")
+        assert report["passed"] is True, report["failures"]
+        assert report["visual_diversity"]["unique_types"] == 4

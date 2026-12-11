@@ -22,6 +22,9 @@ VISUAL_MODES: tuple[str, ...] = (
     "archival",
 )
 
+MAX_SCENE_SECONDS = 8.0
+MAX_SAME_TRANSITIONS = 2
+
 MODE_LABELS_RU: dict[str, str] = {
     "diagram": "диаграмма/график",
     "abstract_2d": "абстрактная 2D-сцена/метафора",
@@ -97,6 +100,71 @@ def classify_scenes(
     return out
 
 
+def check_transitions(
+    transitions: Iterable[str],
+    *,
+    max_same: int = MAX_SAME_TRANSITIONS,
+) -> list[str]:
+    """Возвращает ошибки, если больше `max_same` одинаковых переходов подряд."""
+    if max_same < 1:
+        raise VisualDiversityError("max_same должен быть >= 1")
+    seq = [str(t) for t in transitions if t]
+    failures: list[str] = []
+    run_value, run_len = None, 0
+    for value in seq:
+        if value == run_value:
+            run_len += 1
+        else:
+            run_value, run_len = value, 1
+        if run_len > max_same:
+            failures.append(
+                f"переход {value!r} повторяется {run_len} раз(а) подряд "
+                f"(максимум {max_same})"
+            )
+            run_len = 0  # one failure per run
+    return failures
+
+
+def check_focus_changes(
+    scenes: Iterable[dict[str, Any]],
+    focus_changes: dict[str, list[float]] | None = None,
+    *,
+    max_scene_seconds: float = MAX_SCENE_SECONDS,
+) -> list[str]:
+    """Не больше `max_scene_seconds` на сцену без смены визуального фокуса.
+
+    Смена фокуса для длинной сцены задаётся в `focus_changes`:
+    {scene_id: [секунды от начала сцены, ...]}. Интервалы между сменами
+    (и от последней до конца) не должны превышать лимит.
+    """
+    focus_changes = focus_changes or {}
+    failures: list[str] = []
+    for scene in scenes:
+        if not isinstance(scene, dict):
+            continue
+        start, end = scene.get("start_seconds"), scene.get("end_seconds")
+        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)):
+            continue
+        duration = float(end) - float(start)
+        if duration <= max_scene_seconds + 1e-9:
+            continue
+        sid = str(scene.get("id"))
+        offsets = focus_changes.get(sid) or []
+        if not offsets:
+            failures.append(
+                f"сцена {sid}: {duration:.2f} с > {max_scene_seconds:.0f} с без смены визуального фокуса"
+            )
+            continue
+        points = sorted(float(o) for o in offsets)
+        gaps = [points[0]] + [b - a for a, b in zip(points, points[1:])] + [duration - points[-1]]
+        bad = [g for g in gaps if g > max_scene_seconds + 1e-9]
+        if bad:
+            failures.append(
+                f"сцена {sid}: интервал {max(bad):.2f} с > {max_scene_seconds:.0f} с между сменами фокуса"
+            )
+    return failures
+
+
 def check_visual_diversity(
     scenes: Iterable[dict[str, Any]],
     visual_types: dict[str, str] | None = None,
@@ -104,13 +172,17 @@ def check_visual_diversity(
     min_types: int = 4,
     max_share: float = 0.40,
     threshold_seconds: float = 90.0,
+    transitions: Iterable[str] | None = None,
+    focus_changes: dict[str, list[float]] | None = None,
+    max_scene_seconds: float = MAX_SCENE_SECONDS,
 ) -> dict[str, Any]:
-    """Проверяет квоту. Возвращает отчёт dict с `passed` и причинами."""
+    """Проверяет квоту, переходы и фокус. Возвращает отчёт с `passed`."""
     if min_types < 1:
         raise VisualDiversityError("min_types должен быть >= 1")
     if not 0 < max_share <= 1:
         raise VisualDiversityError("max_share должен быть в (0, 1]")
-    classified = classify_scenes(scenes, visual_types)
+    scene_list = list(scenes)
+    classified = classify_scenes(scene_list, visual_types)
     total = round(sum(c["duration_seconds"] for c in classified), 3)
     if total <= 0:
         raise VisualDiversityError("Нет визуальных сцен с положительной длительностью")
@@ -147,16 +219,24 @@ def check_visual_diversity(
             + ", ".join(inferred_ids)
         )
 
+    transition_failures = check_transitions(transitions or [])
+    focus_failures = check_focus_changes(scene_list, focus_changes, max_scene_seconds=max_scene_seconds)
+    failures.extend(transition_failures)
+    failures.extend(focus_failures)
+
     return {
         "passed": not failures,
         "total_seconds": total,
         "threshold_seconds": threshold_seconds,
         "min_types": min_types,
         "max_share": max_share,
+        "max_scene_seconds": max_scene_seconds,
         "unique_types": len(used),
         "counts_seconds": {m: counts[m] for m in used},
         "shares": {m: round(shares[m], 4) for m in used},
         "failures": failures,
+        "transition_failures": transition_failures,
+        "focus_failures": focus_failures,
         "warnings": warnings,
         "scenes": classified,
     }
