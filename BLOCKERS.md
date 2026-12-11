@@ -1,5 +1,11 @@
 # BLOCKERS.md — заблокированные треки и темы
 
+## 2026-12-11 — GOAL_KAGGLE_LIVE: живой Kaggle так и не авторизован
+**Причина:** в окружении этой сессии заданы `KAGGLE_USERNAME`/`KAGGLE_KEY` и есть `~/.kaggle/kaggle.json`, но `kaggle` CLI отклоняет их: `Authentication required to call the Kaggle API` (требуется `KAGGLE_API_TOKEN` нового формата или OAuth `kaggle auth login`). `KAGGLE_API_TOKEN` в окружении отсутствует. `scripts/kaggle_live_smoke.py` завершился с `FAIL`: оба инструмента (`kaggle_image`, `kaggle_video`) получили отказ на `kaggle kernels push`. Квота Kaggle не расходовалась. Подробный отчёт без секретов: `docs/KAGGLE_LIVE_REPORT.md`.
+**Трек:** GOAL_KAGGLE_LIVE A → B → C (весь живой путь)
+**Статус:** открыт
+**Действие:** человеку сгенерировать новый токен на kaggle.com/settings/api и задать `KAGGLE_API_TOKEN` (или выполнить `kaggle auth login`) в Codespace secrets, перезапустить сессию и повторить `python scripts/kaggle_live_smoke.py`. Живой путь не имитируется.
+
 ## 2026-12-09 — живой тест Kaggle (P1.11)
 **Причина:** `kaggle` CLI 2.2.5 отклоняет сохранённые `KAGGLE_USERNAME`/`KAGGLE_KEY`: `Authentication required to call the Kaggle API`. Нужен `KAGGLE_API_TOKEN` (новый формат) или OAuth `kaggle auth login` — это может сделать только человек.
 **Трек:** O/P1.11
