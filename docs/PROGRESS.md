@@ -17,6 +17,19 @@
 
 ---
 
+## 2026-12-11 (сеанс 6) — GOAL_KAGGLE_LIVE: заблокирован авторизацией Kaggle
+
+### Сделано
+- Проверено наличие учётных данных: `KAGGLE_USERNAME`/`KAGGLE_KEY` и `~/.kaggle/kaggle.json` присутствуют, `KAGGLE_API_TOKEN` отсутствует (значения не выводились).
+- `kaggle` CLI отклоняет оба способа: `Authentication required to call the Kaggle API` (нужен новый `KAGGLE_API_TOKEN` или OAuth).
+- `scripts/kaggle_live_smoke.py` → FAIL: `kaggle kernels push` отклонён для `kaggle_image` и `kaggle_video`; квота не расходовалась. Отчёт без секретов: `docs/KAGGLE_LIVE_REPORT.md`.
+
+### Далее
+- Получить `KAGGLE_API_TOKEN`/OAuth, перезапустить сессию и повторить smoke → треки B и C.
+
+### Заблокировано
+- Живой Kaggle: нужен новый токен или OAuth от человека (`BLOCKERS.md`).
+
 ## 2026-12-11 (сеанс 5) — track/visual-fix: debug-оверлеи + блокирующий visual gate
 
 ### Сделано

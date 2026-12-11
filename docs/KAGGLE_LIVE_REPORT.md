@@ -1,16 +1,43 @@
 # Kaggle live smoke report
 
-- дата: 2026-12-09
-- статус: **заблокировано авторизацией Kaggle** (не имитируется)
-- ключи: `KAGGLE_USERNAME` / `KAGGLE_KEY` присутствуют в `.env`, но `kaggle` CLI 2.2.5
-  требует `KAGGLE_API_TOKEN` (новый формат) или OAuth: `kaggle auth login`.
-  Ответ CLI при попытке: `Authentication required to call the Kaggle API`.
-- попытки: 1 (из максимума 3 по правилам). Повтор не имеет смысла без новых данных от человека.
-- что проверено живьём до отправки: транспорт до `kaggle kernels push` доходит,
-  ошибка авторизации возвращается verbatim, тихой подмены нет.
-- что нужно от человека: сгенерировать API-токен на https://www.kaggle.com/settings/api,
-  задать `KAGGLE_API_TOKEN` (или `kaggle auth login`), затем
-  `python scripts/kaggle_live_smoke.py` (расходует квоту Kaggle).
-- код готов: `scripts/kaggle_live_smoke.py` (картинка + 5-секундный клип через
-  `kaggle_image`/`kaggle_video`), при отсутствии рабочих ключей честно пишет
-  `pending: нет ключей`.
+- дата: 2026-12-11T10:12:37.644980+00:00
+- ключи: заданы (KAGGLE_USERNAME / KAGGLE_KEY; значения не пишутся)
+
+- kaggle_image: FAIL (kaggle kernels push failed (exit 1): Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token)
+- kaggle_video: FAIL (kaggle kernels push failed (exit 1): Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token)
+
+- итог: FAIL
