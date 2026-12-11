@@ -7,7 +7,9 @@ import pytest
 from lib.shot_list import (
     ShotListError,
     coverage_report,
+    normalize_phrase,
     real_footage_share,
+    validate_against_script,
     validate_shot_list,
 )
 
@@ -89,3 +91,46 @@ class TestCoverage:
         report = coverage_report(_list(_beat("b-001")), script_sections=["b", "missing"])
         assert "missing" in report["missing_sections"]
         assert report["ok"] is False
+
+
+class TestScriptMatching:
+    """Точное соответствие фраз сценарию: без обрезания предложений."""
+
+    SCRIPT = [
+        {"id": "s1", "text": "Sears начал как каталог посылочной торговли в 1886 году."},
+        {"id": "s2", "text": "Первый магазин открылся в 1925 году. Через сто лет почти все закрыты."},
+    ]
+
+    def _list(self, phrases: list[str]) -> dict:
+        return _list(
+            *[
+                _beat(f"b-{i:03d}", phrase=p)
+                for i, p in enumerate(phrases, start=1)
+            ]
+        )
+
+    def test_exact_sentences_pass(self):
+        data = self._list([
+            "Sears начал как каталог посылочной торговли в 1886 году.",
+            "Первый магазин открылся в 1925 году.",
+            "Через сто лет почти все закрыты.",
+        ])
+        validate_against_script(data, self.SCRIPT)
+
+    def test_truncated_phrase_fails(self):
+        data = self._list([
+            "Sears начал как каталог",
+            "Первый магазин открылся в 1925 году.",
+            "Через сто лет почти все закрыты.",
+        ])
+        with pytest.raises(ShotListError):
+            validate_against_script(data, self.SCRIPT)
+
+    def test_missing_section_fails(self):
+        data = self._list(["Sears начал как каталог посылочной торговли в 1886 году."])
+        with pytest.raises(ShotListError) as exc:
+            validate_against_script(data, self.SCRIPT)
+        assert "не покрыто" in str(exc.value)
+
+    def test_normalization_handles_case_and_whitespace(self):
+        assert normalize_phrase("  Sears   НАЧАЛ  ") == normalize_phrase("sears начал")

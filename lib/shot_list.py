@@ -92,6 +92,72 @@ def _duration(beat: dict[str, Any]) -> float:
     return 0.0
 
 
+def normalize_phrase(text: str) -> str:
+    """Нормализация фразы для точного сравнения (пробелы/регистр/кавычки)."""
+    import re
+
+    text = (text or "").replace("ё", "е").replace("Ё", "Е")
+    text = re.sub(r"[\s\u00a0]+", " ", text)
+    return text.strip().lower()
+
+
+def _section_candidates(text: str) -> list[str]:
+    """Полные предложения секции (или весь текст, если предложений нет)."""
+    import re
+
+    normalized = normalize_phrase(text)
+    if not normalized:
+        return []
+    sentences = [
+        normalize_phrase(s)
+        for s in re.split(r"(?<=[.!?…])\s+", text)
+        if normalize_phrase(s)
+    ]
+    return sentences or [normalized]
+
+
+def validate_against_script(
+    data: dict[str, Any],
+    script_sections: list[dict[str, Any]] | list[str],
+) -> None:
+    """Точное соответствие фраз сценария и shot list.
+
+    - каждая фраза бита должна ТОЧНО совпадать с секцией сценария или с её
+      полным предложением (обрезанные префиксы запрещены);
+    - каждое предложение каждой секции должно быть покрыто битом.
+
+    Бросает ShotListError со списком нарушений.
+    """
+    texts: list[str] = []
+    for section in script_sections:
+        if isinstance(section, dict):
+            texts.append(str(section.get("text") or ""))
+        else:
+            texts.append(str(section))
+
+    candidates: list[tuple[int, str]] = []
+    for idx, text in enumerate(texts):
+        for candidate in _section_candidates(text):
+            candidates.append((idx, candidate))
+    candidate_set = {c for _, c in candidates}
+
+    problems: list[str] = []
+    beats = data.get("beats") or []
+    for beat in beats:
+        bp = normalize_phrase(str(beat.get("phrase") or ""))
+        if bp not in candidate_set:
+            problems.append(
+                f"{beat.get('beat_id')}: фраза не совпадает точно ни с секцией, ни с полным "
+                f"предложением сценария: {str(beat.get('phrase'))[:80]!r}"
+            )
+    covered = {bp for b in beats for bp in [normalize_phrase(str(b.get("phrase") or ""))]}
+    for idx, candidate in candidates:
+        if candidate not in covered:
+            problems.append(f"предложение секции #{idx + 1} не покрыто ни одним битом: {candidate[:80]!r}")
+    if problems:
+        raise ShotListError("; ".join(problems))
+
+
 def real_footage_share(data: dict[str, Any]) -> float:
     """Доля хронометража под real_video (по длительностям битов)."""
     total = 0.0
