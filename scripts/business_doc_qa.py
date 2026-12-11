@@ -1,14 +1,25 @@
 #!/usr/bin/env python3
 """scripts/business_doc_qa.py <project_id> [--projects-dir DIR] [--json]
 
-QA для бизнес-документалистики. Проверяет:
-  - долю реального видео (real_video в хронометраже; ориентир 60–70%);
-  - статичные отрезки (ни один cut > 8 c без смены визуального фокуса);
-  - повторы (один и тот же ассет/файл дважды);
-  - соответствие сцене (cut ссылается на существующий ассет, сцена из scene_plan);
-  - битые файлы (ffprobe каждого ассета: читается, длительность > 0);
-  - звук (у final.mp4 есть аудиопоток);
-  - лицензии (provenance каждого ассета: url, creator, license, commercial_restrictions, accessed_at).
+QA для бизнес-документалистики (расширенный).
+
+Проверяет:
+  - final.mp4: существует, читается ffprobe, есть видео- и аудиопоток;
+  - долю реального видео (ориентир 60–70%);
+  - статичные отрезки (cut > 8 c без смены фокуса И без реального движения кадров);
+  - реальное движение кадров (разница кадров начала/конца отрезка), а не только длительность;
+  - повторы/дубли (URL, provider ID, SHA256, perceptual hash); повторное использование
+    одного источника только с разными source_in/source_out и объяснением;
+  - соответствие сцене: cut ссылается на существующий ассет, scene_id есть в scene_plan;
+  - битые файлы каждого ассета;
+  - звук (аудиопоток у final.mp4);
+  - лицензии: права на уровне файла; неизвестные права БЛОКИРУЮТ публикацию
+    (Archive.org не считается автоматически Public Domain);
+  - качество кадров: разрешение под 1080p, длительность, кадрирование, размытие,
+    эпоха для архивных материалов, предметная достоверность;
+  - разнообразие планов и монт��ж (shot_size, source_in/source_out);
+  - цветовой QA: не только яркость (luma, насыщенность, гистограмма тона);
+  - shot list: валидность и точное соответствие фразам сценария (если есть).
 
 Код возврата: 0 если passed, 1 если есть ошибки, 2 если проект не найден.
 """
@@ -17,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import subprocess
 import sys
 from collections import Counter
@@ -26,12 +38,27 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
+from lib.asset_dedup import DedupError, dhash, find_duplicates, hamming  # noqa: E402
+from lib.frame_quality import (  # noqa: E402
+    era_check,
+    probe_media,
+    quality_check,
+    resolution_check,
+    subject_fidelity_check,
+)
+from lib.license_policy import classify_license, publish_rights_gate  # noqa: E402
 from lib.source_provenance import commercial_warning, validate_provenance  # noqa: E402
 
 DEFAULT_PROJECTS_DIR = REPO_ROOT / "projects"
 MAX_STATIC_SECONDS = 8.0
 REAL_VIDEO_TARGET = (0.60, 0.70)
 REAL_VIDEO_TOLERANCE = 0.15
+MIN_MOTION_DIFF = 0.004  # средняя абсолютная разница кадров (0..1) — «кадр реально движется»
+
+# Цветовой QA (несколько метрик, пороги эвристические и описаны в отчёте).
+COLOR_LUMA_STD_WARN = 35.0
+COLOR_SAT_STD_WARN = 0.25
+COLOR_HIST_DIST_WARN = 0.60
 
 
 def _load_json(path: Path) -> dict[str, Any] | None:
@@ -88,24 +115,101 @@ def _visual_type(asset: dict[str, Any]) -> str:
     return "still"
 
 
+def _frame_gray(path: Path, at: float) -> Any:
+    """Серый кадр 160px шириной как numpy-массив (для motion/color)."""
+    import numpy as np
+    from PIL import Image
+
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-ss", f"{max(at, 0):.2f}", "-i", str(path),
+         "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+        capture_output=True, timeout=120,
+    )
+    if proc.returncode != 0 or not proc.stdout:
+        return None
+    import io
+
+    with Image.open(io.BytesIO(proc.stdout)) as img:
+        gray = img.convert("L")
+        ratio = 160 / gray.width
+        small = gray.resize((160, max(1, int(gray.height * ratio))))
+        return np.asarray(small, dtype=float) / 255.0
+
+
+def _color_stats(path: Path, at: float) -> dict[str, float] | None:
+    """Средние RGB/luma/насыщенность и гистограмма тона для кадра."""
+    import io
+
+    import numpy as np
+    from PIL import Image
+
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-ss", f"{max(at, 0):.2f}", "-i", str(path),
+         "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+        capture_output=True, timeout=120,
+    )
+    if proc.returncode != 0 or not proc.stdout:
+        return None
+    with Image.open(io.BytesIO(proc.stdout)) as img:
+        rgb = np.asarray(img.convert("RGB").resize((64, 36)), dtype=float)
+        hsv = np.asarray(img.convert("HSV").resize((64, 36)), dtype=float)
+    r, g, b = rgb[..., 0].mean(), rgb[..., 1].mean(), rgb[..., 2].mean()
+    luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    hue_hist = np.histogram(hsv[..., 0], bins=8, range=(0, 255))[0].astype(float)
+    hue_hist = hue_hist / (hue_hist.sum() or 1.0)
+    return {
+        "rgb": [round(float(r)), round(float(g)), round(float(b))],
+        "luma": round(float(luma), 1),
+        "saturation": round(float(hsv[..., 1].mean() / 255.0), 3),
+        "hue_hist": [round(float(v), 3) for v in hue_hist],
+    }
+
+
+def _hist_distance(a: list[float], b: list[float]) -> float:
+    """Bhattacharyya-подобное расстояние между гистограммами тона (0..1)."""
+    import math
+
+    bc = sum(math.sqrt(x * y) for x, y in zip(a, b))
+    return round(1.0 - bc, 3)
+
+
+def _motion_diff(path: Path, start: float, end: float) -> float | None:
+    """Средняя абсолютная разница двух кадров отрезка (0..1). None если не читается."""
+    import numpy as np
+
+    span = max(end - start, 0.1)
+    a = _frame_gray(path, start + span * 0.2)
+    b = _frame_gray(path, start + span * 0.8)
+    if a is None or b is None or a.shape != b.shape:
+        return None
+    return round(float(np.abs(a - b).mean()), 4)
+
+
 def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str, Any]:
     base = Path(projects_dir) if projects_dir is not None else DEFAULT_PROJECTS_DIR
     project_dir = base / project_id
     checks: list[dict[str, Any]] = []
     stats: dict[str, Any] = {}
+    failures: list[str] = []
 
     def add(name: str, ok: bool, detail: str) -> None:
         checks.append({"name": name, "ok": ok, "detail": detail})
+        if not ok:
+            failures.append(f"{name}: {detail}")
 
     if not project_dir.is_dir():
-        return {"project_id": project_id, "passed": False, "checks": [{"name": "проект", "ok": False, "detail": f"не найден: {project_dir}"}], "stats": {}}
+        return {"project_id": project_id, "passed": False, "publish_ready": False,
+                "checks": [{"name": "проект", "ok": False, "detail": f"не найден: {project_dir}"}],
+                "failures": [f"проект не найден: {project_dir}"], "stats": {}, "error": "project not found"}
 
     final_mp4 = project_dir / "renders" / "final.mp4"
     manifest = _artifact(project_dir, "asset_manifest")
     edit = _artifact(project_dir, "edit_decisions")
     scene_plan = _artifact(project_dir, "scene_plan")
+    shot_list = _artifact(project_dir, "shot_list")
+    script = _artifact(project_dir, "script")
 
-    # --- final.mp4 + звук ---
+    # --- final.mp4: существование, потоки, 1080p ---
     if not final_mp4.is_file():
         add("final.mp4 существует", False, str(final_mp4))
     else:
@@ -121,8 +225,12 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             add("аудиопоток (звук)", has_audio, "есть" if has_audio else "нет")
             duration = (info.get("format") or {}).get("duration")
             stats["final_duration"] = float(duration) if duration else 0.0
+            video_stream = next((s for s in streams if s.get("codec_type") == "video"), {})
+            width, height = int(video_stream.get("width") or 0), int(video_stream.get("height") or 0)
+            res = resolution_check(width, height)
+            add("final 1080p (>=1920x1080)", res["ok"], f"{width}x{height} {res['reasons'] or ''}".strip())
 
-    # --- asset_manifest: provenance, битые файлы ---
+    # --- asset_manifest: provenance, лицензии, качество кадров, эпоха ---
     assets: list[dict[str, Any]] = []
     if manifest is None:
         add("asset_manifest существует", False, "artifacts/asset_manifest.json(.yaml)")
@@ -130,44 +238,77 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
         add("asset_manifest существует", True, "ok")
         assets = manifest.get("assets") or []
         add("манифест содержит ассеты", bool(assets), f"{len(assets)} ассет(ов)")
-        asset_ids: Counter[str] = Counter()
         for asset in assets:
             aid = asset.get("id", "?")
-            asset_ids[str(aid)] += 1
             problems = validate_provenance(asset.get("provenance") or asset)
-            add(f"лицензия/происхождение {aid}", not problems, "; ".join(problems) if problems else "ok")
+            add(f"provenance {aid}", not problems, "; ".join(problems) if problems else "ok")
             warning = commercial_warning(asset)
             if warning:
                 add(f"коммерческие ограничения {aid}", True, f"WARN: {warning}")
             rel = asset.get("path")
-            if rel:
-                asset_path = project_dir / rel
-                if not asset_path.is_file():
-                    add(f"файл {aid} существует", False, str(asset_path))
-                else:
-                    info = _ffprobe(asset_path) if asset.get("type") in ("video", "audio", "narration") or asset_path.suffix in (".mp4", ".mov", ".webm", ".wav", ".mp3") else None
-                    if info is not None:
-                        dur = float((info.get("format") or {}).get("duration") or 0)
-                        add(f"файл {aid} читается", dur > 0, f"{dur:.2f} c")
-                    else:
-                        add(f"файл {aid} существует", True, str(asset_path))
-        dupes = [aid for aid, count in asset_ids.items() if count > 1]
-        add("нет дубликатов id в манифесте", not dupes, f"дубликаты: {dupes}" if dupes else "ok")
+            if not rel:
+                add(f"путь {aid}", False, "path не указан")
+                continue
+            asset_path = project_dir / rel
+            if not asset_path.is_file():
+                add(f"файл {aid} существует", False, str(asset_path))
+                continue
+            if asset.get("type") in ("video", "audio", "narration") or asset_path.suffix in (
+                ".mp4", ".mov", ".webm", ".wav", ".mp3",
+            ):
+                try:
+                    q = quality_check(asset_path, workdir=project_dir / "work" / "qa" / str(aid))
+                except Exception as exc:  # noqa: BLE001
+                    add(f"файл {aid} читается", False, f"ошибка анализа: {exc}")
+                    continue
+                add(f"файл {aid} читается", q["duration"] > 0, f"{q['duration']} c, {q['width']}x{q['height']}")
+                add(f"разрешение {aid}", q["resolution"]["ok"],
+                    f"{q['width']}x{q['height']} upscale={q['resolution']['upscale_x']}x "
+                    f"{q['resolution']['reasons'] or ''}".strip())
+                add(f"резкость {aid}", q.get("blur_ok", True),
+                    f"blur scores {q.get('blur_scores')}")
+            else:
+                add(f"файл {aid} существует", True, str(asset_path))
 
-    # --- edit timeline: доля реального видео, статичные отрезки, повторы, соответствие сцене ---
+            era = era_check(asset)
+            add(f"эпоха {aid}", era["ok"], era["reason"] or "ok")
+            claimed = asset.get("claimed_subject") or ""
+            tags = asset.get("source_tags") or ""
+            if claimed and tags:
+                fid = subject_fidelity_check(claimed, tags)
+                add(f"предметная достоверность {aid}", fid["ok"], fid["reason"] or f"overlap={fid['overlap']}")
+
+    # --- лицензии: publish-гейт ---
+    rights = publish_rights_gate(assets)
+    add("права на публикацию", rights["allowed"], "; ".join(rights["reasons"]) or "все лицензии известны и разрешены")
+    stats["publish_ready"] = rights["allowed"]
+    if rights["attribution"]:
+        stats["attribution_required"] = rights["attribution"]
+
+    # --- дубли ---
+    if assets:
+        try:
+            dupes = find_duplicates(assets, project_dir)
+        except DedupError as exc:
+            add("проверка дублей", False, str(exc))
+            dupes = []
+        add("нет дублей/повторного использования", not dupes,
+            "; ".join(d["detail"] for d in dupes) if dupes else "ok")
+        stats["duplicates"] = dupes
+
+    # --- edit timeline: доля real_video, движение, повторы, разнообразие, цвет ---
     asset_by_id = {str(a.get("id")): a for a in assets}
-    cuts: list[dict[str, Any]] = []
-    if edit is not None:
-        cuts = list(edit.get("cuts") or [])
+    cuts: list[dict[str, Any]] = list(edit.get("cuts") or []) if edit else []
     if not cuts:
         add("edit_decisions с cuts", False, "нет cuts (artifacts/edit_decisions.json)")
     else:
         add("edit_decisions с cuts", True, f"{len(cuts)} cut(ов)")
-
-        total = 0.0
-        real = 0.0
+        total = real = 0.0
         used_sources: Counter[str] = Counter()
         static_violations: list[str] = []
+        motion_failures: list[str] = []
+        missing_in_out: list[str] = []
+        shot_sizes: list[str] = []
         for cut in cuts:
             dur = float(cut.get("duration") or 0)
             total += dur
@@ -177,43 +318,118 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             vt = _visual_type(asset) if asset else str(cut.get("visual_type") or "")
             if vt == "real_video":
                 real += dur
+            size = str(cut.get("shot_size") or asset.get("shot_size") or "")
+            if size:
+                shot_sizes.append(size)
+
+            if asset and asset.get("type") == "video":
+                if cut.get("source_in") is None or cut.get("source_out") is None:
+                    missing_in_out.append(cut.get("cut_id", src))
+                asset_path = project_dir / str(asset.get("path") or "")
+                if asset_path.is_file() and cut.get("source_in") is not None:
+                    diff = _motion_diff(asset_path, float(cut["source_in"]), float(cut["source_out"]))
+                    if diff is not None and diff < MIN_MOTION_DIFF and not cut.get("focus_change"):
+                        motion_failures.append(f"{cut.get('cut_id', src)}: diff={diff}")
             if dur > MAX_STATIC_SECONDS and not cut.get("focus_change"):
-                static_violations.append(f"{cut.get('cut_id', src)}: {dur:.1f} c")
+                # допускается только если кадр реально движется
+                if asset and asset.get("type") == "image" and not cut.get("camera_motion"):
+                    static_violations.append(f"{cut.get('cut_id', src)}: {dur:.1f} c без движения")
+                elif asset and asset.get("type") == "video":
+                    asset_path = project_dir / str(asset.get("path") or "")
+                    diff = None
+                    if asset_path.is_file() and cut.get("source_in") is not None:
+                        diff = _motion_diff(asset_path, float(cut["source_in"]), float(cut["source_out"]))
+                    if diff is None or diff < MIN_MOTION_DIFF:
+                        static_violations.append(f"{cut.get('cut_id', src)}: {dur:.1f} c статично")
+                else:
+                    static_violations.append(f"{cut.get('cut_id', src)}: {dur:.1f} c")
+
             if scene_plan and cut.get("scene_id"):
                 scenes = {str(s.get("scene_id") or s.get("id")) for s in (scene_plan.get("scenes") or [])}
                 if scenes and str(cut["scene_id"]) not in scenes:
-                    add(f"сцена {cut.get('cut_id', src)} в scene_plan", False, f"scene_id={cut['scene_id']} отсутствует")
+                    add(f"сцена {cut.get('cut_id', src)} в scene_plan", False,
+                        f"scene_id={cut['scene_id']} отсутствует")
 
         share = real / total if total > 0 else 0.0
         stats["real_video_share"] = round(share, 3)
         stats["timeline_duration"] = round(total, 2)
         low, high = REAL_VIDEO_TARGET
-        ok_share = (low - REAL_VIDEO_TOLERANCE) <= share <= (high + REAL_VIDEO_TOLERANCE)
-        add(
-            "доля реального видео",
-            ok_share,
-            f"{share:.0%} (ориентир 60–70%)",
-        )
-        add(
-            "нет статичных отрезков > 8 c",
-            not static_violations,
-            f"нарушения: {static_violations}" if static_violations else "ok",
-        )
+        add("доля реального видео", (low - REAL_VIDEO_TOLERANCE) <= share <= (high + REAL_VIDEO_TOLERANCE),
+            f"{share:.0%} (ориентир 60–70%)")
+        add("нет статичных отрезков > 8 c", not static_violations,
+            f"нарушения: {static_violations}" if static_violations else "ok")
+        add("реальное движение кадров", not motion_failures,
+            f"без движения: {motion_failures}" if motion_failures else "ok")
+        add("source_in/source_out записаны", not missing_in_out,
+            f"нет у: {missing_in_out}" if missing_in_out else "ok")
         repeated = [src for src, count in used_sources.items() if count > 1 and src]
-        add(
-            "нет повторов одного ассета",
-            not repeated,
-            f"повторяются: {sorted(set(repeated))}" if repeated else "ok",
-        )
+        add("нет повторов одного ассета", not repeated,
+            f"повторяются: {sorted(set(repeated))}" if repeated else "ok")
         missing_sources = [src for src in used_sources if src and src not in asset_by_id]
-        add(
-            "все cut-ы ссылаются на ассеты манифеста",
-            not missing_sources,
-            f"нет в манифесте: {sorted(set(missing_sources))}" if missing_sources else "ok",
-        )
+        add("все cut-ы ссылаются на ассеты манифеста", not missing_sources,
+            f"нет в манифесте: {sorted(set(missing_sources))}" if missing_sources else "ok")
+        if len(shot_sizes) >= 4:
+            distinct = len(set(shot_sizes))
+            runs = max(len(list(group)) for _, group in __import__("itertools").groupby(shot_sizes))
+            add("разнообразие планов", distinct >= 3 and runs <= 2,
+                f"{distinct} разных планов, max серия одного = {runs}")
+
+        # --- цветовой QA: luma + saturation + hue histogram ---
+        color_rows = []
+        for cut in cuts:
+            t = float(cut.get("start") or 0) + float(cut.get("duration") or 0) / 2
+            row = _color_stats(final_mp4, t) if final_mp4.is_file() else None
+            if row:
+                row["cut_id"] = cut.get("cut_id")
+                color_rows.append(row)
+        if len(color_rows) >= 2:
+            lumas = [r["luma"] for r in color_rows]
+            sats = [r["saturation"] for r in color_rows]
+            hist_dists = []
+            for i in range(len(color_rows) - 1):
+                hist_dists.append(_hist_distance(color_rows[i]["hue_hist"], color_rows[i + 1]["hue_hist"]))
+            luma_std = round(statistics.pstdev(lumas), 1)
+            sat_std = round(statistics.pstdev(sats), 3)
+            max_hist = max(hist_dists) if hist_dists else 0.0
+            stats["color"] = {
+                "luma_std": luma_std, "sat_std": sat_std,
+                "max_adjacent_hist_distance": max_hist,
+                "scenes": [{k: r[k] for k in ("cut_id", "luma", "saturation")} for r in color_rows],
+            }
+            add("цвет: яркость", luma_std <= COLOR_LUMA_STD_WARN,
+                f"luma std={luma_std} (порог {COLOR_LUMA_STD_WARN})")
+            add("цвет: насыщенность", sat_std <= COLOR_SAT_STD_WARN,
+                f"sat std={sat_std} (порог {COLOR_SAT_STD_WARN})")
+            add("цвет: тон между соседними сценами", max_hist <= COLOR_HIST_DIST_WARN,
+                f"max hist dist={max_hist} (порог {COLOR_HIST_DIST_WARN})")
+
+    # --- shot list: валидность и точное соответствие сценарию ---
+    if shot_list is not None:
+        from lib.shot_list import ShotListError, validate_against_script, validate_shot_list
+
+        try:
+            validate_shot_list(shot_list)
+            add("shot_list валиден", True, "ok")
+        except ShotListError as exc:
+            add("shot_list валиден", False, str(exc))
+        if script:
+            sections = script.get("sections") or []
+            try:
+                validate_against_script(shot_list, sections)
+                add("shot_list соответствует сценарию", True, "все фразы покрыты")
+            except ShotListError as exc:
+                add("shot_list соответствует сценарию", False, str(exc)[:400])
 
     passed = all(c["ok"] for c in checks)
-    return {"project_id": project_id, "passed": passed, "checks": checks, "stats": stats}
+    return {
+        "project_id": project_id,
+        "passed": passed,
+        "publish_ready": bool(stats.get("publish_ready")),
+        "checks": checks,
+        "failures": failures,
+        "stats": stats,
+        "error": None,
+    }
 
 
 def main(argv: list[str]) -> int:
@@ -230,11 +446,14 @@ def main(argv: list[str]) -> int:
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
-        print(f"Business-doc QA: {report['project_id']} -> {'PASS' if report['passed'] else 'FAIL'}")
+        print(f"Business-doc QA: {report['project_id']} -> "
+              f"{'PASS' if report['passed'] else 'FAIL'} "
+              f"(publish_ready={'да' if report['publish_ready'] else 'нет'})")
         for check in report["checks"]:
             print(f"  [{'OK' if check['ok'] else 'FAIL'}] {check['name']}: {check['detail']}")
         if report["stats"]:
-            print(f"  stats: {report['stats']}")
+            brief = {k: v for k, v in report["stats"].items() if k not in ("duplicates", "attribution_required")}
+            print(f"  stats: {json.dumps(brief, ensure_ascii=False)[:1200]}")
     if not (Path(args.projects_dir or DEFAULT_PROJECTS_DIR) / args.project_id).is_dir():
         return 2
     return 0 if report["passed"] else 1
