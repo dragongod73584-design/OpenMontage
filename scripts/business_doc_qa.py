@@ -322,7 +322,7 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             if size:
                 shot_sizes.append(size)
 
-            if asset and asset.get("type") == "video":
+            if asset and asset.get("type") == "video" and vt == "real_video":
                 if cut.get("source_in") is None or cut.get("source_out") is None:
                     missing_in_out.append(cut.get("cut_id", src))
                 asset_path = project_dir / str(asset.get("path") or "")
@@ -386,7 +386,12 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             lumas = [r["luma"] for r in color_rows]
             sats = [r["saturation"] for r in color_rows]
             hist_dists = []
+            skipped_grayscale = 0
             for i in range(len(color_rows) - 1):
+                # Тон не определён для ч/б кадров: сравниваем только насыщенные.
+                if color_rows[i]["saturation"] < 0.10 or color_rows[i + 1]["saturation"] < 0.10:
+                    skipped_grayscale += 1
+                    continue
                 hist_dists.append(_hist_distance(color_rows[i]["hue_hist"], color_rows[i + 1]["hue_hist"]))
             luma_std = round(statistics.pstdev(lumas), 1)
             sat_std = round(statistics.pstdev(sats), 3)
@@ -394,6 +399,7 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             stats["color"] = {
                 "luma_std": luma_std, "sat_std": sat_std,
                 "max_adjacent_hist_distance": max_hist,
+                "grayscale_pairs_skipped": skipped_grayscale,
                 "scenes": [{k: r[k] for k in ("cut_id", "luma", "saturation")} for r in color_rows],
             }
             add("цвет: яркость", luma_std <= COLOR_LUMA_STD_WARN,
@@ -401,7 +407,8 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             add("цвет: насыщенность", sat_std <= COLOR_SAT_STD_WARN,
                 f"sat std={sat_std} (порог {COLOR_SAT_STD_WARN})")
             add("цвет: тон между соседними сценами", max_hist <= COLOR_HIST_DIST_WARN,
-                f"max hist dist={max_hist} (порог {COLOR_HIST_DIST_WARN})")
+                f"max hist dist={max_hist} (порог {COLOR_HIST_DIST_WARN}, "
+                f"ч/б пар пропущено: {skipped_grayscale})")
 
     # --- shot list: валидность и точное соответствие сценарию ---
     if shot_list is not None:

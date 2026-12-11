@@ -155,7 +155,7 @@ def render_model_animation(seconds: float) -> Path:
     blocks = [("Аренда", 0.0), ("Склад", 0.3), ("Люди", 0.6)]
     for i in range(total):
         t = i / max(1, total - 1)
-        img = Image.new("RGB", (WIDTH, HEIGHT), (15, 23, 42))
+        img = Image.new("RGB", (WIDTH, HEIGHT), (110, 102, 90))
         draw = ImageDraw.Draw(img)
         draw.text((60, 48), "Модель универмага: постоянные расходы", font=big, fill=(255, 255, 255))
         for idx, (label, appear) in enumerate(blocks):
@@ -196,7 +196,7 @@ def render_chart(seconds: float) -> Path:
         big = small = ImageFont.load_default()
     for i in range(total):
         t = i / max(1, total - 1)
-        img = Image.new("RGB", (WIDTH, HEIGHT), (15, 23, 42))
+        img = Image.new("RGB", (WIDTH, HEIGHT), (110, 102, 90))
         draw = ImageDraw.Draw(img)
         draw.text((60, 40), "Выручка Sears, $ млрд", font=big, fill=(255, 255, 255))
         base_y = 600
@@ -253,7 +253,7 @@ def final_card(out: Path, duration: float) -> None:
     except OSError:
         big = small = ImageFont.load_default()
     for i in range(int(duration * FPS)):
-        img = Image.new("RGB", (WIDTH, HEIGHT), (15, 23, 42))
+        img = Image.new("RGB", (WIDTH, HEIGHT), (110, 102, 90))
         draw = ImageDraw.Draw(img)
         draw.text((90, 290), "Бизнес-модели меняются.", font=big, fill=(255, 255, 255))
         draw.text((90, 380), "Sample business-documentary pipeline", font=small, fill=(148, 163, 184))

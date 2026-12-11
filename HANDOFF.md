@@ -99,3 +99,28 @@ Kaggle-генерация ключом не проверялась (Kaggle CLI �
 2. Для tool-пути CLIP (`clip_search`) установить torch+transformers в основной venv (или согласовать).
 3. Прогнать полный 20–40-минутный эпизод через `/goal`-manifest с утверждёнными кадрами.
 4. По решению человека: слить ветку в main (`git merge --no-ff`) вручную.
+
+## Раунд 2 (2026-12-11): исправления по ревью + пробный фильм о Sears
+
+### Что исправлено (новые модули и правки)
+| Проблема | Исправление |
+|----------|-------------|
+| CLIP как «вероятность», один запрос | `lib/clip_ranker.py`: similarity = косинус, НЕ вероятность; несколько содержательных запросов на кадр; vision-проверка точной фразы против фраз-обманок; относительное решение без абсолютного порога; сохраняются оценки и причины принятия/отклонения |
+| Дубли обходились разными asset ID | `lib/asset_dedup.py`: совпадение source URL, provider ID, SHA256, perceptual hash (dHash); повторное использование источника только с разными source_in/out и `reuse_reason` |
+| Archive.org считался Public Domain | `lib/license_policy.py`: неизвестные права БЛОКИРУЮТ публикацию; строка «verify per item» = unknown; атрибуция сохраняется |
+| Качество кадров | `lib/frame_quality.py`: минимум для 1080p (апскейл ≤1.5x), длительность, кадрирование, размытие (variance of Laplacian), контакт-листы 3–5 кадров, эпоха, предметная достоверность |
+| Обрезание фраз в shot list | `lib/shot_list.validate_against_script`: точное соответствие секции/полному предложению, обрезанные префиксы запрещены |
+| Монтаж | `scripts/business_doc_qa.py`: проверяются source_in/source_out, реальное движение кадров, разнообразие планов, цвет по 3 метрикам (luma, saturation, hue-гистограмма) |
+| Тесты | `tests/contracts/test_asset_dedup.py`, `test_license_policy.py`, `test_frame_quality.py`, `test_clip_ranker.py`, расширенные `test_shot_list.py` и `test_business_doc_qa.py` |
+
+### Пробный фильм Sears (60–90 c)
+- Сборка: `scripts/sears_documentary_sample.py sears-doc` (reproducible; общие помощники — `scripts/sample_business_doc.py`).
+- Артефакты (в git): `samples/sears-doc/` — контакт-лист, субтитры, `artifacts/{asset_manifest,edit_decisions,shot_list,script,qa_report,clip_vision_report,editorial_review}`.
+- final.mp4 (медиа, не в git): `projects/sears-doc/renders/final.mp4`.
+- Результат: 70.6 c, 61.8% реального видео, QA passed (72 проверки), publish_ready.
+- CLIP-аудит: `scripts/clip_audit.py` (запуск с `PYTHONPATH=projects/business-doc-sample/.pydeps`).
+- Ограничения: b-001 не прошёл vision-проверку (нужен другой кадр/человек); Sears Tower-фото CC BY-SA 4.0; Prelinger/Chicago Scenes использованы как контекст эпохи, не как доказательство событий Sears.
+
+### Окружение
+- CPU torch/transformers установлены локально в `projects/business-doc-sample/.pydeps` (не в git):
+  `PYTHONPATH=projects/business-doc-sample/.pydeps`.

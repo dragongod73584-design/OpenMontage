@@ -1,0 +1,442 @@
+{
+  "project_id": "sears-doc",
+  "passed": true,
+  "publish_ready": true,
+  "checks": [
+    {
+      "name": "final.mp4 читается (ffprobe)",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "видеопоток",
+      "ok": true,
+      "detail": "есть"
+    },
+    {
+      "name": "аудиопоток (звук)",
+      "ok": true,
+      "detail": "есть"
+    },
+    {
+      "name": "final 1080p (>=1920x1080)",
+      "ok": true,
+      "detail": "1280x720"
+    },
+    {
+      "name": "asset_manifest существует",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "манифест содержит ассеты",
+      "ok": true,
+      "detail": "10 ассет(ов)"
+    },
+    {
+      "name": "provenance a01",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a01 читается",
+      "ok": true,
+      "detail": "7.0 c, 1280x720"
+    },
+    {
+      "name": "разрешение a01",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a01",
+      "ok": true,
+      "detail": "blur scores [175.0, 161.1, 156.5]"
+    },
+    {
+      "name": "эпоха a01",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a02",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a02 читается",
+      "ok": true,
+      "detail": "7.0 c, 1280x720"
+    },
+    {
+      "name": "разрешение a02",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a02",
+      "ok": true,
+      "detail": "blur scores [50.9, 51.3, 61.8]"
+    },
+    {
+      "name": "эпоха a02",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a03",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a03 читается",
+      "ok": true,
+      "detail": "5.79 c, 1280x720"
+    },
+    {
+      "name": "разрешение a03",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a03",
+      "ok": true,
+      "detail": "blur scores [1861.8, 1837.4, 1768.4]"
+    },
+    {
+      "name": "эпоха a03",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "предметная достоверность a03",
+      "ok": true,
+      "detail": "overlap=['sears', 'tower']"
+    },
+    {
+      "name": "provenance a04",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a04 читается",
+      "ok": true,
+      "detail": "8.58 c, 1280x720"
+    },
+    {
+      "name": "разрешение a04",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a04",
+      "ok": true,
+      "detail": "blur scores [97.1, 100.2, 89.6]"
+    },
+    {
+      "name": "эпоха a04",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a05",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a05 читается",
+      "ok": true,
+      "detail": "6.79 c, 1280x720"
+    },
+    {
+      "name": "разрешение a05",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a05",
+      "ok": true,
+      "detail": "blur scores [283.7, 330.0, 373.4]"
+    },
+    {
+      "name": "эпоха a05",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a06",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a06 читается",
+      "ok": true,
+      "detail": "8.88 c, 1280x720"
+    },
+    {
+      "name": "разрешение a06",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a06",
+      "ok": true,
+      "detail": "blur scores [178.5, 215.5, 249.3]"
+    },
+    {
+      "name": "эпоха a06",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a07",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a07 читается",
+      "ok": true,
+      "detail": "7.0 c, 1280x720"
+    },
+    {
+      "name": "разрешение a07",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a07",
+      "ok": true,
+      "detail": "blur scores [60.5, 56.2, 56.1]"
+    },
+    {
+      "name": "эпоха a07",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a08",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a08 читается",
+      "ok": true,
+      "detail": "7.08 c, 1280x720"
+    },
+    {
+      "name": "разрешение a08",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a08",
+      "ok": true,
+      "detail": "blur scores [46.9, 67.2, 37.5]"
+    },
+    {
+      "name": "эпоха a08",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a09",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a09 читается",
+      "ok": true,
+      "detail": "7.0 c, 1280x720"
+    },
+    {
+      "name": "разрешение a09",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a09",
+      "ok": true,
+      "detail": "blur scores [66.7, 86.3, 89.6]"
+    },
+    {
+      "name": "эпоха a09",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a10",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a10 читается",
+      "ok": true,
+      "detail": "5.46 c, 1280x720"
+    },
+    {
+      "name": "разрешение a10",
+      "ok": true,
+      "detail": "1280x720 upscale=1.5x"
+    },
+    {
+      "name": "резкость a10",
+      "ok": true,
+      "detail": "blur scores [196.4, 196.4, 196.4]"
+    },
+    {
+      "name": "эпоха a10",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "права на публикацию",
+      "ok": true,
+      "detail": "все лицензии известны и разрешены"
+    },
+    {
+      "name": "нет дублей/повторного использования",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "edit_decisions с cuts",
+      "ok": true,
+      "detail": "10 cut(ов)"
+    },
+    {
+      "name": "доля реального видео",
+      "ok": true,
+      "detail": "62% (ориентир 60–70%)"
+    },
+    {
+      "name": "нет статичных отрезков > 8 c",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "реальное движение кадров",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "source_in/source_out записаны",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "нет повторов одного ассета",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "все cut-ы ссылаются на ассеты манифеста",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "разнообразие планов",
+      "ok": true,
+      "detail": "4 разных планов, max серия одного = 2"
+    },
+    {
+      "name": "цвет: яркость",
+      "ok": true,
+      "detail": "luma std=31.7 (порог 35.0)"
+    },
+    {
+      "name": "цвет: насыщенность",
+      "ok": true,
+      "detail": "sat std=0.04 (порог 0.25)"
+    },
+    {
+      "name": "цвет: тон между соседними сценами",
+      "ok": true,
+      "detail": "max hist dist=0.5 (порог 0.6, ч/б пар пропущено: 6)"
+    },
+    {
+      "name": "shot_list валиден",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "shot_list соответствует сценарию",
+      "ok": true,
+      "detail": "все фразы покрыты"
+    }
+  ],
+  "failures": [],
+  "stats": {
+    "final_duration": 70.584,
+    "publish_ready": true,
+    "attribution_required": [
+      {
+        "asset_id": "a03",
+        "creator": "Daniel Schwen",
+        "url": "https://commons.wikimedia.org/wiki/File:Chicago_Sears_Tower.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "duplicates": [],
+    "real_video_share": 0.618,
+    "timeline_duration": 70.6,
+    "color": {
+      "luma_std": 31.7,
+      "sat_std": 0.04,
+      "max_adjacent_hist_distance": 0.5,
+      "grayscale_pairs_skipped": 6,
+      "scenes": [
+        {
+          "cut_id": "s01",
+          "luma": 63.9,
+          "saturation": 0.182
+        },
+        {
+          "cut_id": "s02",
+          "luma": 99.2,
+          "saturation": 0.098
+        },
+        {
+          "cut_id": "s03",
+          "luma": 127.0,
+          "saturation": 0.16
+        },
+        {
+          "cut_id": "s04",
+          "luma": 88.9,
+          "saturation": 0.114
+        },
+        {
+          "cut_id": "s05",
+          "luma": 127.2,
+          "saturation": 0.142
+        },
+        {
+          "cut_id": "s06",
+          "luma": 127.3,
+          "saturation": 0.152
+        },
+        {
+          "cut_id": "s07",
+          "luma": 84.6,
+          "saturation": 0.092
+        },
+        {
+          "cut_id": "s08",
+          "luma": 181.4,
+          "saturation": 0.042
+        },
+        {
+          "cut_id": "s09",
+          "luma": 84.4,
+          "saturation": 0.087
+        },
+        {
+          "cut_id": "s10",
+          "luma": 120.6,
+          "saturation": 0.096
+        }
+      ]
+    }
+  },
+  "error": null
+}

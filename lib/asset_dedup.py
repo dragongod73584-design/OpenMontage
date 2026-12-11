@@ -109,23 +109,31 @@ def find_duplicates(
     items = [dict(a) for a in assets if isinstance(a, dict)]
     issues: list[dict[str, Any]] = []
 
-    # 1. URL / provider id: по всем парам.
-    seen_url: dict[str, str] = {}
-    seen_pid: dict[str, str] = {}
+    # 1. URL / provider id: по всем парам (с исключением для документированного reuse).
+    def _documented_reuse(a: dict[str, Any], b: dict[str, Any]) -> bool:
+        spans_differ = (
+            a.get("source_in") is not None and b.get("source_in") is not None
+            and (a.get("source_in"), a.get("source_out")) != (b.get("source_in"), b.get("source_out"))
+        )
+        has_reason = bool(str(a.get("reuse_reason") or b.get("reuse_reason") or "").strip())
+        return spans_differ and has_reason
+
+    seen_url: dict[str, dict[str, Any]] = {}
+    seen_pid: dict[str, dict[str, Any]] = {}
     for asset in items:
         aid = str(asset.get("id", "?"))
         url = _source_url(asset)
         if url:
-            if url in seen_url and seen_url[url] != aid:
-                issues.append({"kind": "same_url", "asset_ids": [seen_url[url], aid],
-                               "detail": f"один и тот же исходный URL: {url}"})
-            seen_url.setdefault(url, aid)
+            if url in seen_url and seen_url[url].get("id") != aid and not _documented_reuse(seen_url[url], asset):
+                issues.append({"kind": "same_url", "asset_ids": [seen_url[url].get("id"), aid],
+                               "detail": f"один и тот же исходный URL без документированного reuse: {url}"})
+            seen_url.setdefault(url, asset)
         pid = _provider_id(asset)
         if pid:
-            if pid in seen_pid and seen_pid[pid] != aid:
-                issues.append({"kind": "same_provider_id", "asset_ids": [seen_pid[pid], aid],
+            if pid in seen_pid and seen_pid[pid].get("id") != aid and not _documented_reuse(seen_pid[pid], asset):
+                issues.append({"kind": "same_provider_id", "asset_ids": [seen_pid[pid].get("id"), aid],
                                "detail": f"один и тот же provider ID: {pid}"})
-            seen_pid.setdefault(pid, aid)
+            seen_pid.setdefault(pid, asset)
 
     # 2. SHA256 / dHash по реальным файлам.
     sha_seen: dict[str, str] = {}

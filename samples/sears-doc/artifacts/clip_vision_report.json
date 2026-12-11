@@ -1,0 +1,373 @@
+{
+  "note": "CLIP similarity = косинусная близость, НЕ вероятность; только предварительный ранг.",
+  "model": {
+    "model_id": "openai/clip-vit-base-patch32",
+    "device": "cpu",
+    "dim": 512
+  },
+  "beats": [
+    {
+      "beat_id": "b-003",
+      "exact_phrase": "Sears Tower, небоскрёб штаб-квартиры компании в Чикаго",
+      "ranking": {
+        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
+        "queries": [
+          "высокий небоскрёб Чикаго",
+          "Sears Tower Willis Tower",
+          "интерьер универмага с покупателями"
+        ],
+        "per_image": [
+          {
+            "image_index": 0,
+            "scores": {
+              "высокий небоскрёб Чикаго": 0.2061,
+              "Sears Tower Willis Tower": 0.2936,
+              "интерьер универмага с покупателями": 0.1945
+            },
+            "best_query": "Sears Tower Willis Tower",
+            "best_score": 0.2936
+          },
+          {
+            "image_index": 1,
+            "scores": {
+              "высокий небоскрёб Чикаго": 0.1539,
+              "Sears Tower Willis Tower": 0.1308,
+              "интерьер универмага с покупателями": 0.1455
+            },
+            "best_query": "высокий небоскрёб Чикаго",
+            "best_score": 0.1539
+          },
+          {
+            "image_index": 2,
+            "scores": {
+              "высокий небоскрёб Чикаго": 0.2173,
+              "Sears Tower Willis Tower": 0.1959,
+              "интерьер универмага с покупателями": 0.2101
+            },
+            "best_query": "высокий небоскрёб Чикаго",
+            "best_score": 0.2173
+          }
+        ],
+        "ranking": [
+          0,
+          2,
+          1
+        ]
+      },
+      "vision_checks": [
+        {
+          "exact_phrase": "Sears Tower, небоскрёб штаб-квартиры компании в Чикаго",
+          "exact_score": 0.3091,
+          "best_distractor": "заводской конвейер крупным планом",
+          "best_distractor_score": 0.2037,
+          "margin": 0.1054,
+          "verdict": "match",
+          "accept": true,
+          "requires_human": false,
+          "reason": "точная фраза №1 с запасом 0.1054 (34%)",
+          "scores": {
+            "Sears Tower, небоскрёб штаб-квартиры компании в Чикаго": 0.3091,
+            "интерьер универмага с покупателями": 0.1945,
+            "заводской конвейер крупным планом": 0.2037
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/tower.jpg",
+          "status": "accepted"
+        },
+        {
+          "exact_phrase": "Sears Tower, небоскрёб штаб-квартиры компании в Чикаго",
+          "exact_score": 0.1356,
+          "best_distractor": "заводской конвейер крупным планом",
+          "best_distractor_score": 0.1518,
+          "margin": -0.0162,
+          "verdict": "mismatch",
+          "accept": false,
+          "requires_human": true,
+          "reason": "точная фраза не лучшая: 'заводской конвейер крупным планом' = 0.1518 > 'Sears Tower, небоскрёб штаб-квартиры компании в Чикаго' = 0.1356",
+          "scores": {
+            "Sears Tower, небоскрёб штаб-квартиры компании в Чикаго": 0.1356,
+            "интерьер универмага с покупателями": 0.1455,
+            "заводской конвейер крупным планом": 0.1518
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/prelinger_120.jpg",
+          "status": "rejected"
+        },
+        {
+          "exact_phrase": "Sears Tower, небоскрёб штаб-квартиры компании в Чикаго",
+          "exact_score": 0.2424,
+          "best_distractor": "интерьер универмага с покупателями",
+          "best_distractor_score": 0.2101,
+          "margin": 0.0323,
+          "verdict": "match",
+          "accept": true,
+          "requires_human": false,
+          "reason": "точная фраза №1 с запасом 0.0323 (13%)",
+          "scores": {
+            "Sears Tower, небоскрёб штаб-квартиры компании в Чикаго": 0.2424,
+            "интерьер универмага с покупателями": 0.2101,
+            "заводской конвейер крупным планом": 0.2018
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/chicago_200.jpg",
+          "status": "accepted"
+        }
+      ],
+      "selected": "projects/sears-doc/thumbs/tower.jpg",
+      "selected_verdict": "match",
+      "selection_reason": "точная фраза №1 с запасом 0.1054 (34%)"
+    },
+    {
+      "beat_id": "b-001",
+      "exact_phrase": "покупатели в универмаге середины двадцатого века",
+      "ranking": {
+        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
+        "queries": [
+          "универмаг 1950-х, витрины и покупатели",
+          "торговый зал магазина",
+          "небоскрёб Чикаго"
+        ],
+        "per_image": [
+          {
+            "image_index": 0,
+            "scores": {
+              "универмаг 1950-х, витрины и покупатели": 0.1544,
+              "торговый зал магазина": 0.1557,
+              "небоскрёб Чикаго": 0.1606
+            },
+            "best_query": "небоскрёб Чикаго",
+            "best_score": 0.1606
+          },
+          {
+            "image_index": 1,
+            "scores": {
+              "универмаг 1950-х, витрины и покупатели": 0.2486,
+              "торговый зал магазина": 0.2237,
+              "небоскрёб Чикаго": 0.2267
+            },
+            "best_query": "универмаг 1950-х, витрины и покупатели",
+            "best_score": 0.2486
+          },
+          {
+            "image_index": 2,
+            "scores": {
+              "универмаг 1950-х, витрины и покупатели": 0.1675,
+              "торговый зал магазина": 0.1971,
+              "небоскрёб Чикаго": 0.2166
+            },
+            "best_query": "небоскрёб Чикаго",
+            "best_score": 0.2166
+          },
+          {
+            "image_index": 3,
+            "scores": {
+              "универмаг 1950-х, витрины и покупатели": 0.1971,
+              "торговый зал магазина": 0.2107,
+              "небоскрёб Чикаго": 0.2213
+            },
+            "best_query": "небоскрёб Чикаго",
+            "best_score": 0.2213
+          }
+        ],
+        "ranking": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "vision_checks": [
+        {
+          "exact_phrase": "покупатели в универмаге середины двадцатого века",
+          "exact_score": 0.1312,
+          "best_distractor": "небоскрёб Чикаго",
+          "best_distractor_score": 0.1606,
+          "margin": -0.0294,
+          "verdict": "mismatch",
+          "accept": false,
+          "requires_human": true,
+          "reason": "точная фраза не лучшая: 'небоскрёб Чикаго' = 0.1606 > 'покупатели в универмаге середины двадцатого века' = 0.1312",
+          "scores": {
+            "покупатели в универмаге середины двадцатого века": 0.1312,
+            "небоскрёб Чикаго": 0.1606,
+            "уличное движение города": 0.1571
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/prelinger_120.jpg",
+          "status": "rejected"
+        },
+        {
+          "exact_phrase": "покупатели в универмаге середины двадцатого века",
+          "exact_score": 0.2098,
+          "best_distractor": "уличное движение города",
+          "best_distractor_score": 0.2383,
+          "margin": -0.0285,
+          "verdict": "mismatch",
+          "accept": false,
+          "requires_human": true,
+          "reason": "точная фраза не лучшая: 'уличное движение города' = 0.2383 > 'покупатели в универмаге середины двадцатого века' = 0.2098",
+          "scores": {
+            "покупатели в универмаге середины двадцатого века": 0.2098,
+            "небоскрёб Чикаго": 0.2267,
+            "уличное движение города": 0.2383
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/prelinger_260.jpg",
+          "status": "rejected"
+        },
+        {
+          "exact_phrase": "покупатели в универмаге середины двадцатого века",
+          "exact_score": 0.1869,
+          "best_distractor": "небоскрёб Чикаго",
+          "best_distractor_score": 0.2166,
+          "margin": -0.0297,
+          "verdict": "mismatch",
+          "accept": false,
+          "requires_human": true,
+          "reason": "точная фраза не лучшая: 'небоскрёб Чикаго' = 0.2166 > 'покупатели в универмаге середины двадцатого века' = 0.1869",
+          "scores": {
+            "покупатели в универмаге середины двадцатого века": 0.1869,
+            "небоскрёб Чикаго": 0.2166,
+            "уличное движение города": 0.2115
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/tower.jpg",
+          "status": "rejected"
+        },
+        {
+          "exact_phrase": "покупатели в универмаге середины двадцатого века",
+          "exact_score": 0.191,
+          "best_distractor": "уличное движение города",
+          "best_distractor_score": 0.2286,
+          "margin": -0.0376,
+          "verdict": "mismatch",
+          "accept": false,
+          "requires_human": true,
+          "reason": "точная фраза не лучшая: 'уличное движение города' = 0.2286 > 'покупатели в универмаге середины двадцатого века' = 0.191",
+          "scores": {
+            "покупатели в универмаге середины двадцатого века": 0.191,
+            "небоскрёб Чикаго": 0.2213,
+            "уличное движение города": 0.2286
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/chicago_200.jpg",
+          "status": "rejected"
+        }
+      ],
+      "selected": "projects/sears-doc/thumbs/prelinger_260.jpg",
+      "selected_verdict": "mismatch",
+      "selection_reason": "точная фраза не лучшая: 'уличное движение города' = 0.2383 > 'покупатели в универмаге середины двадцатого века' = 0.2098"
+    },
+    {
+      "beat_id": "b-004",
+      "exact_phrase": "улицы и здания Чикаго в архивной хронике",
+      "ranking": {
+        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
+        "queries": [
+          "улица большого города, архив",
+          "здания и прохожие в городе",
+          "внутри магазина"
+        ],
+        "per_image": [
+          {
+            "image_index": 0,
+            "scores": {
+              "улица большого города, архив": 0.2325,
+              "здания и прохожие в городе": 0.2097,
+              "внутри магазина": 0.2123
+            },
+            "best_query": "улица большого города, архив",
+            "best_score": 0.2325
+          },
+          {
+            "image_index": 1,
+            "scores": {
+              "улица большого города, архив": 0.1621,
+              "здания и прохожие в городе": 0.1526,
+              "внутри магазина": 0.1653
+            },
+            "best_query": "внутри магазина",
+            "best_score": 0.1653
+          },
+          {
+            "image_index": 2,
+            "scores": {
+              "улица большого города, архив": 0.2259,
+              "здания и прохожие в городе": 0.1941,
+              "внутри магазина": 0.2002
+            },
+            "best_query": "улица большого города, архив",
+            "best_score": 0.2259
+          }
+        ],
+        "ranking": [
+          0,
+          2,
+          1
+        ]
+      },
+      "vision_checks": [
+        {
+          "exact_phrase": "улицы и здания Чикаго в архивной хронике",
+          "exact_score": 0.2141,
+          "best_distractor": "внутри магазина",
+          "best_distractor_score": 0.2123,
+          "margin": 0.0018,
+          "verdict": "ambiguous",
+          "accept": false,
+          "requires_human": true,
+          "reason": "маленький запас 0.0018 (1%) между точной фразой и 'внутри магазина' (0.2123) — нужен человек",
+          "scores": {
+            "улицы и здания Чикаго в архивной хронике": 0.2141,
+            "внутри магазина": 0.2123,
+            "конвейер на заводе": 0.2062
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/chicago_200.jpg",
+          "status": "rejected"
+        },
+        {
+          "exact_phrase": "улицы и здания Чикаго в архивной хронике",
+          "exact_score": 0.1613,
+          "best_distractor": "внутри магазина",
+          "best_distractor_score": 0.1653,
+          "margin": -0.004,
+          "verdict": "mismatch",
+          "accept": false,
+          "requires_human": true,
+          "reason": "точная фраза не лучшая: 'внутри магазина' = 0.1653 > 'улицы и здания Чикаго в архивной хронике' = 0.1613",
+          "scores": {
+            "улицы и здания Чикаго в архивной хронике": 0.1613,
+            "внутри магазина": 0.1653,
+            "конвейер на заводе": 0.1461
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/prelinger_120.jpg",
+          "status": "rejected"
+        },
+        {
+          "exact_phrase": "улицы и здания Чикаго в архивной хронике",
+          "exact_score": 0.2082,
+          "best_distractor": "внутри магазина",
+          "best_distractor_score": 0.2002,
+          "margin": 0.008,
+          "verdict": "ambiguous",
+          "accept": false,
+          "requires_human": true,
+          "reason": "маленький запас 0.008 (4%) между точной фразой и 'внутри магазина' (0.2002) — нужен человек",
+          "scores": {
+            "улицы и здания Чикаго в архивной хронике": 0.2082,
+            "внутри магазина": 0.2002,
+            "конвейер на заводе": 0.1865
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "projects/sears-doc/thumbs/tower.jpg",
+          "status": "rejected"
+        }
+      ],
+      "selected": "projects/sears-doc/thumbs/chicago_200.jpg",
+      "selected_verdict": "ambiguous",
+      "selection_reason": "маленький запас 0.0018 (1%) между точной фразой и 'внутри магазина' (0.2123) — нужен человек"
+    }
+  ]
+}
