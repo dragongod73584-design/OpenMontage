@@ -102,6 +102,24 @@ def _test_contracts() -> tuple[str, str]:
         return "fail", "pytest не найден"
 
 
+def _visual_gate() -> tuple[str, str]:
+    """Проверяет, что блокирующий визуальный гейт на месте и работает."""
+    script = REPO_ROOT / "scripts" / "visual_diversity_check.py"
+    if not script.is_file():
+        return "fail", "visual_diversity_check.py не найден"
+    try:
+        out = subprocess.run(
+            [sys.executable, str(script), "--self-test"],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=120,
+        )
+        last = (out.stdout or "").strip().splitlines()[-1] if out.stdout else ""
+        if out.returncode == 0:
+            return "ok", f"визуальный гейт работает ({last})"
+        return "fail", f"визуальный гейт не прошёл self-test (exit {out.returncode}): {last}"
+    except subprocess.TimeoutExpired:
+        return "fail", "визуальный гейт: таймаут 120 с"
+
+
 def main() -> int:
     rows: list[list[str]] = []
 
@@ -125,6 +143,9 @@ def main() -> int:
     # Test contracts
     t_status, t_detail = _test_contracts()
     rows.append(["make test-contracts", f"[{t_status}] {t_detail}"])
+    # Visual diversity gate
+    v_status, v_detail = _visual_gate()
+    rows.append(["Визуальный гейт", f"[{v_status}] {v_detail}"])
 
     # Вывод таблицы
     col1 = max(len(r[0]) for r in rows)

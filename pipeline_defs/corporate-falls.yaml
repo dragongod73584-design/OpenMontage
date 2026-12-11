@@ -32,6 +32,7 @@ required_skills:
 - pipelines/explainer/asset-director
 - pipelines/explainer/edit-director
 - pipelines/explainer/compose-director
+- pipelines/explainer/compose-final-visual-gate
 - pipelines/explainer/publish-director
 - meta/reviewer
 - meta/checkpoint-protocol
@@ -85,6 +86,8 @@ stages:
   - Concept options are genuinely different (structure, hook, audience)
   - 'Composition mode is atelier for corporate-falls (HyperFrames) and logged in
     decision_log with category composition_mode'
+  - 'Distinctness review: could this film be mistaken for any other channel or
+    topic? If yes, the concept is revised before approval'
   - Each concept is grounded in research findings, not generic
   - Production plan reflects actual tool availability from preflight
   - Cost estimate is itemized and honest
@@ -243,9 +246,15 @@ stages:
     runtime is a CRITICAL governance violation
   - 'If render_runtime=''hyperframes'': `hyperframes lint` and `hyperframes validate`
     must pass before render'
+  - 'No debug overlays in the final render (timeline scrubber, scene counter,
+    safe-area guides, fps HUD) — see skills/pipelines/explainer/compose-final-visual-gate.md'
+  - 'Blocking: qa_check.py AND visual_diversity_check.py must both pass before the
+    compose stage is marked complete'
+  - 'Distinctness review answered: could this be mistaken for another channel/topic?'
   success_criteria:
   - Schema-valid render_report with output paths
   - Output file exists and passes ffprobe validation
+  - 'qa_check.py passes, including the blocking visual_diversity gate'
 - name: publish
   skill: pipelines/explainer/publish-director
   required_artifacts_in:

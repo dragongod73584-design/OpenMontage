@@ -84,6 +84,37 @@ def _has_black_segments(final_mp4: Path, threshold_seconds: float = 0.5) -> bool
     return any("blackdetect" in line.lower() for line in stderr.splitlines())
 
 
+def _visual_diversity(project_dir: Path) -> dict[str, Any] | None:
+    """Блокирующая проверка визуального разнообразия, если есть scene_plan."""
+    plan_path = project_dir / "artifacts" / "scene_plan.json"
+    if not plan_path.is_file():
+        return None
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    repo_root = Path(__file__).resolve().parent.parent
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    from lib.visual_diversity import check_visual_diversity
+
+    scenes = plan.get("scenes") or []
+    meta = plan.get("metadata") or {}
+    transitions = [
+        str(s.get("transition_in")) for s in scenes
+        if isinstance(s, dict) and s.get("transition_in")
+    ]
+    if not transitions and meta.get("transitions_sequence"):
+        transitions = [str(x) for x in meta["transitions_sequence"]]
+    report = check_visual_diversity(
+        scenes,
+        meta.get("visual_types") or {},
+        transitions=transitions,
+        focus_changes=meta.get("focus_changes") or {},
+    )
+    return {
+        key: report[key]
+        for key in ("passed", "unique_types", "counts_seconds", "shares", "failures")
+    }
+
+
 def _load_manifest(project_dir: Path) -> dict[str, Any] | None:
     path = project_dir / "artifacts" / "asset_manifest.json"
     if not path.is_file():
@@ -174,12 +205,22 @@ def qa_check(project_id: str) -> dict[str, Any]:
                     f"ассет {aid} помечен как mock/сток, но ожидалась генерация Kaggle"
                 )
 
+    # 6. Блокирующая проверка визуального разнообразия (если есть scene_plan).
+    visual = None
+    try:
+        visual = _visual_diversity(project_dir)
+    except Exception as exc:  # noqa: BLE001 - ошибка гейта должна быть видима
+        failures.append(f"visual diversity: ошибка проверки: {exc}")
+    if visual is not None and not visual["passed"]:
+        failures.extend(f"visual diversity: {f}" for f in visual["failures"])
+
     passed = len(failures) == 0
     return {
         "passed": passed,
         "failed": len(failures),
         "failures": failures,
         "error": error,
+        "visual_diversity": visual,
     }
 
 
