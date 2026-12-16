@@ -77,9 +77,24 @@ def _check(report: dict, name: str) -> dict:
     return next(c for c in report["checks"] if c["name"].startswith(name))
 
 
+def _write_gate_artifacts(project: Path, *, verdict: str = "match", editorial_status: str = "approved") -> None:
+    """CLIP/vision отчёт и редакционное утверждение (гейтовые артефакты)."""
+    report = {"beats": [{
+        "beat_id": "b-001",
+        "selected_verdict": verdict,
+        "vision_checks": [{"candidate": "frame.jpg", "verdict": verdict}],
+    }]}
+    (project / "artifacts" / "clip_vision_report.json").write_text(
+        json.dumps(report, ensure_ascii=False), encoding="utf-8")
+    (project / "artifacts" / "editorial_approval.json").write_text(
+        json.dumps({"status": editorial_status, "reviewer": "human"} if editorial_status != "awaiting_human"
+                   else {"status": "awaiting_human"}, ensure_ascii=False), encoding="utf-8")
+
+
 class TestPass:
     def test_valid_project_passes(self, tmp_path):
-        _make_project(tmp_path)
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project)
         report = check_project("doc-test", projects_dir=tmp_path)
         assert report["passed"] is True, report["failures"]
         assert report["publish_ready"] is True
@@ -188,7 +203,7 @@ class TestQuality:
         _make_project(tmp_path)
         _video(tmp_path / "doc-test" / "assets" / "video" / "clip-1.mp4", 4.0, "320x180")
         report = check_project("doc-test", projects_dir=tmp_path)
-        assert _check(report, "разрешение v-1")["ok"] is False
+        assert _check(report, "разрешение исходника v-1")["ok"] is False
 
     def test_blurry_asset_fails(self, tmp_path):
         project = _make_project(tmp_path)
@@ -207,7 +222,7 @@ class TestQuality:
         project = _make_project(tmp_path)
         _video(project / "renders" / "final.mp4", 5.0, "640x360")
         report = check_project("doc-test", projects_dir=tmp_path)
-        assert _check(report, "final 1080p")["ok"] is False
+        assert _check(report, "final ровно 1920x1080")["ok"] is False
 
     def test_missing_era_for_archive_fails(self, tmp_path):
         assets = [
@@ -271,3 +286,63 @@ class TestShotListConsistency:
         self._write(project, "Полная фраза сценария без обрезания.")
         report = check_project("doc-test", projects_dir=tmp_path)
         assert _check(report, "shot_list соответствует")["ok"] is True
+
+
+class TestPublishGates:
+    """publish_ready = технический QA + права + CLIP/vision + редакционное утверждение."""
+
+    def test_publish_ready_requires_all_gates(self, tmp_path):
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project)
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert report["publish_ready"] is True
+        assert set(report["gates"]) >= {"technical", "rights", "clip_vision", "editorial"}
+
+    def test_mismatch_blocks_acceptance(self, tmp_path):
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project, verdict="mismatch")
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert report["publish_ready"] is False
+
+    def test_ambiguous_blocks_acceptance(self, tmp_path):
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project, verdict="ambiguous")
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert report["publish_ready"] is False
+
+    def test_awaiting_human_never_publish_ready(self, tmp_path):
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project, editorial_status="awaiting_human")
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert report["publish_ready"] is False
+        assert report["gates"]["editorial"]["status"] == "awaiting_human"
+
+    def test_missing_clip_report_blocks(self, tmp_path):
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project)
+        (project / "artifacts" / "clip_vision_report.json").unlink()
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert report["publish_ready"] is False
+
+    def test_publish_ready_not_only_licenses(self, tmp_path):
+        # лицензии в порядке, но нет CLIP/vision и редакционного утверждения
+        _make_project(tmp_path)
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert report["gates"]["rights"]["passed"] is True
+        assert report["publish_ready"] is False
+
+    def test_final_must_be_exactly_1080p(self, tmp_path):
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project)
+        _video(project / "renders" / "final.mp4", 5.0, "1280x720")
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert _check(report, "final ровно 1920x1080")["ok"] is False
+        assert report["publish_ready"] is False
+
+    def test_source_resolution_split_from_final(self, tmp_path):
+        project = _make_project(tmp_path)
+        _write_gate_artifacts(project)
+        _video(project / "assets" / "video" / "clip-1.mp4", 4.0, "320x180")
+        report = check_project("doc-test", projects_dir=tmp_path)
+        assert _check(report, "разрешение исходника v-1")["ok"] is False
+        assert _check(report, "final ровно 1920x1080")["ok"] is True

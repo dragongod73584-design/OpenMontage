@@ -227,8 +227,9 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             stats["final_duration"] = float(duration) if duration else 0.0
             video_stream = next((s for s in streams if s.get("codec_type") == "video"), {})
             width, height = int(video_stream.get("width") or 0), int(video_stream.get("height") or 0)
-            res = resolution_check(width, height)
-            add("final 1080p (>=1920x1080)", res["ok"], f"{width}x{height} {res['reasons'] or ''}".strip())
+            stats["final_resolution"] = f"{width}x{height}"
+            # Финальный экспорт обязан быть РОВНО 1920x1080 (отдельно от разрешения исходников).
+            add("final ровно 1920x1080", (width, height) == (1920, 1080), f"{width}x{height}")
 
     # --- asset_manifest: provenance, лицензии, качество кадров, эпоха ---
     assets: list[dict[str, Any]] = []
@@ -262,7 +263,7 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
                     add(f"файл {aid} читается", False, f"ошибка анализа: {exc}")
                     continue
                 add(f"файл {aid} читается", q["duration"] > 0, f"{q['duration']} c, {q['width']}x{q['height']}")
-                add(f"разрешение {aid}", q["resolution"]["ok"],
+                add(f"разрешение исходника {aid}", q["resolution"]["ok"],
                     f"{q['width']}x{q['height']} upscale={q['resolution']['upscale_x']}x "
                     f"{q['resolution']['reasons'] or ''}".strip())
                 add(f"резкость {aid}", q.get("blur_ok", True),
@@ -278,12 +279,27 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
                 fid = subject_fidelity_check(claimed, tags)
                 add(f"предметная достоверность {aid}", fid["ok"], fid["reason"] or f"overlap={fid['overlap']}")
 
-    # --- лицензии: publish-гейт ---
+    # --- лицензии: rights-гейт (не единственный источник publish_ready) ---
     rights = publish_rights_gate(assets)
     add("права на публикацию", rights["allowed"], "; ".join(rights["reasons"]) or "все лицензии известны и разрешены")
-    stats["publish_ready"] = rights["allowed"]
+    gates: dict[str, dict[str, Any]] = {"rights": {"passed": rights["allowed"], "reason": "; ".join(rights["reasons"]) or "ok"}}
     if rights["attribution"]:
         stats["attribution_required"] = rights["attribution"]
+
+    # --- источник-разнообразие: несколько вырезок одного фильма = ОДИН источник ---
+    if assets:
+        real_assets = [a for a in assets if _visual_type(a) == "real_video"]
+        unique_sources = set()
+        for asset in real_assets:
+            prov = asset.get("provenance") or {}
+            key = str(prov.get("url") or "") or f"{asset.get('provider')}:{asset.get('source_id')}"
+            unique_sources.add(key)
+        stats["unique_real_sources"] = len(unique_sources)
+        stats["real_asset_count"] = len(real_assets)
+        min_sources = int(((manifest or {}).get("metadata") or {}).get("min_unique_sources", 2))
+        add("разнообразие источников", len(unique_sources) >= min_sources,
+            f"{len(unique_sources)} уникальных источника на {len(real_assets)} реальных ассетов "
+            f"(минимум {min_sources})")
 
     # --- дубли ---
     if assets:
@@ -427,11 +443,60 @@ def check_project(project_id: str, projects_dir: Path | None = None) -> dict[str
             except ShotListError as exc:
                 add("shot_list соответствует сценарию", False, str(exc)[:400])
 
-    passed = all(c["ok"] for c in checks)
+    # --- обязательные гейты CLIP/vision и редакционного утверждения ---
+    clip_report = _artifact(project_dir, "clip_vision_report")
+    if clip_report is None:
+        gates["clip_vision"] = {"passed": False, "reason": "нет artifacts/clip_vision_report.json"}
+        add("CLIP/vision гейт", False, "нет отчёта clip_vision_report.json")
+    else:
+        blocking: list[str] = []
+        checked = 0
+        for beat in clip_report.get("beats") or []:
+            if "vision_checks" not in beat:
+                continue
+            checked += 1
+            verdict = str(beat.get("selected_verdict") or "")
+            if verdict in ("mismatch", "ambiguous"):
+                blocking.append(f"{beat.get('beat_id')}: {verdict}")
+            for check in beat.get("vision_checks") or []:
+                if check.get("verdict") in ("mismatch", "ambiguous"):
+                    blocking.append(f"{beat.get('beat_id')}/{Path(str(check.get('candidate'))).name}: {check.get('verdict')}")
+        blocking = sorted(set(blocking))
+        clip_ok = checked > 0 and not blocking
+        gates["clip_vision"] = {
+            "passed": clip_ok,
+            "reason": "ok" if clip_ok else (
+                "mismatch/ambiguous блокируют приёмку: " + "; ".join(blocking[:8]) if blocking
+                else "vision-проверок нет"
+            ),
+        }
+
+    approval = _artifact(project_dir, "editorial_approval")
+    status = str((approval or {}).get("status") or "awaiting_human")
+    editorial_ok = status == "approved"
+    gates["editorial"] = {
+        "passed": editorial_ok,
+        "status": status,
+        "reason": "утверждено человеком" if editorial_ok else f"редакционное утверждение: {status}",
+    }
+
+    technical_ok = passed = all(c["ok"] for c in checks)
+    gates["technical"] = {"passed": technical_ok, "reason": "ok" if technical_ok else f"{len(failures)} проблем"}
+
+    # publish_ready = ВСЕ обязательные гейты (не только лицензии), awaiting_human всегда блокирует.
+    publish_ready = (
+        gates["technical"]["passed"]
+        and gates["rights"]["passed"]
+        and gates["clip_vision"]["passed"]
+        and gates["editorial"]["passed"]
+        and status != "awaiting_human"
+    )
+    stats["gates"] = gates
     return {
         "project_id": project_id,
         "passed": passed,
-        "publish_ready": bool(stats.get("publish_ready")),
+        "publish_ready": bool(publish_ready),
+        "gates": gates,
         "checks": checks,
         "failures": failures,
         "stats": stats,
