@@ -98,7 +98,7 @@ PHRASES = [
     {"id": "p03", "text": "В 1925 году компания открыла первые розничные магазины.",
      "source": "still", "image": "store_photo"},
     {"id": "p04", "text": "К концу двадцатого века Sears был крупнейшим ритейлером страны.",
-     "source": "chicago", "start": 55.0},
+     "source": "chicago", "start": 120.0},
     {"id": "p05", "text": "В 1973 году штаб-квартира переехала в Sears Tower в Чикаго.",
      "source": "still", "image": "tower"},
     {"id": "p06", "text": "Бизнес-модель держалась на магазине, складе и персонале.",
@@ -106,9 +106,9 @@ PHRASES = [
     {"id": "p07", "text": "Выручка Sears: с 47 миллиардов долларов в 2008 до 17 в 2017.",
      "source": "chart"},
     {"id": "p08", "text": "Розница стала дороже, а покупатели уходили в интернет.",
-     "source": "shopping", "start": 335.0},
+     "source": "shopping", "start": 410.0},
     {"id": "p09", "text": "Товары шли с заводов на склады, а склады стоили компании дорого.",
-     "source": "factory", "start": 8.0},
+     "source": "factory", "start": 24.0},
     {"id": "p10", "text": "В 2015-м Sears продал 235 магазинов за 2,7 миллиарда долларов.",
      "source": "still", "image": "warehouse"},
     {"id": "p11", "text": "В октябре 2018 года Sears Holdings подал на банкротство.",
@@ -116,7 +116,7 @@ PHRASES = [
     {"id": "p12", "text": "В 2019-м активы выкупила Transformco Эдди Лэмперта.",
      "source": "card", "card": "2019"},
     {"id": "p13", "text": "Что осталось: несколько магазинов и история целой бизнес-модели.",
-     "source": "store_modern", "start": 4.0},
+     "source": "store_modern", "start": 2.0},
 ]
 
 SHOT_META = {

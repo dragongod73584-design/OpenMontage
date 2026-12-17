@@ -1,1088 +1,404 @@
 {
-  "note": "CLIP similarity = косинусная близость, НЕ вероятность; только предварительный ранг. CLIP ViT-B/32 обучен на английском: при наличии exact_phrase_en скоринг идёт по нему, оригинальная фраза сценария сохраняется как источник правды.",
+  "note": "CLIP similarity = косинус, НЕ вероятность; только предварительный ранг. English-only CLIP: скоринг по дословному переводу, оригинал сохранён.",
   "model": {
     "model_id": "openai/clip-vit-base-patch32",
     "device": "cpu",
     "dim": 512
   },
+  "film": {
+    "final": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/renders/final.mp4",
+    "cuts": 13
+  },
   "beats": [
     {
-      "beat_id": "clip-p01",
+      "beat_id": "s01",
       "exact_phrase": "Sears начался в 1886 году как посылочная торговля каталогом.",
       "exact_phrase_en": "Sears began in 1886 as a mail-order catalog business.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "обложка старинного каталога",
-          "архивный документ рекламы 1920-х"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "обложка старинного каталога": 0.1746,
-              "архивный документ рекламы 1920-х": 0.2199
-            },
-            "best_query": "архивный документ рекламы 1920-х",
-            "best_score": 0.2199
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "обложка старинного каталога": 0.2042,
-              "архивный документ рекламы 1920-х": 0.198
-            },
-            "best_query": "обложка старинного каталога",
-            "best_score": 0.2042
-          }
-        ],
-        "ranking": [
-          0,
-          1
-        ]
-      },
+      "visual_type": "archive_photo",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s01.jpg",
+      "selected_verdict": "mismatch",
       "vision_checks": [
         {
           "exact_phrase": "Sears began in 1886 as a mail-order catalog business.",
-          "exact_score": 0.2397,
-          "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.268,
-          "margin": -0.0283,
+          "exact_score": 0.1959,
+          "best_distractor": "In 1925 the company opened its first retail stores.",
+          "best_distractor_score": 0.2281,
+          "margin": -0.0322,
           "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.268 > 'Sears began in 1886 as a mail-order catalog business.' = 0.2397",
+          "reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2281 > 'Sears began in 1886 as a mail-order catalog business.' = 0.1959",
           "scores": {
-            "Sears began in 1886 as a mail-order catalog business.": 0.2397,
-            "The catalog delivered goods where there were no stores.": 0.268,
-            "In 1925 the company opened its first retail stores.": 0.2355,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2318
+            "Sears began in 1886 as a mail-order catalog business.": 0.1959,
+            "The catalog delivered goods where there were no stores.": 0.2263,
+            "In 1925 the company opened its first retail stores.": 0.2281,
+            "By the late twentieth century Sears was the largest retailer in the country.": 0.2108
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p01_catalog.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "Sears began in 1886 as a mail-order catalog business.",
-          "exact_score": 0.2352,
-          "best_distractor": "By the late twentieth century Sears was the largest retailer in the country.",
-          "best_distractor_score": 0.2515,
-          "margin": -0.0163,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2515 > 'Sears began in 1886 as a mail-order catalog business.' = 0.2352",
-          "scores": {
-            "Sears began in 1886 as a mail-order catalog business.": 0.2352,
-            "The catalog delivered goods where there were no stores.": 0.2141,
-            "In 1925 the company opened its first retail stores.": 0.2352,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2515
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p05_tower.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s01.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p01_catalog.jpg",
-      "selected_verdict": "mismatch",
-      "selection_reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.268 > 'Sears began in 1886 as a mail-order catalog business.' = 0.2397"
+      "selection_reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2281 > 'Sears began in 1886 as a mail-order catalog business.' = 0.1959"
     },
     {
-      "beat_id": "clip-p02",
+      "beat_id": "s02",
       "exact_phrase": "Каталог приносил товары туда, где не было магазинов.",
       "exact_phrase_en": "The catalog delivered goods where there were no stores.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "покупатели в универмаге 1950-х",
-          "торговые прилавки",
-          "витрины магазина"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "покупатели в универмаге 1950-х": 0.199,
-              "торговые прилавки": 0.1912,
-              "витрины магазина": 0.192
-            },
-            "best_query": "покупатели в универмаге 1950-х",
-            "best_score": 0.199
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "покупатели в универмаге 1950-х": 0.2326,
-              "торговые прилавки": 0.2075,
-              "витрины магазина": 0.2014
-            },
-            "best_query": "покупатели в универмаге 1950-х",
-            "best_score": 0.2326
-          },
-          {
-            "image_index": 2,
-            "scores": {
-              "покупатели в универмаге 1950-х": 0.2366,
-              "торговые прилавки": 0.2,
-              "витрины магазина": 0.1904
-            },
-            "best_query": "покупатели в универмаге 1950-х",
-            "best_score": 0.2366
-          },
-          {
-            "image_index": 3,
-            "scores": {
-              "покупатели в универмаге 1950-х": 0.2336,
-              "торговые прилавки": 0.1926,
-              "витрины магазина": 0.1867
-            },
-            "best_query": "покупатели в универмаге 1950-х",
-            "best_score": 0.2336
-          },
-          {
-            "image_index": 4,
-            "scores": {
-              "покупатели в универмаге 1950-х": 0.1686,
-              "торговые прилавки": 0.2206,
-              "витрины магазина": 0.2306
-            },
-            "best_query": "витрины магазина",
-            "best_score": 0.2306
-          }
-        ],
-        "ranking": [
-          2,
-          3,
-          1,
-          4,
-          0
-        ]
-      },
+      "visual_type": "real_video",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s02.jpg",
+      "selected_verdict": "mismatch",
       "vision_checks": [
         {
           "exact_phrase": "The catalog delivered goods where there were no stores.",
-          "exact_score": 0.2675,
-          "best_distractor": "By the late twentieth century Sears was the largest retailer in the country.",
-          "best_distractor_score": 0.3103,
-          "margin": -0.0428,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.3103 > 'The catalog delivered goods where there were no stores.' = 0.2675",
-          "scores": {
-            "The catalog delivered goods where there were no stores.": 0.2675,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2793,
-            "In 1925 the company opened its first retail stores.": 0.28,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.3103
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p02_shop_130.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "The catalog delivered goods where there were no stores.",
-          "exact_score": 0.2317,
-          "best_distractor": "By the late twentieth century Sears was the largest retailer in the country.",
-          "best_distractor_score": 0.2598,
-          "margin": -0.0281,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2598 > 'The catalog delivered goods where there were no stores.' = 0.2317",
-          "scores": {
-            "The catalog delivered goods where there were no stores.": 0.2317,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2225,
-            "In 1925 the company opened its first retail stores.": 0.2282,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2598
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p02_shop_145.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "The catalog delivered goods where there were no stores.",
-          "exact_score": 0.2321,
+          "exact_score": 0.2254,
           "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.2444,
-          "margin": -0.0123,
+          "best_distractor_score": 0.2716,
+          "margin": -0.0462,
           "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2444 > 'The catalog delivered goods where there were no stores.' = 0.2321",
+          "reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2716 > 'The catalog delivered goods where there were no stores.' = 0.2254",
           "scores": {
-            "The catalog delivered goods where there were no stores.": 0.2321,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2201,
-            "In 1925 the company opened its first retail stores.": 0.2444,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2372
+            "The catalog delivered goods where there were no stores.": 0.2254,
+            "Sears began in 1886 as a mail-order catalog business.": 0.2293,
+            "In 1925 the company opened its first retail stores.": 0.2716,
+            "By the late twentieth century Sears was the largest retailer in the country.": 0.2641
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p02_shop_160.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "The catalog delivered goods where there were no stores.",
-          "exact_score": 0.2342,
-          "best_distractor": "By the late twentieth century Sears was the largest retailer in the country.",
-          "best_distractor_score": 0.2586,
-          "margin": -0.0244,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2586 > 'The catalog delivered goods where there were no stores.' = 0.2342",
-          "scores": {
-            "The catalog delivered goods where there were no stores.": 0.2342,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2345,
-            "In 1925 the company opened its first retail stores.": 0.2521,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2586
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p02_shop_175.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "The catalog delivered goods where there were no stores.",
-          "exact_score": 0.2425,
-          "best_distractor": "By the late twentieth century Sears was the largest retailer in the country.",
-          "best_distractor_score": 0.2452,
-          "margin": -0.0027,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2452 > 'The catalog delivered goods where there were no stores.' = 0.2425",
-          "scores": {
-            "The catalog delivered goods where there were no stores.": 0.2425,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2267,
-            "In 1925 the company opened its first retail stores.": 0.2269,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2452
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p09_factory.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s02.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p02_shop_130.jpg",
-      "selected_verdict": "mismatch",
-      "selection_reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.3103 > 'The catalog delivered goods where there were no stores.' = 0.2675"
+      "selection_reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2716 > 'The catalog delivered goods where there were no stores.' = 0.2254"
     },
     {
-      "beat_id": "clip-p03",
+      "beat_id": "s03",
       "exact_phrase": "В 1925 году компания открыла первые розничные магазины.",
       "exact_phrase_en": "In 1925 the company opened its first retail stores.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "фасад исторического магазина",
-          "универмаг на улице города"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "фасад исторического магазина": 0.1761,
-              "универмаг на улице города": 0.1837
-            },
-            "best_query": "универмаг на улице города",
-            "best_score": 0.1837
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "фасад исторического магазина": 0.1794,
-              "универмаг на улице города": 0.1652
-            },
-            "best_query": "фасад исторического магазина",
-            "best_score": 0.1794
-          }
-        ],
-        "ranking": [
-          0,
-          1
-        ]
-      },
+      "visual_type": "archive_photo",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s03.jpg",
+      "selected_verdict": "mismatch",
       "vision_checks": [
         {
           "exact_phrase": "In 1925 the company opened its first retail stores.",
-          "exact_score": 0.2583,
+          "exact_score": 0.2443,
           "best_distractor": "By the late twentieth century Sears was the largest retailer in the country.",
-          "best_distractor_score": 0.3039,
-          "margin": -0.0456,
+          "best_distractor_score": 0.2837,
+          "margin": -0.0394,
           "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.3039 > 'In 1925 the company opened its first retail stores.' = 0.2583",
+          "reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2837 > 'In 1925 the company opened its first retail stores.' = 0.2443",
           "scores": {
-            "In 1925 the company opened its first retail stores.": 0.2583,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2892,
-            "The catalog delivered goods where there were no stores.": 0.2374,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.3039
+            "In 1925 the company opened its first retail stores.": 0.2443,
+            "Sears began in 1886 as a mail-order catalog business.": 0.266,
+            "The catalog delivered goods where there were no stores.": 0.2366,
+            "By the late twentieth century Sears was the largest retailer in the country.": 0.2837
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p03_store_photo.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "In 1925 the company opened its first retail stores.",
-          "exact_score": 0.2355,
-          "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.268,
-          "margin": -0.0325,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.268 > 'In 1925 the company opened its first retail stores.' = 0.2355",
-          "scores": {
-            "In 1925 the company opened its first retail stores.": 0.2355,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2397,
-            "The catalog delivered goods where there were no stores.": 0.268,
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2318
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p01_catalog.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s03.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p03_store_photo.jpg",
-      "selected_verdict": "mismatch",
-      "selection_reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.3039 > 'In 1925 the company opened its first retail stores.' = 0.2583"
+      "selection_reason": "точная фраза не лучшая: 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2837 > 'In 1925 the company opened its first retail stores.' = 0.2443"
     },
     {
-      "beat_id": "clip-p04",
+      "beat_id": "s04",
       "exact_phrase": "К концу двадцатого века Sears был крупнейшим ритейлером страны.",
       "exact_phrase_en": "By the late twentieth century Sears was the largest retailer in the country.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "городская улица 1970-х",
-          "центр Чикаго",
-          "деловой квартал"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "городская улица 1970-х": 0.2338,
-              "центр Чикаго": 0.2134,
-              "деловой квартал": 0.2146
-            },
-            "best_query": "городская улица 1970-х",
-            "best_score": 0.2338
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "городская улица 1970-х": 0.2296,
-              "центр Чикаго": 0.2336,
-              "деловой квартал": 0.2391
-            },
-            "best_query": "деловой квартал",
-            "best_score": 0.2391
-          },
-          {
-            "image_index": 2,
-            "scores": {
-              "городская улица 1970-х": 0.2194,
-              "центр Чикаго": 0.2387,
-              "деловой квартал": 0.2308
-            },
-            "best_query": "центр Чикаго",
-            "best_score": 0.2387
-          },
-          {
-            "image_index": 3,
-            "scores": {
-              "городская улица 1970-х": 0.1896,
-              "центр Чикаго": 0.1896,
-              "деловой квартал": 0.1777
-            },
-            "best_query": "городская улица 1970-х",
-            "best_score": 0.1896
-          }
-        ],
-        "ranking": [
-          1,
-          2,
-          0,
-          3
-        ]
-      },
+      "visual_type": "real_video",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s04.jpg",
+      "selected_verdict": "mismatch",
       "vision_checks": [
         {
           "exact_phrase": "By the late twentieth century Sears was the largest retailer in the country.",
-          "exact_score": 0.2665,
-          "best_distractor": "Sears began in 1886 as a mail-order catalog business.",
-          "best_distractor_score": 0.2441,
-          "margin": 0.0224,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0224 (8%) между точной фразой и 'Sears began in 1886 as a mail-order catalog business.' (0.2441) — нужен человек",
-          "scores": {
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2665,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2441,
-            "The catalog delivered goods where there were no stores.": 0.2253,
-            "In 1925 the company opened its first retail stores.": 0.2254
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p04_chi_55.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "By the late twentieth century Sears was the largest retailer in the country.",
-          "exact_score": 0.2175,
-          "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.205,
-          "margin": 0.0125,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0125 (6%) между точной фразой и 'In 1925 the company opened its first retail stores.' (0.205) — нужен человек",
-          "scores": {
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2175,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2034,
-            "The catalog delivered goods where there were no stores.": 0.2043,
-            "In 1925 the company opened its first retail stores.": 0.205
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p04_chi_75.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "By the late twentieth century Sears was the largest retailer in the country.",
-          "exact_score": 0.2314,
+          "exact_score": 0.2036,
           "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2157,
-          "margin": 0.0157,
-          "verdict": "ambiguous",
+          "best_distractor_score": 0.2219,
+          "margin": -0.0183,
+          "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "маленький запас 0.0157 (7%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2157) — нужен человек",
+          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2219 > 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2036",
           "scores": {
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2314,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2033,
-            "The catalog delivered goods where there were no stores.": 0.2157,
-            "In 1925 the company opened its first retail stores.": 0.2077
+            "By the late twentieth century Sears was the largest retailer in the country.": 0.2036,
+            "Sears began in 1886 as a mail-order catalog business.": 0.1732,
+            "The catalog delivered goods where there were no stores.": 0.2219,
+            "In 1925 the company opened its first retail stores.": 0.2194
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p04_chi_95.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "By the late twentieth century Sears was the largest retailer in the country.",
-          "exact_score": 0.2839,
-          "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.2611,
-          "margin": 0.0228,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0228 (8%) между точной фразой и 'In 1925 the company opened its first retail stores.' (0.2611) — нужен человек",
-          "scores": {
-            "By the late twentieth century Sears was the largest retailer in the country.": 0.2839,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2582,
-            "The catalog delivered goods where there were no stores.": 0.2317,
-            "In 1925 the company opened its first retail stores.": 0.2611
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p02_shopping.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s04.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p02_shopping.jpg",
-      "selected_verdict": "ambiguous",
-      "selection_reason": "маленький запас 0.0228 (8%) между точной фразой и 'In 1925 the company opened its first retail stores.' (0.2611) — нужен человек"
+      "selection_reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2219 > 'By the late twentieth century Sears was the largest retailer in the country.' = 0.2036"
     },
     {
-      "beat_id": "clip-p05",
+      "beat_id": "s05",
       "exact_phrase": "В 1973 году штаб-квартира переехала в Sears Tower в Чикаго.",
       "exact_phrase_en": "In 1973 headquarters moved into the Sears Tower in Chicago.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "высотное здание Чикаго",
-          "небоскрёб",
-          "Sears Tower"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "высотное здание Чикаго": 0.19,
-              "небоскрёб": 0.2294,
-              "Sears Tower": 0.3162
-            },
-            "best_query": "Sears Tower",
-            "best_score": 0.3162
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "высотное здание Чикаго": 0.1782,
-              "небоскрёб": 0.2139,
-              "Sears Tower": 0.1767
-            },
-            "best_query": "небоскрёб",
-            "best_score": 0.2139
-          }
-        ],
-        "ranking": [
-          0,
-          1
-        ]
-      },
+      "visual_type": "archive_photo",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s05.jpg",
+      "selected_verdict": "match",
       "vision_checks": [
         {
           "exact_phrase": "In 1973 headquarters moved into the Sears Tower in Chicago.",
-          "exact_score": 0.3327,
+          "exact_score": 0.3109,
           "best_distractor": "Sears began in 1886 as a mail-order catalog business.",
-          "best_distractor_score": 0.2352,
-          "margin": 0.0975,
+          "best_distractor_score": 0.2231,
+          "margin": 0.0878,
           "verdict": "match",
           "accept": true,
           "requires_human": false,
-          "reason": "точная фраза №1 с запасом 0.0975 (29%)",
+          "reason": "точная фраза №1 с запасом 0.0878 (28%)",
           "scores": {
-            "In 1973 headquarters moved into the Sears Tower in Chicago.": 0.3327,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2352,
-            "The catalog delivered goods where there were no stores.": 0.2141,
-            "In 1925 the company opened its first retail stores.": 0.2352
+            "In 1973 headquarters moved into the Sears Tower in Chicago.": 0.3109,
+            "Sears began in 1886 as a mail-order catalog business.": 0.2231,
+            "The catalog delivered goods where there were no stores.": 0.2199,
+            "In 1925 the company opened its first retail stores.": 0.2151
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p05_tower.jpg",
-          "status": "accepted"
-        },
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s05.jpg"
+        }
+      ],
+      "selection_reason": "точная фраза №1 с запасом 0.0878 (28%)"
+    },
+    {
+      "beat_id": "s06",
+      "exact_phrase": "Бизнес-модель держалась на магазине, складе и персонале.",
+      "exact_phrase_en": "The business model relied on stores, warehouses and staff.",
+      "visual_type": "2d_animation",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s06.jpg",
+      "selected_verdict": "mismatch",
+      "vision_checks": [
         {
-          "exact_phrase": "In 1973 headquarters moved into the Sears Tower in Chicago.",
-          "exact_score": 0.2076,
+          "exact_phrase": "The business model relied on stores, warehouses and staff.",
+          "exact_score": 0.2158,
           "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2376,
-          "margin": -0.03,
+          "best_distractor_score": 0.2328,
+          "margin": -0.017,
           "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2376 > 'In 1973 headquarters moved into the Sears Tower in Chicago.' = 0.2076",
+          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2328 > 'The business model relied on stores, warehouses and staff.' = 0.2158",
           "scores": {
-            "In 1973 headquarters moved into the Sears Tower in Chicago.": 0.2076,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2359,
-            "The catalog delivered goods where there were no stores.": 0.2376,
-            "In 1925 the company opened its first retail stores.": 0.2255
+            "The business model relied on stores, warehouses and staff.": 0.2158,
+            "Sears began in 1886 as a mail-order catalog business.": 0.1551,
+            "The catalog delivered goods where there were no stores.": 0.2328,
+            "In 1925 the company opened its first retail stores.": 0.2094
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p10_warehouse.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s06.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p05_tower.jpg",
-      "selected_verdict": "match",
-      "selection_reason": "точная фраза №1 с запасом 0.0975 (29%)"
+      "selection_reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2328 > 'The business model relied on stores, warehouses and staff.' = 0.2158"
     },
     {
-      "beat_id": "clip-p08",
+      "beat_id": "s07",
+      "exact_phrase": "Выручка Sears: с 47 миллиардов долларов в 2008 до 17 в 2017.",
+      "exact_phrase_en": "Sears revenue fell from 47 billion dollars in 2008 to 17 in 2017.",
+      "visual_type": "2d_animation",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s07.jpg",
+      "selected_verdict": "match",
+      "vision_checks": [
+        {
+          "exact_phrase": "Sears revenue fell from 47 billion dollars in 2008 to 17 in 2017.",
+          "exact_score": 0.226,
+          "best_distractor": "In 1925 the company opened its first retail stores.",
+          "best_distractor_score": 0.1909,
+          "margin": 0.0351,
+          "verdict": "match",
+          "accept": true,
+          "requires_human": false,
+          "reason": "точная фраза №1 с запасом 0.0351 (16%)",
+          "scores": {
+            "Sears revenue fell from 47 billion dollars in 2008 to 17 in 2017.": 0.226,
+            "Sears began in 1886 as a mail-order catalog business.": 0.1786,
+            "The catalog delivered goods where there were no stores.": 0.1886,
+            "In 1925 the company opened its first retail stores.": 0.1909
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s07.jpg"
+        }
+      ],
+      "selection_reason": "точная фраза №1 с запасом 0.0351 (16%)"
+    },
+    {
+      "beat_id": "s08",
       "exact_phrase": "Розница стала дороже, а покупатели уходили в интернет.",
       "exact_phrase_en": "Retail became more expensive and shoppers went online.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "торговый зал универмага",
-          "покупатели в магазине"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "торговый зал универмага": 0.2044,
-              "покупатели в магазине": 0.1993
-            },
-            "best_query": "торговый зал универмага",
-            "best_score": 0.2044
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "торговый зал универмага": 0.2386,
-              "покупатели в магазине": 0.229
-            },
-            "best_query": "торговый зал универмага",
-            "best_score": 0.2386
-          },
-          {
-            "image_index": 2,
-            "scores": {
-              "торговый зал универмага": 0.1914,
-              "покупатели в магазине": 0.1821
-            },
-            "best_query": "торговый зал универмага",
-            "best_score": 0.1914
-          },
-          {
-            "image_index": 3,
-            "scores": {
-              "торговый зал универмага": 0.1959,
-              "покупатели в магазине": 0.2068
-            },
-            "best_query": "покупатели в магазине",
-            "best_score": 0.2068
-          }
-        ],
-        "ranking": [
-          1,
-          3,
-          0,
-          2
-        ]
-      },
+      "visual_type": "real_video",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s08.jpg",
+      "selected_verdict": "mismatch",
       "vision_checks": [
         {
           "exact_phrase": "Retail became more expensive and shoppers went online.",
-          "exact_score": 0.1613,
+          "exact_score": 0.2014,
           "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2382,
-          "margin": -0.0769,
+          "best_distractor_score": 0.2498,
+          "margin": -0.0484,
           "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2382 > 'Retail became more expensive and shoppers went online.' = 0.1613",
+          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2498 > 'Retail became more expensive and shoppers went online.' = 0.2014",
           "scores": {
-            "Retail became more expensive and shoppers went online.": 0.1613,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2058,
-            "The catalog delivered goods where there were no stores.": 0.2382,
-            "In 1925 the company opened its first retail stores.": 0.2115
+            "Retail became more expensive and shoppers went online.": 0.2014,
+            "Sears began in 1886 as a mail-order catalog business.": 0.2337,
+            "The catalog delivered goods where there were no stores.": 0.2498,
+            "In 1925 the company opened its first retail stores.": 0.2498
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p08_shop_295.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "Retail became more expensive and shoppers went online.",
-          "exact_score": 0.1931,
-          "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2406,
-          "margin": -0.0475,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2406 > 'Retail became more expensive and shoppers went online.' = 0.1931",
-          "scores": {
-            "Retail became more expensive and shoppers went online.": 0.1931,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2073,
-            "The catalog delivered goods where there were no stores.": 0.2406,
-            "In 1925 the company opened its first retail stores.": 0.2273
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p08_shop_315.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "Retail became more expensive and shoppers went online.",
-          "exact_score": 0.2047,
-          "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2265,
-          "margin": -0.0218,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2265 > 'Retail became more expensive and shoppers went online.' = 0.2047",
-          "scores": {
-            "Retail became more expensive and shoppers went online.": 0.2047,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2165,
-            "The catalog delivered goods where there were no stores.": 0.2265,
-            "In 1925 the company opened its first retail stores.": 0.2185
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p08_shop_335.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "Retail became more expensive and shoppers went online.",
-          "exact_score": 0.2131,
-          "best_distractor": "Sears began in 1886 as a mail-order catalog business.",
-          "best_distractor_score": 0.2352,
-          "margin": -0.0221,
-          "verdict": "mismatch",
-          "accept": false,
-          "requires_human": true,
-          "reason": "точная фраза не лучшая: 'Sears began in 1886 as a mail-order catalog business.' = 0.2352 > 'Retail became more expensive and shoppers went online.' = 0.2131",
-          "scores": {
-            "Retail became more expensive and shoppers went online.": 0.2131,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2352,
-            "The catalog delivered goods where there were no stores.": 0.2141,
-            "In 1925 the company opened its first retail stores.": 0.2352
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p05_tower.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s08.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p05_tower.jpg",
-      "selected_verdict": "mismatch",
-      "selection_reason": "точная фраза не лучшая: 'Sears began in 1886 as a mail-order catalog business.' = 0.2352 > 'Retail became more expensive and shoppers went online.' = 0.2131"
+      "selection_reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2498 > 'Retail became more expensive and shoppers went online.' = 0.2014"
     },
     {
-      "beat_id": "clip-p09",
+      "beat_id": "s09",
       "exact_phrase": "Товары шли с заводов на склады, а склады стоили компании дорого.",
       "exact_phrase_en": "Goods went from factories to warehouses, and warehouses cost the company a lot.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "заводской конвейер",
-          "сборочная линия",
-          "рабочие на производстве"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "заводской конвейер": 0.229,
-              "сборочная линия": 0.2183,
-              "рабочие на производстве": 0.2256
-            },
-            "best_query": "заводской конвейер",
-            "best_score": 0.229
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "заводской конвейер": 0.232,
-              "сборочная линия": 0.2206,
-              "рабочие на производстве": 0.2292
-            },
-            "best_query": "заводской конвейер",
-            "best_score": 0.232
-          },
-          {
-            "image_index": 2,
-            "scores": {
-              "заводской конвейер": 0.231,
-              "сборочная линия": 0.2125,
-              "рабочие на производстве": 0.23
-            },
-            "best_query": "заводской конвейер",
-            "best_score": 0.231
-          },
-          {
-            "image_index": 3,
-            "scores": {
-              "заводской конвейер": 0.2395,
-              "сборочная линия": 0.234,
-              "рабочие на производстве": 0.2494
-            },
-            "best_query": "рабочие на производстве",
-            "best_score": 0.2494
-          }
-        ],
-        "ranking": [
-          3,
-          1,
-          2,
-          0
-        ]
-      },
+      "visual_type": "real_video",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s09.jpg",
+      "selected_verdict": "mismatch",
       "vision_checks": [
         {
           "exact_phrase": "Goods went from factories to warehouses, and warehouses cost the company a lot.",
-          "exact_score": 0.2667,
+          "exact_score": 0.2105,
           "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2465,
-          "margin": 0.0202,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0202 (8%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2465) — нужен человек",
-          "scores": {
-            "Goods went from factories to warehouses, and warehouses cost the company a lot.": 0.2667,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2343,
-            "The catalog delivered goods where there were no stores.": 0.2465,
-            "In 1925 the company opened its first retail stores.": 0.2374
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p09_fact_8.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "Goods went from factories to warehouses, and warehouses cost the company a lot.",
-          "exact_score": 0.2546,
-          "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2412,
-          "margin": 0.0134,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0134 (5%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2412) — нужен человек",
-          "scores": {
-            "Goods went from factories to warehouses, and warehouses cost the company a lot.": 0.2546,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2137,
-            "The catalog delivered goods where there were no stores.": 0.2412,
-            "In 1925 the company opened its first retail stores.": 0.2215
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p09_fact_18.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "Goods went from factories to warehouses, and warehouses cost the company a lot.",
-          "exact_score": 0.2487,
-          "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2392,
-          "margin": 0.0095,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0095 (4%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2392) — нужен человек",
-          "scores": {
-            "Goods went from factories to warehouses, and warehouses cost the company a lot.": 0.2487,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2212,
-            "The catalog delivered goods where there were no stores.": 0.2392,
-            "In 1925 the company opened its first retail stores.": 0.2012
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p09_fact_28.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "Goods went from factories to warehouses, and warehouses cost the company a lot.",
-          "exact_score": 0.2115,
-          "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.2494,
-          "margin": -0.0379,
+          "best_distractor_score": 0.2171,
+          "margin": -0.0066,
           "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2494 > 'Goods went from factories to warehouses, and warehouses cost the company a lot.' = 0.2115",
+          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2171 > 'Goods went from factories to warehouses, and warehouses cost the company a lot.' = 0.2105",
           "scores": {
-            "Goods went from factories to warehouses, and warehouses cost the company a lot.": 0.2115,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2134,
-            "The catalog delivered goods where there were no stores.": 0.2304,
-            "In 1925 the company opened its first retail stores.": 0.2494
+            "Goods went from factories to warehouses, and warehouses cost the company a lot.": 0.2105,
+            "Sears began in 1886 as a mail-order catalog business.": 0.1835,
+            "The catalog delivered goods where there were no stores.": 0.2171,
+            "In 1925 the company opened its first retail stores.": 0.1707
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p13_store_modern.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s09.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p09_fact_8.jpg",
-      "selected_verdict": "ambiguous",
-      "selection_reason": "маленький запас 0.0202 (8%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2465) — нужен человек"
+      "selection_reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2171 > 'Goods went from factories to warehouses, and warehouses cost the company a lot.' = 0.2105"
     },
     {
-      "beat_id": "clip-p10",
+      "beat_id": "s10",
       "exact_phrase": "В 2015-м Sears продал 235 магазинов за 2,7 миллиарда долларов.",
       "exact_phrase_en": "In 2015 Sears sold 235 stores for 2.7 billion dollars.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "складское здание",
-          "фасад промышленного здания"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "складское здание": 0.1838,
-              "фасад промышленного здания": 0.1913
-            },
-            "best_query": "фасад промышленного здания",
-            "best_score": 0.1913
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "складское здание": 0.1804,
-              "фасад промышленного здания": 0.1821
-            },
-            "best_query": "фасад промышленного здания",
-            "best_score": 0.1821
-          }
-        ],
-        "ranking": [
-          0,
-          1
-        ]
-      },
+      "visual_type": "archive_photo",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s10.jpg",
+      "selected_verdict": "ambiguous",
       "vision_checks": [
         {
           "exact_phrase": "In 2015 Sears sold 235 stores for 2.7 billion dollars.",
-          "exact_score": 0.2624,
+          "exact_score": 0.2473,
           "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2376,
-          "margin": 0.0248,
+          "best_distractor_score": 0.2416,
+          "margin": 0.0057,
           "verdict": "ambiguous",
           "accept": false,
           "requires_human": true,
-          "reason": "маленький запас 0.0248 (9%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2376) — нужен человек",
+          "reason": "маленький запас 0.0057 (2%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2416) — нужен человек",
           "scores": {
-            "In 2015 Sears sold 235 stores for 2.7 billion dollars.": 0.2624,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2359,
-            "The catalog delivered goods where there were no stores.": 0.2376,
-            "In 1925 the company opened its first retail stores.": 0.2255
+            "In 2015 Sears sold 235 stores for 2.7 billion dollars.": 0.2473,
+            "Sears began in 1886 as a mail-order catalog business.": 0.2167,
+            "The catalog delivered goods where there were no stores.": 0.2416,
+            "In 1925 the company opened its first retail stores.": 0.2284
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p10_warehouse.jpg",
-          "status": "rejected"
-        },
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s10.jpg"
+        }
+      ],
+      "selection_reason": "маленький запас 0.0057 (2%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2416) — нужен человек"
+    },
+    {
+      "beat_id": "s11",
+      "exact_phrase": "В октябре 2018 года Sears Holdings подал на банкротство.",
+      "exact_phrase_en": "In October 2018 Sears Holdings filed for bankruptcy.",
+      "visual_type": "2d_animation",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s11.jpg",
+      "selected_verdict": "mismatch",
+      "vision_checks": [
         {
-          "exact_phrase": "In 2015 Sears sold 235 stores for 2.7 billion dollars.",
-          "exact_score": 0.2453,
-          "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.2611,
-          "margin": -0.0158,
+          "exact_phrase": "In October 2018 Sears Holdings filed for bankruptcy.",
+          "exact_score": 0.2032,
+          "best_distractor": "The catalog delivered goods where there were no stores.",
+          "best_distractor_score": 0.2231,
+          "margin": -0.0199,
           "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2611 > 'In 2015 Sears sold 235 stores for 2.7 billion dollars.' = 0.2453",
+          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2231 > 'In October 2018 Sears Holdings filed for bankruptcy.' = 0.2032",
           "scores": {
-            "In 2015 Sears sold 235 stores for 2.7 billion dollars.": 0.2453,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2582,
-            "The catalog delivered goods where there were no stores.": 0.2317,
-            "In 1925 the company opened its first retail stores.": 0.2611
+            "In October 2018 Sears Holdings filed for bankruptcy.": 0.2032,
+            "Sears began in 1886 as a mail-order catalog business.": 0.1668,
+            "The catalog delivered goods where there were no stores.": 0.2231,
+            "In 1925 the company opened its first retail stores.": 0.2049
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p02_shopping.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s11.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p10_warehouse.jpg",
-      "selected_verdict": "ambiguous",
-      "selection_reason": "маленький запас 0.0248 (9%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2376) — нужен человек"
+      "selection_reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2231 > 'In October 2018 Sears Holdings filed for bankruptcy.' = 0.2032"
     },
     {
-      "beat_id": "clip-p13",
+      "beat_id": "s12",
+      "exact_phrase": "В 2019-м активы выкупила Transformco Эдди Лэмперта.",
+      "exact_phrase_en": "In 2019 Eddie Lampert's Transformco bought the assets.",
+      "visual_type": "2d_animation",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s12.jpg",
+      "selected_verdict": "mismatch",
+      "vision_checks": [
+        {
+          "exact_phrase": "In 2019 Eddie Lampert's Transformco bought the assets.",
+          "exact_score": 0.1595,
+          "best_distractor": "The catalog delivered goods where there were no stores.",
+          "best_distractor_score": 0.2229,
+          "margin": -0.0634,
+          "verdict": "mismatch",
+          "accept": false,
+          "requires_human": true,
+          "reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2229 > 'In 2019 Eddie Lampert's Transformco bought the assets.' = 0.1595",
+          "scores": {
+            "In 2019 Eddie Lampert's Transformco bought the assets.": 0.1595,
+            "Sears began in 1886 as a mail-order catalog business.": 0.1484,
+            "The catalog delivered goods where there were no stores.": 0.2229,
+            "In 1925 the company opened its first retail stores.": 0.2214
+          },
+          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s12.jpg"
+        }
+      ],
+      "selection_reason": "точная фраза не лучшая: 'The catalog delivered goods where there were no stores.' = 0.2229 > 'In 2019 Eddie Lampert's Transformco bought the assets.' = 0.1595"
+    },
+    {
+      "beat_id": "s13",
       "exact_phrase": "Что осталось: несколько магазинов и история целой бизнес-модели.",
       "exact_phrase_en": "What remains: a few stores and the history of an entire business model.",
-      "ranking": {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность. Только предварительный ранг.",
-        "queries": [
-          "современный торговый зал",
-          "магазин сегодня"
-        ],
-        "per_image": [
-          {
-            "image_index": 0,
-            "scores": {
-              "современный торговый зал": 0.226,
-              "магазин сегодня": 0.2307
-            },
-            "best_query": "магазин сегодня",
-            "best_score": 0.2307
-          },
-          {
-            "image_index": 1,
-            "scores": {
-              "современный торговый зал": 0.2366,
-              "магазин сегодня": 0.2402
-            },
-            "best_query": "магазин сегодня",
-            "best_score": 0.2402
-          },
-          {
-            "image_index": 2,
-            "scores": {
-              "современный торговый зал": 0.2108,
-              "магазин сегодня": 0.2105
-            },
-            "best_query": "современный торговый зал",
-            "best_score": 0.2108
-          },
-          {
-            "image_index": 3,
-            "scores": {
-              "современный торговый зал": 0.221,
-              "магазин сегодня": 0.2272
-            },
-            "best_query": "магазин сегодня",
-            "best_score": 0.2272
-          }
-        ],
-        "ranking": [
-          1,
-          0,
-          3,
-          2
-        ]
-      },
+      "visual_type": "real_video",
+      "frame": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s13.jpg",
+      "selected_verdict": "mismatch",
       "vision_checks": [
         {
           "exact_phrase": "What remains: a few stores and the history of an entire business model.",
-          "exact_score": 0.2538,
+          "exact_score": 0.2496,
           "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.252,
-          "margin": 0.0018,
-          "verdict": "ambiguous",
+          "best_distractor_score": 0.2545,
+          "margin": -0.0049,
+          "verdict": "mismatch",
           "accept": false,
           "requires_human": true,
-          "reason": "маленький запас 0.0018 (1%) между точной фразой и 'In 1925 the company opened its first retail stores.' (0.252) — нужен человек",
+          "reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2545 > 'What remains: a few stores and the history of an entire business model.' = 0.2496",
           "scores": {
-            "What remains: a few stores and the history of an entire business model.": 0.2538,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2151,
-            "The catalog delivered goods where there were no stores.": 0.2357,
-            "In 1925 the company opened its first retail stores.": 0.252
+            "What remains: a few stores and the history of an entire business model.": 0.2496,
+            "Sears began in 1886 as a mail-order catalog business.": 0.2204,
+            "The catalog delivered goods where there were no stores.": 0.2189,
+            "In 1925 the company opened its first retail stores.": 0.2545
           },
           "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p13_store_4.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "What remains: a few stores and the history of an entire business model.",
-          "exact_score": 0.249,
-          "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.2387,
-          "margin": 0.0103,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0103 (4%) между точной фразой и 'In 1925 the company opened its first retail stores.' (0.2387) — нужен человек",
-          "scores": {
-            "What remains: a few stores and the history of an entire business model.": 0.249,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2239,
-            "The catalog delivered goods where there were no stores.": 0.2344,
-            "In 1925 the company opened its first retail stores.": 0.2387
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p13_store_12.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "What remains: a few stores and the history of an entire business model.",
-          "exact_score": 0.2393,
-          "best_distractor": "In 1925 the company opened its first retail stores.",
-          "best_distractor_score": 0.2319,
-          "margin": 0.0074,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.0074 (3%) между точной фразой и 'In 1925 the company opened its first retail stores.' (0.2319) — нужен человек",
-          "scores": {
-            "What remains: a few stores and the history of an entire business model.": 0.2393,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2259,
-            "The catalog delivered goods where there were no stores.": 0.2235,
-            "In 1925 the company opened its first retail stores.": 0.2319
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p13_store_20.jpg",
-          "status": "rejected"
-        },
-        {
-          "exact_phrase": "What remains: a few stores and the history of an entire business model.",
-          "exact_score": 0.2515,
-          "best_distractor": "The catalog delivered goods where there were no stores.",
-          "best_distractor_score": 0.2425,
-          "margin": 0.009,
-          "verdict": "ambiguous",
-          "accept": false,
-          "requires_human": true,
-          "reason": "маленький запас 0.009 (4%) между точной фразой и 'The catalog delivered goods where there were no stores.' (0.2425) — нужен человек",
-          "scores": {
-            "What remains: a few stores and the history of an entire business model.": 0.2515,
-            "Sears began in 1886 as a mail-order catalog business.": 0.2267,
-            "The catalog delivered goods where there were no stores.": 0.2425,
-            "In 1925 the company opened its first retail stores.": 0.2269
-          },
-          "note": "scores = CLIP cosine, не вероятность; абсолютный порог не используется.",
-          "candidate": "projects/sears-doc/clip_candidates/p09_factory.jpg",
-          "status": "rejected"
+          "candidate": "/workspaces/OpenMontage-business-documentary/projects/sears-doc/work/vision_frames/s13.jpg"
         }
       ],
-      "selected": "projects/sears-doc/clip_candidates/p13_store_4.jpg",
-      "selected_verdict": "ambiguous",
-      "selection_reason": "маленький запас 0.0018 (1%) между точной фразой и 'In 1925 the company opened its first retail stores.' (0.252) — нужен человек"
+      "selection_reason": "точная фраза не лучшая: 'In 1925 the company opened its first retail stores.' = 0.2545 > 'What remains: a few stores and the history of an entire business model.' = 0.2496"
     }
   ]
 }

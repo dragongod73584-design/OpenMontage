@@ -9,7 +9,7 @@
     },
     "clip_vision": {
       "passed": false,
-      "reason": "mismatch/ambiguous блокируют приёмку: clip-p01/p01_catalog.jpg: mismatch; clip-p01/p05_tower.jpg: mismatch; clip-p01: mismatch; clip-p02/p02_shop_130.jpg: mismatch; clip-p02/p02_shop_145.jpg: mismatch; clip-p02/p02_shop_160.jpg: mismatch; clip-p02/p02_shop_175.jpg: mismatch; clip-p02/p09_factory.jpg: mismatch"
+      "reason": "mismatch/ambiguous блокируют приёмку: s01/s01.jpg: mismatch; s01: mismatch; s02/s02.jpg: mismatch; s02: mismatch; s03/s03.jpg: mismatch; s03: mismatch; s04/s04.jpg: mismatch; s04: mismatch"
     },
     "editorial": {
       "passed": false,
@@ -155,7 +155,7 @@
     {
       "name": "резкость a04",
       "ok": true,
-      "detail": "blur scores [49.3, 95.0, 91.5]"
+      "detail": "blur scores [77.3, 10.3, 25.1]"
     },
     {
       "name": "эпоха a04",
@@ -260,7 +260,7 @@
     {
       "name": "резкость a08",
       "ok": true,
-      "detail": "blur scores [112.0, 154.6, 146.6]"
+      "detail": "blur scores [138.3, 148.9, 218.4]"
     },
     {
       "name": "эпоха a08",
@@ -285,7 +285,7 @@
     {
       "name": "резкость a09",
       "ok": true,
-      "detail": "blur scores [956.7, 1021.7, 1075.1]"
+      "detail": "blur scores [634.0, 791.3, 909.0]"
     },
     {
       "name": "эпоха a09",
@@ -390,7 +390,7 @@
     {
       "name": "резкость a13",
       "ok": true,
-      "detail": "blur scores [211.0, 189.1, 271.9]"
+      "detail": "blur scores [139.6, 204.6, 141.5]"
     },
     {
       "name": "эпоха a13",
@@ -455,17 +455,17 @@
     {
       "name": "цвет: яркость",
       "ok": true,
-      "detail": "luma std=19.0 (порог 35.0)"
+      "detail": "luma std=28.1 (порог 35.0)"
     },
     {
       "name": "цвет: насыщенность",
       "ok": true,
-      "detail": "sat std=0.035 (порог 0.25)"
+      "detail": "sat std=0.034 (порог 0.25)"
     },
     {
       "name": "цвет: тон между соседними сценами",
       "ok": true,
-      "detail": "max hist dist=0.428 (порог 0.6, ч/б пар пропущено: 9)"
+      "detail": "max hist dist=0.538 (порог 0.6, ч/б пар пропущено: 8)"
     },
     {
       "name": "shot_list валиден",
@@ -514,10 +514,10 @@
     "real_video_share": 0.606,
     "timeline_duration": 119.59,
     "color": {
-      "luma_std": 19.0,
-      "sat_std": 0.035,
-      "max_adjacent_hist_distance": 0.428,
-      "grayscale_pairs_skipped": 9,
+      "luma_std": 28.1,
+      "sat_std": 0.034,
+      "max_adjacent_hist_distance": 0.538,
+      "grayscale_pairs_skipped": 8,
       "scenes": [
         {
           "cut_id": "s01",
@@ -536,8 +536,8 @@
         },
         {
           "cut_id": "s04",
-          "luma": 88.5,
-          "saturation": 0.099
+          "luma": 56.0,
+          "saturation": 0.106
         },
         {
           "cut_id": "s05",
@@ -556,13 +556,13 @@
         },
         {
           "cut_id": "s08",
-          "luma": 140.4,
-          "saturation": 0.064
+          "luma": 82.9,
+          "saturation": 0.086
         },
         {
           "cut_id": "s09",
-          "luma": 120.9,
-          "saturation": 0.124
+          "luma": 122.3,
+          "saturation": 0.152
         },
         {
           "cut_id": "s10",
@@ -581,8 +581,8 @@
         },
         {
           "cut_id": "s13",
-          "luma": 132.0,
-          "saturation": 0.054
+          "luma": 147.7,
+          "saturation": 0.082
         }
       ]
     },
@@ -593,7 +593,7 @@
       },
       "clip_vision": {
         "passed": false,
-        "reason": "mismatch/ambiguous блокируют приёмку: clip-p01/p01_catalog.jpg: mismatch; clip-p01/p05_tower.jpg: mismatch; clip-p01: mismatch; clip-p02/p02_shop_130.jpg: mismatch; clip-p02/p02_shop_145.jpg: mismatch; clip-p02/p02_shop_160.jpg: mismatch; clip-p02/p02_shop_175.jpg: mismatch; clip-p02/p09_factory.jpg: mismatch"
+        "reason": "mismatch/ambiguous блокируют приёмку: s01/s01.jpg: mismatch; s01: mismatch; s02/s02.jpg: mismatch; s02: mismatch; s03/s03.jpg: mismatch; s03: mismatch; s04/s04.jpg: mismatch; s04: mismatch"
       },
       "editorial": {
         "passed": false,

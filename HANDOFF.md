@@ -154,3 +154,12 @@ Kaggle-генерация ключом не проверялась (Kaggle CLI �
 1. Человек: закрыть CLIP/vision несоответствия (выбрать кадры) и утвердить редакционно.
 2. При необходимости: item-level доступ к NARA/LOC для Sears-специфичных кадров.
 3. После утверждения: `editorial_approval.json` → status=approved → QA пересчитать.
+
+## Раунд 3b (2026-12-17): CLIP-подбор фрагментов и финальный vision-отчёт
+
+- `scripts/clip_pick.py` — систематический подбор timestamp под точную фразу (скан окна кадрами, CLIP-ранжирование, без абсолютного порога).
+- Подобраны лучшие фрагменты: p04 (Chicago 120 c) → **match**, p09 (завод 24 c) → **match**, p13 (магазин 2 c) → **match**; p02/p08 остались mismatch (лучшее из доступного).
+- `scripts/final_vision_report.py` — полный vision-отчёт по кадрам готового фильма: **2 match, 1 ambiguous, 10 mismatch** → гейт блокирует приёмку.
+- Итог QA: технический гейт пройден (91 проверка, 0 failures), `publish_ready=false` (CLIP/vision + awaiting_human).
+- Новый тест: `tests/contracts/test_final_vision_report.py` (EN-переводы для всех фраз).
+- final.mp4: 119.58 c, 1920x1080 h264+aac, 47.8 MB (не в git).
