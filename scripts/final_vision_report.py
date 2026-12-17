@@ -30,6 +30,8 @@ EN = {
         "Sears began in 1886 as a mail-order catalog business.",
     "Каталог приносил товары туда, где не было магазинов.":
         "The catalog delivered goods where there were no stores.",
+    "Каталог приносил товары туда, где не было магазинов Sears.":
+        "The Sears catalog delivered goods where there were no Sears stores.",
     "В 1925 году компания открыла первые розничные магазины.":
         "In 1925 the company opened its first retail stores.",
     "К концу двадцатого века Sears был крупнейшим ритейлером страны.":
