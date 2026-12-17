@@ -1,0 +1,23 @@
+{
+  "source": "projects/sears-doc/renders/final.mp4",
+  "video": "projects/sears-doc/renders/final.mp4",
+  "scene_stats": {
+    "shots": 15,
+    "mean_seconds": 7.97,
+    "median_seconds": 6.12,
+    "min_seconds": 1.25,
+    "max_seconds": 17.88,
+    "shots_per_minute": 7.5,
+    "duration_seconds": 119.6,
+    "distribution": {
+      "<1s": 0,
+      "1-3s": 4,
+      "3-6s": 3,
+      "6-10s": 3,
+      ">10s": 5
+    }
+  },
+  "speech": {},
+  "contact_sheet": "projects/_references/final_contact_sheet.jpg",
+  "note": "Референс используется только для изучения стиля, не для включения в выходные фильмы."
+}

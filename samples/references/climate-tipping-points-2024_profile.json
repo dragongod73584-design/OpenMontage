@@ -1,0 +1,23 @@
+{
+  "source": "projects/_references/climate-tipping-points-2024.mp4",
+  "video": "projects/_references/climate-tipping-points-2024.mp4",
+  "scene_stats": {
+    "shots": 405,
+    "mean_seconds": 4.08,
+    "median_seconds": 3.0,
+    "min_seconds": 1.0,
+    "max_seconds": 27.49,
+    "shots_per_minute": 14.7,
+    "duration_seconds": 1653.4,
+    "distribution": {
+      "<1s": 0,
+      "1-3s": 202,
+      "3-6s": 129,
+      "6-10s": 44,
+      ">10s": 30
+    }
+  },
+  "speech": {},
+  "contact_sheet": "projects/_references/climate-tipping-points-2024_contact_sheet.jpg",
+  "note": "Референс используется только для изучения стиля, не для включения в выходные фильмы."
+}

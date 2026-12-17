@@ -1,0 +1,23 @@
+{
+  "source": "projects/sears-doc/clips/prelinger_shopping1957.mp4",
+  "video": "projects/sears-doc/clips/prelinger_shopping1957.mp4",
+  "scene_stats": {
+    "shots": 73,
+    "mean_seconds": 14.14,
+    "median_seconds": 5.54,
+    "min_seconds": 1.24,
+    "max_seconds": 108.21,
+    "shots_per_minute": 4.2,
+    "duration_seconds": 1032.6,
+    "distribution": {
+      "<1s": 0,
+      "1-3s": 21,
+      "3-6s": 16,
+      "6-10s": 14,
+      ">10s": 22
+    }
+  },
+  "speech": {},
+  "contact_sheet": "projects/_references/prelinger_shopping1957_contact_sheet.jpg",
+  "note": "Референс используется только для изучения стиля, не для включения в выходные фильмы."
+}
