@@ -1,7 +1,26 @@
 {
   "project_id": "sears-doc",
   "passed": true,
-  "publish_ready": true,
+  "publish_ready": false,
+  "gates": {
+    "rights": {
+      "passed": true,
+      "reason": "ok"
+    },
+    "clip_vision": {
+      "passed": false,
+      "reason": "mismatch/ambiguous блокируют приёмку: clip-p01/p01_catalog.jpg: mismatch; clip-p01/p05_tower.jpg: mismatch; clip-p01: mismatch; clip-p02/p02_shop_130.jpg: mismatch; clip-p02/p02_shop_145.jpg: mismatch; clip-p02/p02_shop_160.jpg: mismatch; clip-p02/p02_shop_175.jpg: mismatch; clip-p02/p09_factory.jpg: mismatch"
+    },
+    "editorial": {
+      "passed": false,
+      "status": "awaiting_human",
+      "reason": "редакционное утверждение: awaiting_human"
+    },
+    "technical": {
+      "passed": true,
+      "reason": "ok"
+    }
+  },
   "checks": [
     {
       "name": "final.mp4 читается (ffprobe)",
@@ -19,9 +38,9 @@
       "detail": "есть"
     },
     {
-      "name": "final 1080p (>=1920x1080)",
+      "name": "final ровно 1920x1080",
       "ok": true,
-      "detail": "1280x720"
+      "detail": "1920x1080"
     },
     {
       "name": "asset_manifest существует",
@@ -31,7 +50,7 @@
     {
       "name": "манифест содержит ассеты",
       "ok": true,
-      "detail": "10 ассет(ов)"
+      "detail": "13 ассет(ов)"
     },
     {
       "name": "provenance a01",
@@ -41,22 +60,27 @@
     {
       "name": "файл a01 читается",
       "ok": true,
-      "detail": "7.0 c, 1280x720"
+      "detail": "6.12 c, 1920x1080"
     },
     {
-      "name": "разрешение a01",
+      "name": "разрешение исходника a01",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a01",
       "ok": true,
-      "detail": "blur scores [175.0, 161.1, 156.5]"
+      "detail": "blur scores [1922.0, 1860.5, 1552.1]"
     },
     {
       "name": "эпоха a01",
       "ok": true,
       "detail": "ok"
+    },
+    {
+      "name": "предметная достоверность a01",
+      "ok": true,
+      "detail": "overlap=['sears']"
     },
     {
       "name": "provenance a02",
@@ -66,17 +90,17 @@
     {
       "name": "файл a02 читается",
       "ok": true,
-      "detail": "7.0 c, 1280x720"
+      "detail": "14.5 c, 1920x1080"
     },
     {
-      "name": "разрешение a02",
+      "name": "разрешение исходника a02",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a02",
       "ok": true,
-      "detail": "blur scores [50.9, 51.3, 61.8]"
+      "detail": "blur scores [80.3, 75.3, 69.9]"
     },
     {
       "name": "эпоха a02",
@@ -91,17 +115,17 @@
     {
       "name": "файл a03 читается",
       "ok": true,
-      "detail": "5.79 c, 1280x720"
+      "detail": "5.54 c, 1920x1080"
     },
     {
-      "name": "разрешение a03",
+      "name": "разрешение исходника a03",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a03",
       "ok": true,
-      "detail": "blur scores [1861.8, 1837.4, 1768.4]"
+      "detail": "blur scores [399.4, 394.8, 405.0]"
     },
     {
       "name": "эпоха a03",
@@ -111,7 +135,7 @@
     {
       "name": "предметная достоверность a03",
       "ok": true,
-      "detail": "overlap=['sears', 'tower']"
+      "detail": "overlap=['sears']"
     },
     {
       "name": "provenance a04",
@@ -121,17 +145,17 @@
     {
       "name": "файл a04 читается",
       "ok": true,
-      "detail": "8.58 c, 1280x720"
+      "detail": "14.5 c, 1920x1080"
     },
     {
-      "name": "разрешение a04",
+      "name": "разрешение исходника a04",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a04",
       "ok": true,
-      "detail": "blur scores [97.1, 100.2, 89.6]"
+      "detail": "blur scores [49.3, 95.0, 91.5]"
     },
     {
       "name": "эпоха a04",
@@ -146,22 +170,27 @@
     {
       "name": "файл a05 читается",
       "ok": true,
-      "detail": "6.79 c, 1280x720"
+      "detail": "6.0 c, 1920x1080"
     },
     {
-      "name": "разрешение a05",
+      "name": "разрешение исходника a05",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a05",
       "ok": true,
-      "detail": "blur scores [283.7, 330.0, 373.4]"
+      "detail": "blur scores [1995.0, 1932.8, 1836.8]"
     },
     {
       "name": "эпоха a05",
       "ok": true,
       "detail": "ok"
+    },
+    {
+      "name": "предметная достоверность a05",
+      "ok": true,
+      "detail": "overlap=['sears']"
     },
     {
       "name": "provenance a06",
@@ -171,17 +200,17 @@
     {
       "name": "файл a06 читается",
       "ok": true,
-      "detail": "8.88 c, 1280x720"
+      "detail": "4.79 c, 1920x1080"
     },
     {
-      "name": "разрешение a06",
+      "name": "разрешение исходника a06",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a06",
       "ok": true,
-      "detail": "blur scores [178.5, 215.5, 249.3]"
+      "detail": "blur scores [222.2, 258.7, 290.5]"
     },
     {
       "name": "эпоха a06",
@@ -196,17 +225,17 @@
     {
       "name": "файл a07 читается",
       "ok": true,
-      "detail": "7.0 c, 1280x720"
+      "detail": "7.08 c, 1920x1080"
     },
     {
-      "name": "разрешение a07",
+      "name": "разрешение исходника a07",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a07",
       "ok": true,
-      "detail": "blur scores [60.5, 56.2, 56.1]"
+      "detail": "blur scores [141.1, 167.3, 190.6]"
     },
     {
       "name": "эпоха a07",
@@ -221,17 +250,17 @@
     {
       "name": "файл a08 читается",
       "ok": true,
-      "detail": "7.08 c, 1280x720"
+      "detail": "14.5 c, 1920x1080"
     },
     {
-      "name": "разрешение a08",
+      "name": "разрешение исходника a08",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a08",
       "ok": true,
-      "detail": "blur scores [46.9, 67.2, 37.5]"
+      "detail": "blur scores [112.0, 154.6, 146.6]"
     },
     {
       "name": "эпоха a08",
@@ -246,17 +275,17 @@
     {
       "name": "файл a09 читается",
       "ok": true,
-      "detail": "7.0 c, 1280x720"
+      "detail": "14.5 c, 1920x1080"
     },
     {
-      "name": "разрешение a09",
+      "name": "разрешение исходника a09",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a09",
       "ok": true,
-      "detail": "blur scores [66.7, 86.3, 89.6]"
+      "detail": "blur scores [956.7, 1021.7, 1075.1]"
     },
     {
       "name": "эпоха a09",
@@ -271,20 +300,100 @@
     {
       "name": "файл a10 читается",
       "ok": true,
-      "detail": "5.46 c, 1280x720"
+      "detail": "6.96 c, 1920x1080"
     },
     {
-      "name": "разрешение a10",
+      "name": "разрешение исходника a10",
       "ok": true,
-      "detail": "1280x720 upscale=1.5x"
+      "detail": "1920x1080 upscale=1.0x"
     },
     {
       "name": "резкость a10",
       "ok": true,
-      "detail": "blur scores [196.4, 196.4, 196.4]"
+      "detail": "blur scores [902.2, 922.9, 907.0]"
     },
     {
       "name": "эпоха a10",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "предметная достоверность a10",
+      "ok": true,
+      "detail": "overlap=['sears']"
+    },
+    {
+      "name": "provenance a11",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a11 читается",
+      "ok": true,
+      "detail": "5.5 c, 1920x1080"
+    },
+    {
+      "name": "разрешение исходника a11",
+      "ok": true,
+      "detail": "1920x1080 upscale=1.0x"
+    },
+    {
+      "name": "резкость a11",
+      "ok": true,
+      "detail": "blur scores [338.9, 338.9, 338.9]"
+    },
+    {
+      "name": "эпоха a11",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a12",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a12 читается",
+      "ok": true,
+      "detail": "5.08 c, 1920x1080"
+    },
+    {
+      "name": "разрешение исходника a12",
+      "ok": true,
+      "detail": "1920x1080 upscale=1.0x"
+    },
+    {
+      "name": "резкость a12",
+      "ok": true,
+      "detail": "blur scores [311.0, 311.0, 311.0]"
+    },
+    {
+      "name": "эпоха a12",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "provenance a13",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "файл a13 читается",
+      "ok": true,
+      "detail": "14.5 c, 1920x1080"
+    },
+    {
+      "name": "разрешение исходника a13",
+      "ok": true,
+      "detail": "1920x1080 upscale=1.0x"
+    },
+    {
+      "name": "резкость a13",
+      "ok": true,
+      "detail": "blur scores [211.0, 189.1, 271.9]"
+    },
+    {
+      "name": "эпоха a13",
       "ok": true,
       "detail": "ok"
     },
@@ -294,6 +403,11 @@
       "detail": "все лицензии известны и разрешены"
     },
     {
+      "name": "разнообразие источников",
+      "ok": true,
+      "detail": "4 уникальных источника на 5 реальных ассетов (минимум 3)"
+    },
+    {
       "name": "нет дублей/повторного использования",
       "ok": true,
       "detail": "ok"
@@ -301,12 +415,12 @@
     {
       "name": "edit_decisions с cuts",
       "ok": true,
-      "detail": "10 cut(ов)"
+      "detail": "13 cut(ов)"
     },
     {
       "name": "доля реального видео",
       "ok": true,
-      "detail": "62% (ориентир 60–70%)"
+      "detail": "61% (ориентир 60–70%)"
     },
     {
       "name": "нет статичных отрезков > 8 c",
@@ -336,22 +450,22 @@
     {
       "name": "разнообразие планов",
       "ok": true,
-      "detail": "4 разных планов, max серия одного = 2"
+      "detail": "5 разных планов, max серия одного = 2"
     },
     {
       "name": "цвет: яркость",
       "ok": true,
-      "detail": "luma std=31.7 (порог 35.0)"
+      "detail": "luma std=19.0 (порог 35.0)"
     },
     {
       "name": "цвет: насыщенность",
       "ok": true,
-      "detail": "sat std=0.04 (порог 0.25)"
+      "detail": "sat std=0.035 (порог 0.25)"
     },
     {
       "name": "цвет: тон между соседними сценами",
       "ok": true,
-      "detail": "max hist dist=0.5 (порог 0.6, ч/б пар пропущено: 6)"
+      "detail": "max hist dist=0.428 (порог 0.6, ч/б пар пропущено: 9)"
     },
     {
       "name": "shot_list валиден",
@@ -366,76 +480,130 @@
   ],
   "failures": [],
   "stats": {
-    "final_duration": 70.584,
-    "publish_ready": true,
+    "final_duration": 119.584,
+    "final_resolution": "1920x1080",
     "attribution_required": [
       {
-        "asset_id": "a03",
+        "asset_id": "a05",
         "creator": "Daniel Schwen",
         "url": "https://commons.wikimedia.org/wiki/File:Chicago_Sears_Tower.jpg",
         "license": "CC BY-SA 4.0"
+      },
+      {
+        "asset_id": "a09",
+        "creator": "Doug Coldwell",
+        "url": "https://commons.wikimedia.org/wiki/File:RV_assembly_at_Jayco.webm",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "asset_id": "a10",
+        "creator": "Jim Evans",
+        "url": "https://commons.wikimedia.org/wiki/File:Sears_Roebuck_Warehouse.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "asset_id": "a13",
+        "creator": "Andrew Lehman",
+        "url": "https://commons.wikimedia.org/wiki/File:Department_Store_Dec09_A.webm",
+        "license": "CC BY-SA 2.0"
       }
     ],
+    "unique_real_sources": 4,
+    "real_asset_count": 5,
     "duplicates": [],
-    "real_video_share": 0.618,
-    "timeline_duration": 70.6,
+    "real_video_share": 0.606,
+    "timeline_duration": 119.59,
     "color": {
-      "luma_std": 31.7,
-      "sat_std": 0.04,
-      "max_adjacent_hist_distance": 0.5,
-      "grayscale_pairs_skipped": 6,
+      "luma_std": 19.0,
+      "sat_std": 0.035,
+      "max_adjacent_hist_distance": 0.428,
+      "grayscale_pairs_skipped": 9,
       "scenes": [
         {
           "cut_id": "s01",
-          "luma": 63.9,
-          "saturation": 0.182
+          "luma": 125.4,
+          "saturation": 0.106
         },
         {
           "cut_id": "s02",
-          "luma": 99.2,
-          "saturation": 0.098
+          "luma": 123.8,
+          "saturation": 0.066
         },
         {
           "cut_id": "s03",
-          "luma": 127.0,
-          "saturation": 0.16
+          "luma": 167.4,
+          "saturation": 0.065
         },
         {
           "cut_id": "s04",
-          "luma": 88.9,
-          "saturation": 0.114
+          "luma": 88.5,
+          "saturation": 0.099
         },
         {
           "cut_id": "s05",
-          "luma": 127.2,
-          "saturation": 0.142
+          "luma": 127.3,
+          "saturation": 0.127
         },
         {
           "cut_id": "s06",
-          "luma": 127.3,
-          "saturation": 0.152
+          "luma": 122.8,
+          "saturation": 0.101
         },
         {
           "cut_id": "s07",
-          "luma": 84.6,
-          "saturation": 0.092
+          "luma": 122.3,
+          "saturation": 0.101
         },
         {
           "cut_id": "s08",
-          "luma": 181.4,
-          "saturation": 0.042
+          "luma": 140.4,
+          "saturation": 0.064
         },
         {
           "cut_id": "s09",
-          "luma": 84.4,
-          "saturation": 0.087
+          "luma": 120.9,
+          "saturation": 0.124
         },
         {
           "cut_id": "s10",
-          "luma": 120.6,
-          "saturation": 0.096
+          "luma": 161.9,
+          "saturation": 0.19
+        },
+        {
+          "cut_id": "s11",
+          "luma": 120.7,
+          "saturation": 0.084
+        },
+        {
+          "cut_id": "s12",
+          "luma": 120.5,
+          "saturation": 0.084
+        },
+        {
+          "cut_id": "s13",
+          "luma": 132.0,
+          "saturation": 0.054
         }
       ]
+    },
+    "gates": {
+      "rights": {
+        "passed": true,
+        "reason": "ok"
+      },
+      "clip_vision": {
+        "passed": false,
+        "reason": "mismatch/ambiguous блокируют приёмку: clip-p01/p01_catalog.jpg: mismatch; clip-p01/p05_tower.jpg: mismatch; clip-p01: mismatch; clip-p02/p02_shop_130.jpg: mismatch; clip-p02/p02_shop_145.jpg: mismatch; clip-p02/p02_shop_160.jpg: mismatch; clip-p02/p02_shop_175.jpg: mismatch; clip-p02/p09_factory.jpg: mismatch"
+      },
+      "editorial": {
+        "passed": false,
+        "status": "awaiting_human",
+        "reason": "редакционное утверждение: awaiting_human"
+      },
+      "technical": {
+        "passed": true,
+        "reason": "ok"
+      }
     }
   },
   "error": null

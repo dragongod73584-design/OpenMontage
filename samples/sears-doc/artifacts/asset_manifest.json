@@ -1,32 +1,35 @@
 {
   "version": "1.0",
   "expected_source": "local",
+  "metadata": {
+    "min_unique_sources": 3
+  },
   "assets": [
     {
       "id": "a01",
       "type": "video",
       "path": "assets/video/scene_01.mp4",
-      "source_tool": "direct_clip_search",
+      "source_tool": "sears_documentary_sample",
       "scene_id": "s01",
-      "provider": "archive_org",
-      "source_id": "shopping-1",
-      "visual_type": "real_video",
-      "shot_size": "wide",
-      "claimed_subject": "",
-      "source_tags": "",
+      "provider": "wikimedia",
+      "source_id": "still-1",
+      "visual_type": "archive_photo",
+      "shot_size": "archival",
       "mock": false,
       "provenance": {
-        "url": "https://archive.org/details/Shopping1957",
-        "creator": "George H. Kelley (Prelinger collection, Internet Archive)",
-        "license": "Public domain (creativecommons.org/licenses/publicdomain)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sears_Modern_Homes_Catalog_1922.jpg",
+        "creator": "Sears, Roebuck and Company",
+        "license": "Public domain",
         "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "real_video: В двадцатом веке универмаг был сердцем американского города.",
-      "source_in": 120.0,
-      "source_out": 127.0,
+      "generation_summary": "archive_photo: Sears начался в 1886 году как посылочная торговля каталогом.",
+      "source_in": null,
+      "source_out": null,
       "reuse_reason": "",
-      "era": "1950s"
+      "era": "1922",
+      "claimed_subject": "Sears",
+      "source_tags": "Sears Roebuck Chicago Tower store catalog warehouse"
     },
     {
       "id": "a02",
@@ -37,22 +40,20 @@
       "provider": "archive_org",
       "source_id": "shopping-2",
       "visual_type": "real_video",
-      "shot_size": "medium",
-      "claimed_subject": "",
-      "source_tags": "",
+      "shot_size": "wide",
       "mock": false,
       "provenance": {
         "url": "https://archive.org/details/Shopping1957",
         "creator": "George H. Kelley (Prelinger collection, Internet Archive)",
-        "license": "Public domain (creativecommons.org/licenses/publicdomain)",
+        "license": "Public domain",
         "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "real_video: Здесь покупали всё: одежду, мебель, инструменты.",
-      "source_in": 260.0,
-      "source_out": 267.0,
-      "reuse_reason": "разные фрагменты одного архивного источника",
-      "era": "1950s"
+      "generation_summary": "real_video: Каталог приносил товары туда, где не было магазинов.",
+      "source_in": 130.0,
+      "source_out": 144.5,
+      "reuse_reason": "",
+      "era": "1957"
     },
     {
       "id": "a03",
@@ -61,24 +62,24 @@
       "source_tool": "sears_documentary_sample",
       "scene_id": "s03",
       "provider": "wikimedia",
-      "source_id": "tower-3",
+      "source_id": "still-3",
       "visual_type": "archive_photo",
-      "shot_size": "archival",
-      "claimed_subject": "Sears Tower",
-      "source_tags": "Sears Tower Willis Tower Chicago",
+      "shot_size": "medium",
       "mock": false,
       "provenance": {
-        "url": "https://commons.wikimedia.org/wiki/File:Chicago_Sears_Tower.jpg",
-        "creator": "Daniel Schwen",
-        "license": "CC BY-SA 4.0",
-        "commercial_restrictions": "attribution required; share-alike",
+        "url": "https://commons.wikimedia.org/wiki/File:Sears_store_Louisville.jpg",
+        "creator": "Nyttend",
+        "license": "Public domain",
+        "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "archive_photo: Sears вырос из каталога посылочной торговли до гиганта розни",
+      "generation_summary": "archive_photo: В 1925 году компания открыла первые розничные магазины.",
       "source_in": null,
       "source_out": null,
       "reuse_reason": "",
-      "era": "modern photo (year unknown)"
+      "era": "photo (see item)",
+      "claimed_subject": "Sears",
+      "source_tags": "Sears Roebuck Chicago Tower store catalog warehouse"
     },
     {
       "id": "a04",
@@ -90,8 +91,6 @@
       "source_id": "chicago-4",
       "visual_type": "real_video",
       "shot_size": "wide",
-      "claimed_subject": "",
-      "source_tags": "",
       "mock": false,
       "provenance": {
         "url": "https://commons.wikimedia.org/wiki/File:Chicago_Scenes_(ca._1974).webm",
@@ -100,11 +99,11 @@
         "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "real_video: В 1973 году штаб-квартира переехала в Sears Tower, тогда сам",
-      "source_in": 60.0,
-      "source_out": 68.59,
+      "generation_summary": "real_video: К концу двадцатого века Sears был крупнейшим ритейлером стра",
+      "source_in": 55.0,
+      "source_out": 69.5,
       "reuse_reason": "",
-      "era": "1970s"
+      "era": "1974"
     },
     {
       "id": "a05",
@@ -112,21 +111,25 @@
       "path": "assets/video/scene_05.mp4",
       "source_tool": "sears_documentary_sample",
       "scene_id": "s05",
-      "provider": "openmontage",
-      "source_id": "model-5",
-      "visual_type": "2d_animation",
-      "shot_size": "graphic",
-      "claimed_subject": "",
-      "source_tags": "",
+      "provider": "wikimedia",
+      "source_id": "still-5",
+      "visual_type": "archive_photo",
+      "shot_size": "archival",
       "mock": false,
       "provenance": {
-        "url": "local://sears-doc/scene_05.mp4",
-        "creator": "OpenMontage",
-        "license": "generated locally",
-        "commercial_restrictions": "none",
+        "url": "https://commons.wikimedia.org/wiki/File:Chicago_Sears_Tower.jpg",
+        "creator": "Daniel Schwen",
+        "license": "CC BY-SA 4.0",
+        "commercial_restrictions": "attribution required; share-alike",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "2d_animation: Бизнес-модель держалась на трёх опорах: магазин, склад, перс"
+      "generation_summary": "archive_photo: В 1973 году штаб-квартира переехала в Sears Tower в Чикаго.",
+      "source_in": null,
+      "source_out": null,
+      "reuse_reason": "",
+      "era": "modern photo",
+      "claimed_subject": "Sears",
+      "source_tags": "Sears Roebuck Chicago Tower store catalog warehouse"
     },
     {
       "id": "a06",
@@ -135,11 +138,9 @@
       "source_tool": "sears_documentary_sample",
       "scene_id": "s06",
       "provider": "openmontage",
-      "source_id": "chart-6",
-      "visual_type": "chart",
+      "source_id": "model-6",
+      "visual_type": "2d_animation",
       "shot_size": "graphic",
-      "claimed_subject": "",
-      "source_tags": "",
       "mock": false,
       "provenance": {
         "url": "local://sears-doc/scene_06.mp4",
@@ -148,33 +149,27 @@
         "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "chart: Выручка Sears упала с 47 миллиардов долларов в 2008 до 17 ми"
+      "generation_summary": "2d_animation: Бизнес-модель держалась на магазине, складе и персонале."
     },
     {
       "id": "a07",
       "type": "video",
       "path": "assets/video/scene_07.mp4",
-      "source_tool": "direct_clip_search",
+      "source_tool": "sears_documentary_sample",
       "scene_id": "s07",
-      "provider": "wikimedia",
-      "source_id": "chicago-7",
-      "visual_type": "real_video",
-      "shot_size": "medium",
-      "claimed_subject": "",
-      "source_tags": "",
+      "provider": "openmontage",
+      "source_id": "chart-7",
+      "visual_type": "2d_animation",
+      "shot_size": "graphic",
       "mock": false,
       "provenance": {
-        "url": "https://commons.wikimedia.org/wiki/File:Chicago_Scenes_(ca._1974).webm",
-        "creator": "US National Archives",
-        "license": "Public domain",
+        "url": "local://sears-doc/scene_07.mp4",
+        "creator": "OpenMontage",
+        "license": "generated locally",
         "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "real_video: К 2018 году долг компании превысил пять миллиардов долларов.",
-      "source_in": 200.0,
-      "source_out": 207.0,
-      "reuse_reason": "разные фрагменты одного архивного источника",
-      "era": "1970s"
+      "generation_summary": "2d_animation: Выручка Sears: с 47 миллиардов долларов в 2008 до 17 в 2017."
     },
     {
       "id": "a08",
@@ -185,22 +180,20 @@
       "provider": "archive_org",
       "source_id": "shopping-8",
       "visual_type": "real_video",
-      "shot_size": "archival",
-      "claimed_subject": "",
-      "source_tags": "",
+      "shot_size": "medium",
       "mock": false,
       "provenance": {
         "url": "https://archive.org/details/Shopping1957",
         "creator": "George H. Kelley (Prelinger collection, Internet Archive)",
-        "license": "Public domain (creativecommons.org/licenses/publicdomain)",
+        "license": "Public domain",
         "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "real_video: Пятнадцатого октября 2018 года Sears Holdings подал на банкр",
-      "source_in": 700.0,
-      "source_out": 707.06,
+      "generation_summary": "real_video: Розница стала дороже, а покупатели уходили в интернет.",
+      "source_in": 335.0,
+      "source_out": 349.5,
       "reuse_reason": "разные фрагменты одного архивного источника",
-      "era": "1950s"
+      "era": "1957"
     },
     {
       "id": "a09",
@@ -209,24 +202,22 @@
       "source_tool": "direct_clip_search",
       "scene_id": "s09",
       "provider": "wikimedia",
-      "source_id": "chicago-9",
+      "source_id": "factory-9",
       "visual_type": "real_video",
-      "shot_size": "wide",
-      "claimed_subject": "",
-      "source_tags": "",
+      "shot_size": "medium",
       "mock": false,
       "provenance": {
-        "url": "https://commons.wikimedia.org/wiki/File:Chicago_Scenes_(ca._1974).webm",
-        "creator": "US National Archives",
-        "license": "Public domain",
-        "commercial_restrictions": "none",
+        "url": "https://commons.wikimedia.org/wiki/File:RV_assembly_at_Jayco.webm",
+        "creator": "Doug Coldwell",
+        "license": "CC BY-SA 3.0",
+        "commercial_restrictions": "attribution required; share-alike",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "real_video: Часть магазинов купила Transformco, связанная с бывшим CEO Э",
-      "source_in": 340.0,
-      "source_out": 347.0,
-      "reuse_reason": "разные фрагменты одного архивного источника",
-      "era": "1970s"
+      "generation_summary": "real_video: Товары шли с заводов на склады, а склады стоили компании дор",
+      "source_in": 8.0,
+      "source_out": 22.5,
+      "reuse_reason": "",
+      "era": "2016"
     },
     {
       "id": "a10",
@@ -234,21 +225,89 @@
       "path": "assets/video/scene_10.mp4",
       "source_tool": "sears_documentary_sample",
       "scene_id": "s10",
-      "provider": "openmontage",
-      "source_id": "card-10",
-      "visual_type": "2d_animation",
-      "shot_size": "graphic",
-      "claimed_subject": "",
-      "source_tags": "",
+      "provider": "wikimedia",
+      "source_id": "still-10",
+      "visual_type": "archive_photo",
+      "shot_size": "closeup",
       "mock": false,
       "provenance": {
-        "url": "local://sears-doc/scene_10.mp4",
+        "url": "https://commons.wikimedia.org/wiki/File:Sears_Roebuck_Warehouse.jpg",
+        "creator": "Jim Evans",
+        "license": "CC BY-SA 4.0",
+        "commercial_restrictions": "attribution required; share-alike",
+        "accessed_at": "2026-12-11"
+      },
+      "generation_summary": "archive_photo: В 2015-м Sears продал 235 магазинов за 2,7 миллиарда долларо",
+      "source_in": null,
+      "source_out": null,
+      "reuse_reason": "",
+      "era": "modern photo",
+      "claimed_subject": "Sears",
+      "source_tags": "Sears Roebuck Chicago Tower store catalog warehouse"
+    },
+    {
+      "id": "a11",
+      "type": "video",
+      "path": "assets/video/scene_11.mp4",
+      "source_tool": "sears_documentary_sample",
+      "scene_id": "s11",
+      "provider": "openmontage",
+      "source_id": "card-11",
+      "visual_type": "2d_animation",
+      "shot_size": "graphic",
+      "mock": false,
+      "provenance": {
+        "url": "local://sears-doc/scene_11.mp4",
         "creator": "OpenMontage",
         "license": "generated locally",
         "commercial_restrictions": "none",
         "accessed_at": "2026-12-11"
       },
-      "generation_summary": "2d_animation: История Sears - это история целой бизнес-модели."
+      "generation_summary": "2d_animation: В октябре 2018 года Sears Holdings подал на банкротство."
+    },
+    {
+      "id": "a12",
+      "type": "video",
+      "path": "assets/video/scene_12.mp4",
+      "source_tool": "sears_documentary_sample",
+      "scene_id": "s12",
+      "provider": "openmontage",
+      "source_id": "card-12",
+      "visual_type": "2d_animation",
+      "shot_size": "graphic",
+      "mock": false,
+      "provenance": {
+        "url": "local://sears-doc/scene_12.mp4",
+        "creator": "OpenMontage",
+        "license": "generated locally",
+        "commercial_restrictions": "none",
+        "accessed_at": "2026-12-11"
+      },
+      "generation_summary": "2d_animation: В 2019-м активы выкупила Transformco Эдди Лэмперта."
+    },
+    {
+      "id": "a13",
+      "type": "video",
+      "path": "assets/video/scene_13.mp4",
+      "source_tool": "direct_clip_search",
+      "scene_id": "s13",
+      "provider": "wikimedia",
+      "source_id": "store_modern-13",
+      "visual_type": "real_video",
+      "shot_size": "wide",
+      "mock": false,
+      "provenance": {
+        "url": "https://commons.wikimedia.org/wiki/File:Department_Store_Dec09_A.webm",
+        "creator": "Andrew Lehman",
+        "license": "CC BY-SA 2.0",
+        "commercial_restrictions": "attribution required; share-alike",
+        "accessed_at": "2026-12-11"
+      },
+      "generation_summary": "real_video: Что осталось: несколько магазинов и история целой бизнес-мод",
+      "source_in": 4.0,
+      "source_out": 18.5,
+      "reuse_reason": "",
+      "era": "2009"
     }
   ]
 }

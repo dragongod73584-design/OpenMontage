@@ -134,7 +134,7 @@ def ken_burns_still() -> Path:
 def _frames_to_video(frames_dir: Path, pattern: str, out: Path, seconds: float) -> None:
     run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS),
          "-i", str(frames_dir / pattern), "-t", f"{seconds:.2f}",
-         "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out)])
+         "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out)])
 
 
 def render_model_animation(seconds: float) -> Path:
@@ -226,7 +226,7 @@ def normalize_video(src: Path, out: Path, duration: float, start: float = 0.0) -
         "-t", f"{duration:.2f}",
         "-vf", f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
                f"crop={WIDTH}:{HEIGHT},fps={FPS}",
-        "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out),
+        "-an", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out),
     ])
 
 
@@ -239,7 +239,7 @@ def ken_burns_scene(still: Path, out: Path, duration: float) -> None:
         "-vf", f"scale={WIDTH * 2}:{HEIGHT * 2},"
                f"zoompan=z='min(1.0+0.0008*on,1.15)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS},"
                f"trim=duration={duration:.2f}",
-        "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out),
+        "-an", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out),
     ])
 
 

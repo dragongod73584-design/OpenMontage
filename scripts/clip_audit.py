@@ -34,7 +34,9 @@ def main(argv: list[str]) -> int:
 
     beats = json.loads(Path(args.beats).read_text(encoding="utf-8"))
     report: dict = {
-        "note": "CLIP similarity = косинусная близость, НЕ вероятность; только предварительный ранг.",
+        "note": ("CLIP similarity = косинусная близость, НЕ вероятность; только предварительный ранг. "
+                 "CLIP ViT-B/32 обучен на английском: при наличии exact_phrase_en скоринг идёт по нему, "
+                 "оригинальная фраза сценария сохраняется как источник правды."),
         "model": clip_embedder.model_info(),
         "beats": [],
     }
@@ -51,12 +53,16 @@ def main(argv: list[str]) -> int:
             image_embeddings=image_embeddings,
             queries=list(beat.get("queries") or []),
         )
+        # CLIP ViT-B/32 обучен на английском: если дан дословный перевод,
+        # он используется ТОЛЬКО для скоринга, оригинальная фраза сохраняется.
+        scoring_phrase = beat.get("exact_phrase_en") or beat["exact_phrase"]
+        scoring_distractors = list(beat.get("distractors_en") or beat.get("distractors") or [])
         checks = []
         for idx, candidate in enumerate(candidates):
             check = vision_check(
                 image_embedding=image_embeddings[idx],
-                exact_phrase=beat["exact_phrase"],
-                distractor_phrases=list(beat.get("distractors") or []),
+                exact_phrase=scoring_phrase,
+                distractor_phrases=scoring_distractors,
             )
             check["candidate"] = candidate
             check["status"] = "accepted" if check["accept"] else "rejected"
@@ -65,6 +71,7 @@ def main(argv: list[str]) -> int:
         report["beats"].append({
             "beat_id": beat["beat_id"],
             "exact_phrase": beat["exact_phrase"],
+            "exact_phrase_en": beat.get("exact_phrase_en"),
             "ranking": ranking,
             "vision_checks": checks,
             "selected": best["candidate"],
