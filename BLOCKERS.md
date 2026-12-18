@@ -1,5 +1,12 @@
 # BLOCKERS.md — заблокированные треки и темы
 
+## 2026-12-18 (сеанс 5) — GPU-очередь Kaggle: свежий замер 33+ мин QUEUED; CPU-видео работает ограниченно
+**Причина:** свежее GPU-ядро `forts845/om-kaggle-queue-check` (T4) провисело в `KernelWorkerStatus.QUEUED` 1995 с (33.3 мин) на 18:17 UTC и было удалено; GPU-квота не расходовалась (0.00h / 30.00h). Официального ETA у Kaggle нет (обновление 766456 от 2026-12-09: спрос вырос вдвое; в 766023 — жалобы на очередь днями; часть пользователей обходит очередь после phone/face verification — действие человека).
+**CPU-обход видео:** AnimateDiff-Lightning 4-step + epiCRealism, 16 кадров 256×256 8 fps (2 с) на CPU-ядре `forts845/om-kaggle-cpu-video-animatediff` → `COMPLETE` за 367.6 с (~6.1 мин, инференс ~255 с), MP4 36 354 байта скачан; качество низкое (256×256, 2 с, без звука), 5 с при 8 fps экстраполируется в 12+ мин. Для картинок CPU sd-turbo 512×512 работает (~1–2 мин).
+**Трек:** GOAL_KAGGLE_LIVE / CPU-fallback
+**Статус:** открыт (GPU-очередь); CPU-fallback проверен, решение о применении за пользователем
+**Действие:** ждать GPU / пройти phone-face verification или явно одобрить временный CPU-fallback; сравнение и рекомендация — `docs/KAGGLE_CPU_VS_GPU_DECISION.md`. `logs/kaggle_usage.jsonl` дополнен реальными записями (CPU video complete, GPU queue probe failed, gpu_hours 0.0; без mock). Инструменты `kaggle_image.py`/`kaggle_video.py` не изменялись.
+
 ## 2026-12-18 (сеанс 4) — Kaggle GPU-очередь: WORKAROUND найден на CPU
 **Причина:** GPU-ядра Kaggle (T4/L4/A100/H100) остаются в `QUEUED` >5 мин (проверено до 19+ мин); это внешняя перегрузка очереди Kaggle, не ошибка кода. Удаление/повторный push, `--no-run`, notebook/script и интерактивная сессия не помогли. Phone/face verification для приоритета — действие человека.
 **Обход:** CPU-ноутбук `forts845/om-kaggle-cpu-gen` (`enable_gpu: false`) завершился `COMPLETE` за ~2.5 мин и сгенерировал реальный PNG 512×512 через `stabilityai/sd-turbo` (скачан в `projects/kaggle-live-smoke/assets/images/cpu_generated.png`). Детали: `docs/KAGGLE_NOTEBOOK_WORKAROUND.md`.

@@ -17,6 +17,21 @@
 
 ---
 
+## 2026-12-18 (сеанс 5) — Kaggle CPU-fallback для видео и свежий статус GPU-очереди (ветка `track/kaggle-cpu-fallback`)
+
+### Сделано
+- Проверен CPU-обход видео: ядро `forts845/om-kaggle-cpu-video-animatediff` (`enable_gpu: false`), модель `ByteDance/AnimateDiff-Lightning` 4-step + `emilianJR/epiCRealism`, 16 кадров 256×256 8 fps, 4 шага → `COMPLETE` за 367.6 с (~6.1 мин, инференс ~255 с); MP4 36 354 байта (2.0 с, H.264) и GIF скачаны через `kaggle kernels output` в `projects/kaggle-live-smoke/assets/video/`. 1-секундный вариант (8 кадров) завершился за 248.9 с. Качество ниже GPU-пути (256×256, без звука), 5 с при 8 fps ≈ 12+ мин — за лимитом ~10 мин.
+- Свежая проверка GPU-очереди: `forts845/om-kaggle-queue-check` (T4) оставался `QUEUED` 1995 с (33.3 мин) на 18:17 UTC; затем удалён. `kaggle quota`: GPU 0.00h used / 30.00h remaining.
+- Сравнение CPU-fallback vs ожидание GPU, оценка сроков очереди по обсуждениям Kaggle и рекомендация: `docs/KAGGLE_CPU_VS_GPU_DECISION.md`.
+- `logs/kaggle_usage.jsonl` дополнен реальными записями: CPU video `complete` (gpu_hours 0.0) и GPU queue probe `failed` (gpu_hours 0.0), без mock.
+- `tools/graphics/kaggle_image.py` и `tools/graphics/kaggle_video.py` не изменялись; дефолтный провайдер не переключался. Обновлён `BLOCKERS.md`.
+
+### Далее
+- Решение пользователя: ждать GPU (или phone/face verification) либо явно разрешить временный CPU-fallback.
+
+### Заблокировано
+- GPU-очередь Kaggle (33+ мин QUEUED), см. `BLOCKERS.md`.
+
 ## 2026-12-18 (сеанс 4) — Kaggle GPU QUEUED: исследование и рабочий CPU-ноутбук (ветка `track/kaggle-notebook-fix`)
 
 ### Сделано
