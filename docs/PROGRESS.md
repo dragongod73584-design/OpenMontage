@@ -17,6 +17,21 @@
 
 ---
 
+## 2026-12-18 — GOAL_DOC_RESEARCH: треки A/B/C (коммиты 70e6727, ac5cccb, 4319e1b, 66c66ba)
+
+### Сделано
+- Создан `GOAL_DOC_RESEARCH.md` (цель и жёсткие правила исследования).
+- **Трек A:** `docs/research/documentary-craft.md` — хуки 5–15 с, rise-and-fall структуры (three-act, Save the Cat, central question/causal chain), темп/WPM/длина плана/паузы, признаки AI-слопа и анти-приёмы, успешные каналы ниши; каждый тезис со ссылкой.
+- **Трек B:** `docs/research/source-material-guide.md` — Wikimedia Commons, Internet Archive, LOC, NARA, национальные архивы, пресс-киты (реальные условия), fair use, SEC EDGAR; Pexels/Pixabay/Videvo/NASA/ESA; копирайт на данные vs дизайн графиков; фактчекинг (PBS/BBC/AFP/ABC/IDA), маркировка «по данным X, но Y оспаривает».
+- **Трек C:** `docs/research/proposed-changes.md` — 10 конкретных предложений по изменениям (не применены): cold open/central question, rise-fall beats, pacing report, sound plan/silence budget, анти-слоп линтер, усиление evidence ledger, матрица лицензий/provenance, свои графики из данных, B-roll политика, контракт визуального доказательства.
+- Ядро (`pipeline_defs/`, `skills/`, `styles/`, `schemas/`, `lib/`, `scripts/`) не изменялось; платные API не вызывались; секреты не публиковались.
+
+### Далее
+- Человек выбирает пункты из `docs/research/proposed-changes.md` для отдельного `/goal`.
+
+### Заблокировано
+- нет
+
 ## 2026-12-16 (сеанс 7) — GOAL_KAGGLE_LIVE возобновлён: auth OK, ядра QUEUED
 
 ### Сделано
