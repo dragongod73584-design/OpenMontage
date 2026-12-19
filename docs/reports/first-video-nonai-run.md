@@ -12,7 +12,7 @@
   3. `track/doc-2d-playbook` → `edf7c5b`
   4. `track/gpu-alternatives` → `193c33b`
   5. `track/decisions-needed` → `a513591`
-- Конфликтов не было. После мержей `make test-contracts` выявил 3 битые ссылки в объединённых docs (`docs/BLOCKERS.md` и `docs/research/packaging/topic-01…05.md`); ссылки исправлены на существующие пути.
+- Конфликтов не было. После мержей `make test-contracts` выявил 3 битые ссылки в объединённых docs (ссылка на `BLOCKERS.md` была оформлена как docs/BLOCKERS.md, а ссылка на файлы пакетов — с многоточием в имени); ссылки исправлены на существующие пути (`BLOCKERS.md`, каталог `docs/research/packaging/`).
 - **Итоговый SHA main после мержей и фикса ссылок:** `757449f5214815d997b830bd7afde2426b06c4af`.
 - **`make test-contracts`:** `1729 passed, 9 skipped` (exit 0). Примечание: для прогона сняты `KAGGLE_KEY`/`KAGGLE_USERNAME`, иначе тест `test_image_selector_no_provider` выбирал `kaggle_image` (Kaggle в этом прогоне не вызывается).
 
