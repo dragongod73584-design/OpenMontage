@@ -250,3 +250,178 @@ AI use = Yes (если триггеров из §2.2 нет):
 [Если применимо: «Озвучка синтезирована [сервис/голос] — для чернового/рабочего
 варианта»; перед публикацией уточнить формулировку и не раскрывать ключи/API.]
 ```
+
+---
+
+## 3. Заполненный список credits для topic-04
+
+> **Черновик на утверждение. Не финальный текст.** Список собран из
+> [`research/corporate-falls-topic-04.md`](../../research/corporate-falls-topic-04.md)
+> и дополнен источниками, уже использованными в пилоте (Reuters Institute DNR 2025,
+> Pew Local Newspapers Fact Sheet, Pew newsroom employment 2021). Перед публикацией
+> проверьте доступность URL, даты и то, какие именно цифры вошли в финальный монтаж.
+
+### 3.1. Правила цитирования в титрах
+
+1. **Автор — организация**, а не персона: «Congressional Research Service»,
+   «Pew Research Center», «U.S. Census Bureau», «Reuters Institute for the Study of
+   Journalism» (без имён сотрудников и без их фото/портретов).
+2. **Название — оригинальное**, в кавычках/курсиве; при первом упоминании можно
+   дать краткий русский перевод в скобках, но оригинальное название сохранять.
+3. **Тип и номер документа** для первичных источников: например,
+   `Report R47018`; для веб-страниц — тип «Fact Sheet / Short Read / Story».
+4. **Дата:** для отчётов и статей — дата публикации/обновления; для обновляемых
+   фактшитов — «accessed [дата]» / «дата обращения». В описании — дата проверки.
+5. **URL:** полный кликабельный URL в описании; на экране — короткая строка
+   «Источник: …», как в пилоте (`Источник: CRS R47018`, `Источник: Pew Research
+   Center`, `Источник: Pew Research Center · оценка`).
+6. **Без логотипов и эмблем** организаций в кадре: цитируем текстом; печати,
+   гербы, логотипы изданий и организаций не используем. Названия организаций — не
+   визуальный источник и не повод для эндорсмента.
+7. **Не использовать реальных людей и логотипы как источник визуала:** визуал —
+   только оригинальная 2D-графика/собственные схемы; архивные фото людей и логотипы
+   не применяются.
+8. **Каждая цифра/дата** в сцене получает короткую строку на экране и полную ссылку
+   в описании; если число округлено/является оценкой — добавить «оценка» или
+   «округлено» и период.
+
+### 3.2. Полный титульный список (для финальной карточки/описания)
+
+Ниже — готовый к вставке список. Нумерация используется в таблице соответствия
+§3.4.
+
+```text
+ИСТОЧНИКИ И ДАННЫЕ
+
+1. Congressional Research Service (CRS). «Stop the Presses? Newspapers in the
+   Digital Age». Report R47018, updated May 24, 2023.
+   https://www.congress.gov/crs-product/R47018
+   (также: https://crsreports.congress.gov/crs-product/R47018).
+   Использовано: выручка отрасли, печатная реклама, подписка, онлайн-реклама,
+   тиражи, «ghost newspapers» и выводы исследователей о последствиях.
+
+2. Pew Research Center. «Newspapers Fact Sheet».
+   https://www.pewresearch.org/journalism/fact-sheet/newspapers/
+   (в research-брифе: http://pewresearch.org/journalism/fact-sheet/newspapers;
+   дата обращения: 19.12.2026).
+   Использовано: будний тираж, подписная выручка, доля цифровой рекламы,
+   данные о трансформации отрасли.
+
+3. Pew Research Center. «Fast facts about the newspaper industry's financial
+   struggles as McClatchy files for bankruptcy». 14.02.2020.
+   https://www.pewresearch.org/short-reads/2020/02/14/fast-facts-about-the-newspaper-industrys-financial-struggles/
+   Использовано: рекламная выручка 2008–2018, редакционная занятость 2008–2018,
+   минимум тиража с 1940 года.
+
+4. U.S. Census Bureau. «Internet Crushes Traditional Media: From Print to
+   Digital». 07.06.2022.
+   https://www.census.gov/library/stories/2022/06/internet-crushes-traditional-media.html
+   Использовано: выручка газетных издателей −52% за 2002–2020 ($46,2 млрд →
+   $22,1 млрд).
+
+5. Pew Research Center. «News revenue declines despite growth from new sources».
+   03.04.2014.
+   https://www.pewresearch.org/fact-tank/2014/04/03/news-revenue-declines-despite-growth-from-new-sources/
+   Использовано: оценка общей выручки, поддерживающей американскую журналистику
+   (2014).
+
+6. Pew Research Center. «Circulation and revenue fall for newspaper industry».
+   01.06.2017.
+   https://www.pewresearch.org/short-reads/2017/06/01/circulation-and-revenue-fall-for-newspaper-industry/
+   Использовано: 2016 год — 28-й год подряд падения буднего тиража.
+
+7. Pew Research Center. «Local Newspapers Fact Sheet».
+   https://www.pewresearch.org/journalism/fact-sheet/local-newspapers/
+   (дата обращения: 19.12.2026).
+   Использовано в пилоте: динамика тиражей и рекламной выручки локальных газет.
+
+8. Pew Research Center. «U.S. newsroom employment has fallen 26% since 2008».
+   13.07.2021.
+   https://www.pewresearch.org/short-reads/2021/07/13/u-s-newsroom-employment-has-fallen-26-since-2008/
+   Использовано в пилоте: оценка занятости в газетных редакциях по данным BLS.
+
+9. Reuters Institute for the Study of Journalism, University of Oxford.
+   «Digital News Report 2025». 17.06.2025.
+   https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025
+   Обзор ключевых выводов:
+   https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/overview-and-key-findings-2025-digital-news-report
+   Использовано в пилоте: потребление печатных новостей, стагнация цифровых
+   подписок, доля платящих за онлайн-новости.
+```
+
+**Служебные credits (заполнить перед рендером; не выдумывать данные):**
+
+```text
+Визуал: оригинальная 2D-графика канала (HTML/CSS/SVG/HyperFrames); реальные
+фотографии, портреты людей и логотипы компаний не использованы.
+Шрифты: [список фактически использованных OFL-шрифтов] — SIL Open Font
+License 1.1; notice/лицензии сохранены.
+Иконки/иллюстрации: [если использованы — Lucide ISC / Tabler MIT / Phosphor MIT /
+Open Doodles CC0 / собственные; ссылки и notice]. Иконки не используются как
+логотип канала.
+Музыка/SFX: [название трека — автор — лицензия — ссылка/источник] либо
+«Музыка не использовалась».
+Озвучка: [голос/сервис; без ключей и персональных данных].
+```
+
+### 3.3. Короткие строки «Источник: …» для экрана
+
+Формат соответствует пилоту (`Источник: CRS R47018`, `Источник: Pew Research
+Center`, `Источник: Pew Research Center · оценка`); строки держать в нижней
+безопасной зоне, не поверх ключевых цифр.
+
+```text
+Источник: CRS R47018 (2023)
+Источник: CRS R47018; Pew Research Center
+Источник: Pew Research Center, Newspapers Fact Sheet
+Источник: Pew Research Center, 2020
+Источник: Pew Research Center, 2014
+Источник: Pew Research Center, 2017
+Источник: Pew Research Center · оценка
+Источник: Pew Research Center, Local Newspapers Fact Sheet
+Источник: Pew Research Center; U.S. Census Bureau, 2022
+Источник: U.S. Census Bureau, 2022
+Источник: Reuters Institute, Digital News Report 2025
+```
+
+### 3.4. Соответствие фактам research-брифа
+
+| № факта в `research/corporate-falls-topic-04.md` | Краткая строка на экране | Полная ссылка (№ в §3.2) |
+|---|---|---|
+| 1. Выручка $89 млрд (2000) → −80% за 20 лет | Источник: CRS R47018 (2023) | [1] |
+| 2. Печатная реклама $73,2 млрд → $6 млрд (−92%) | Источник: CRS R47018 (2023) | [1] |
+| 3. Подписная выручка $15,8 млрд → $7,8 млрд | Источник: CRS R47018 (2023) | [1] |
+| 4. Онлайн-реклама $0 → ~$3,1–3,3 млрд (2020) | Источник: CRS R47018 (2023) | [1] |
+| 5. Будний тираж 55,8 млн → 24,2 млн (−56%) | Источник: CRS R47018; Pew Research Center | [1], [2] |
+| 6. Рекламная выручка $37,8 млрд → $14,3 млрд (2008–2018, −62%) | Источник: Pew Research Center, 2020 | [3] |
+| 7. Редакционная занятость ~71 000 → 38 000 (2008–2018, −47%) | Источник: Pew Research Center · оценка | [3] |
+| 8. Тираж в 2018 — минимум с 1940 года | Источник: Pew Research Center, 2020 | [3] |
+| 9. В 2020 подписка впервые с 1956 обогнала рекламу | Источник: Pew Research Center, Newspapers Fact Sheet | [2] |
+| 10. Доля цифровой рекламы 48% (2022) против 17–19% (2011–2012) | Источник: Pew Research Center, Newspapers Fact Sheet | [2] |
+| 11. Выручка издателей −52% за 2002–2020 ($46,2 → $22,1 млрд) | Источник: U.S. Census Bureau, 2022 | [4] |
+| 12. Выручка на журналистику −треть с 2006 (Pew, 2014) | Источник: Pew Research Center, 2014 | [5] |
+| 13. 2016 — 28-й год подряд падения буднего тиража | Источник: Pew Research Center, 2017 | [6] |
+| 14. Воскресный тираж 59,4 млн (2000) → 25,8 млн (2020) | Источник: CRS R47018 (2023) | [1] |
+| 15. «Ghost newspapers» и связь с ростом стоимости финансирования | Источник: CRS R47018 (2023) · вывод исследователей | [1] |
+
+Дополнительные цифры, использованные в пилоте и не входящие в таблицу выше:
+занятость −57% в 2008–2020 и локальные тиражи −55% за 2015–2020 — цитировать
+как [8] и [7]; 14% еженедельно читают печатную прессу в США и 18% платят за
+онлайн-новости в 20 богатых странах — как [9].
+
+### 3.5. Готовый блок для описания YouTube (copy-paste, черновик)
+
+```text
+ИСТОЧНИКИ
+1. Congressional Research Service (CRS). «Stop the Presses? Newspapers in the Digital Age». Report R47018, updated May 24, 2023. https://www.congress.gov/crs-product/R47018
+2. Pew Research Center. «Newspapers Fact Sheet». https://www.pewresearch.org/journalism/fact-sheet/newspapers/ (дата обращения: 19.12.2026)
+3. Pew Research Center. «Fast facts about the newspaper industry's financial struggles as McClatchy files for bankruptcy». 14.02.2020. https://www.pewresearch.org/short-reads/2020/02/14/fast-facts-about-the-newspaper-industrys-financial-struggles/
+4. U.S. Census Bureau. «Internet Crushes Traditional Media: From Print to Digital». 07.06.2022. https://www.census.gov/library/stories/2022/06/internet-crushes-traditional-media.html
+5. Pew Research Center. «News revenue declines despite growth from new sources». 03.04.2014. https://www.pewresearch.org/fact-tank/2014/04/03/news-revenue-declines-despite-growth-from-new-sources/
+6. Pew Research Center. «Circulation and revenue fall for newspaper industry». 01.06.2017. https://www.pewresearch.org/short-reads/2017/06/01/circulation-and-revenue-fall-for-newspaper-industry/
+7. Pew Research Center. «Local Newspapers Fact Sheet». https://www.pewresearch.org/journalism/fact-sheet/local-newspapers/ (дата обращения: 19.12.2026)
+8. Pew Research Center. «U.S. newsroom employment has fallen 26% since 2008». 13.07.2021. https://www.pewresearch.org/short-reads/2021/07/13/u-s-newsroom-employment-has-fallen-26-since-2008/
+9. Reuters Institute for the Study of Journalism, University of Oxford. «Digital News Report 2025». 17.06.2025. https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025 ; обзор: https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/overview-and-key-findings-2025-digital-news-report
+
+Данные и визуал: Pew Research Center, Congressional Research Service, U.S. Census Bureau, Reuters Institute. Визуал — оригинальная 2D-графика; реальные фотографии, люди и логотипы не использованы. [Добавить музыка/SFX/шрифты/иконки по §3.2, если применимо.]
+```
