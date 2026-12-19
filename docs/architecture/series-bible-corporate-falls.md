@@ -380,3 +380,218 @@ Central question
    триггерах) и нет ли нераскрытых реалистичных AI-сцен?
 10. Узнаётся ли канал по системе (палитра/типографика/тон/таймлайн/credits), но
     при этом видео не выглядит как шаблонная замена названия компании?
+
+---
+
+## 5. Шаблон новой темы: что подготовить до старта пайплайна
+
+До запуска производства по новой теме (`research → proposal → script → ...`)
+должны быть готовы и утверждены владельцем **четыре артефакта**. Без них пайплайн
+не стартует; готовность фиксируется в `decision_log`/`queue/topics.yaml` (или
+проектном журнале).
+
+### 5.1. Сводная таблица артефактов
+
+| Артефакт | Путь/конвенция | Эталон topic-04 | Что проверяет владелец до старта |
+|---|---|---|---|
+| **Research-файл** | `research/corporate-falls-topic-NN.md` | [`../../research/corporate-falls-topic-04.md`](../../research/corporate-falls-topic-04.md) | Субъект/период/пик определены; ≥5 источников с URL; ≥3 data points; спорное и красные флаги размечены; статус компании/отрасли датирован |
+| **Footage shortlist** | `docs/research/footage-shortlist-topic-NN.md` (или `projects/<id>/artifacts/rights_registry.json` + `asset_manifest.json` до появления отдельного файла) | Фактические материалы/права topic-04: `projects/corporate-falls-topic-04/artifacts/rights_registry.json` и `asset_manifest.json` (в gitignored `projects/`); см. §5.3 | Для каждого кандидата: источник/автор/лицензия/URL/дата; людей/лого/водяных знаков нет (`false`); safety_review; сцены/биты; fallback |
+| **Music cue sheet** | `docs/research/music-cue-sheet-topic-NN.md` | `docs/research/music-cue-sheet-topic-04.md` (ветка `track/music-cue-sheet`, коммит `9ab56d5`); библиотека — `docs/research/music-sfx-library-corporate-falls.md` (ветка `track/music-sfx-library`) | Карта музыки/SFX по сценам и таймкодам; лицензии/атрибуция; ducking/уровни; смены темпа; silence beats перед фактами; целостность покрытия |
+| **Packaging pack** | `docs/research/packaging/topic-NN.md` | [`../research/packaging/topic-04.md`](../research/packaging/topic-04.md); A/B-пары — [`../research/ab-test-protocol.md`](../research/ab-test-protocol.md) §4 | 3 разных заголовка, 3 концепции превью, hook-раскладка 30 с, факты/ограничения, рабочая связка; нет кликбейта/спойлера; превью ≥1280×720, читаемо на 320 px |
+
+> **Важно про footage-shortlist topic-04:** на 2026-12-19 отдельный
+> отслеживаемый файл `docs/research/footage-shortlist-topic-04.md` в `main` не
+> найден; фактические архивные материалы и права проекта лежат в
+> `projects/corporate-falls-topic-04/artifacts/rights_registry.json` и
+> `asset_manifest.json` (каталог `projects/` в `.gitignore`). При создании
+> отдельного документа-шортлиста его нужно добавить в репозиторий и сослаться
+> здесь; до тех пор используйте проектные артефакты как источник истины по
+> правам. Правила отбора/проверки — в
+> [`../research/footage-selection-proposals.md`](../research/footage-selection-proposals.md),
+> [`../research/footage-selection-automation.md`](../research/footage-selection-automation.md),
+> [`../research/footage-benchmark.md`](../research/footage-benchmark.md),
+> [`../research/source-material-guide.md`](../research/source-material-guide.md) и
+> `skills/pipelines/explainer/footage-selection-policy.md`.
+
+### 5.2. Research-файл
+
+Шаблон структуры (по эталону topic-04 и `docs/NICHE_corporate-falls.md`):
+
+```markdown
+# Research brief: corporate-falls-topic-NN
+
+**Тема:** [компания/отрасль/бренд] — [краткий угол]
+**Кандидат-кейс:** [название] — ниша corporate-falls, язык ru, ~10 мин
+**Статус:** draft
+**Дата подготовки:** [ДД.ММ.ГГГГ]
+
+## 1. Факты (проверяемые по источникам)
+1. [факт с цифрой/датой] — [источник с URL]
+...
+
+## 2. Ключевые даты
+| Дата | Событие | Источник |
+
+## 3. Цифры (сводка)
+| Показатель | Значение | Период | Источник |
+
+## 4. Hook-фразы (первые 5–15 секунд)
+[3 варианта, каждый с проверяемым фактом]
+
+## 5. Спорное / непроверенное
+[версии, расхождения методик, что не утверждаем; красные флаги]
+
+## 6. Статус на дату проверки
+[действует / куплена / банкротство / ликвидирована — дата и источник;
+для действующих — свежие отчёты]
+```
+
+**Гейт до старта:** ≥5 источников с URL, ≥3 конкретных data points, у каждого
+факта/цифры/даты — источник и дата, спорное явно помечено, красные флаги
+(`docs/NICHE_corporate-falls.md`) закрыты решением владельца; для действующих
+компаний нет обобщений «сейчас» без даты.
+
+### 5.3. Footage shortlist (или решение «только 2D»)
+
+Даже если выпуск планируется полностью 2D-графическим, до старта фиксируется
+решение об архиве/B-roll и (если они нужны) проверенный шортлист.
+
+Обязательные поля на каждого кандидата:
+
+```text
+scene_id / beat: [к какому биту/сцене]
+visual_beat: subject / action / setting / must_show / must_avoid
+source_url / provider / author / publisher / title
+license_name / license_url / retrieved_at
+contains_identifiable_people: false
+contains_logos_or_trademarks: false
+contains_watermark_or_foreign_text: false
+safety_review: {reviewed_by, reviewed_at, method, notes}
+modifications: [кроп/цвет/длительность/...]
+reject_reason / fallback: [...]
+```
+
+**Гейт до старта:** ни одного кадра с узнаваемыми людьми, логотипами,
+водяными знаками или чужими субтитрами/скриншотами; у каждого выбранного
+кандидата есть лицензия/основание и provenance; при сомнении — fail-closed и
+замена; окончательный список прав сверяется с `rights_registry.json`/
+`asset_manifest.json`. Для topic-04 эталон — упомянутые проектные артефакты
+(архивные кадры Wikimedia Commons с проверенными лицензиями, без людей/лого) и
+правила отбора из `footage-selection-policy.md`.
+
+### 5.4. Music cue sheet
+
+Структура по эталону `docs/research/music-cue-sheet-topic-04.md` (ветка
+`track/music-cue-sheet`; пилот 166.3 с, 25 сцен, 11 речевых секций, 10
+музыкальных кусков, 11 SFX, 4 silence beats):
+
+- опорные уровни и ducking (голос = 0 дБ; музыка под голосом −18…−20 дБ; attack/
+  release; room tone −44 dBFS; мастер ~−14 LUFS / ≤−1.5 dBTP);
+- таблица музыкальных кусков: время, сцены, трек (ID), фрагмент файла, темп/
+  характер, лицензия/атрибуция;
+- мастер cue sheet по сценам/таймкодам: трек/SFX, fade/duck/cut, уровни;
+- смены темпа/характера и **тишина перед раскрытием фактов** (silence beats);
+- блок атрибуции для описания YouTube (обязательные CC BY строки; для
+  YouTube Audio Library/CC0/локальных — что фиксируется в ledger);
+- чек-лист целостности: все сцены/секции покрыты, нет неозвученных провалов,
+  нет наложения крупных акцентов, уровни проверены на наушниках/колонках/телефоне.
+
+**Гейт до старта:**cue sheet покрывает все секции сценария/сцены, лицензии
+проверены и совместимы с монетизацией/публикацией, атрибуция готова, silence
+beats стоят перед ключевыми фактами, секретов/ключей нет. Библиотека-источник —
+`docs/research/music-sfx-library-corporate-falls.md` (ветка `track/music-sfx-library`).
+
+### 5.5. Packaging pack
+
+Структура по эталону [`../research/packaging/topic-04.md`](../research/packaging/topic-04.md):
+
+- **3 заголовка** (searchable + outcome / intriguing-вопрос / searchable+intriguing)
+  с колонками «обещание и логика» / «что не обещаем и риск»;
+- **3 концепции превью A/B/C**: текст 0–3 слова/токена, что в кадре, контраст/
+  композиция, ось варианта, права/риски (16:9, ≥1280×720, лучше 3840×2160,
+  читаемость 320 px, без ложных реалистичных AI-сцен, лиц и логотипов);
+- **hook-раскладка первых 30 секунд**: 0–5 с (исход/субъект), 5–15 с (ставка/
+  вопрос), 15–30 с (конфликт/петля) — с визуалом и задачей;
+- **факты и ограничения** из research-файла + что проверить перед эфиром;
+- **рабочая связка** для теста (заголовок + превью) и пары для нативного
+  A/B-теста — см. [`../research/ab-test-protocol.md`](../research/ab-test-protocol.md) §4;
+- **promise / proof_refs**: обещание заголовка/превью подтверждается сценарием
+  и проверяемыми фактами; цифра в заголовке/превью не искажает смысл (период,
+  валюта, «выручка vs прибыль/капитализация»).
+
+**Гейт до старта:** 3 концепции действительно разные (разные крючки, а не шрифт/
+цвет); выбранная связка утверждена владельцем; title/thumbnail/первые 30 с
+совпадают по субъекту/ставке/тону; нет кликбейта, спойлера причины и
+неподтверждённых суперлативов.
+
+### 5.6. Что готовится не до старта, а к публикации
+
+Эти документы не блокируют запуск research/script, но обязательны до выхода
+видео:
+
+- `docs/research/video-legal-package.md` (ветка `track/video-legal-package`) —
+  дисклеймер/спорные факты, AI-disclosure, заполненные credits, аутро;
+- `docs/architecture/publish-day-checklist.md` (ветка `track/publish-day-checklist`) —
+  настройки Studio, Unlisted → ручная проверка (`ffprobe` + кадры) → Public,
+  время публикации, A/B;
+- `docs/research/channel-branding-draft.md` (ветка `track/channel-branding`) —
+  название канала (8 вариантов, выбор владельца), шаблоны описания/тегов,
+  канал-арт (баннер/аватар) в 2D-стиле без реальных логотипов/лиц.
+
+---
+
+## 6. Чек-лист запуска новой темы (до первого шага пайплайна)
+
+Отметить в `decision_log`/рабочем журнале; без всех пунктов пайплайн не
+стартует:
+
+- [ ] Тема выбрана и подтверждена владельцем (не противоречит `queue/topics.yaml`
+      и не имеет незакрытых красных флагов).
+- [ ] **Research-файл** готов по шаблону §5.2: ≥5 источников с URL, ≥3 data
+      points, даты/статус, спорное/непроверенное, хуки.
+- [ ] Заполнены 9 полей editorial thesis в `templates/brief.corporate-falls.yaml`
+      (включая `central_question`, `counterargument`, `difference_from_channel`).
+- [ ] **Footage shortlist** готов (или явно зафиксировано решение «только 2D»):
+      лицензии/provenance, safety_review, нет людей/лого/водяных знаков; см. §5.3.
+- [ ] **Music cue sheet** готов (или зафиксировано решение о локальной/иной
+      музыке): покрытие сцен, лицензии/атрибуция, ducking, silence beats; см. §5.4.
+- [ ] **Packaging pack** готов: 3 заголовка, 3 превью, hook 30 с, ограничения;
+      выбрана и утверждена рабочая связка; см. §5.5.
+- [ ] Проведён быстрый distinctness-пречек: central question и первые 15–20 с
+      не повторяют последние 5 выпусков; визуальный «фирменный» приём выбран.
+- [ ] Определён `render_runtime` (HyperFrames/Remotion по `AGENT_GUIDE.md`),
+      `composition_mode: atelier`, голос/TTS (лицензия проверена) и бюджет;
+      спорные решения — в `decision_log`.
+- [ ] Для публикации запланированы legal/publish пакеты (§5.6) и ручная
+      финальная проверка; никакие секреты не пишутся в артефакты/логи.
+
+---
+
+## 7. Открытые вопросы и статус источников (на 2026-12-19)
+
+- **Название канала не финальное:** в `channel-branding-draft.md` предложено 8
+  вариантов, явно похожие занятые имена отклонены; выбор и проверка `@handle`
+  остаются за владельцем.
+- **Footage-shortlist topic-04:** отдельный docs-файл на дату проверки не
+  найден; актуальные права/материалы — в проектных артефактах (gitignored).
+  Нужно либо создать отслеживаемый шортлист, либо закрепить проектные
+  `rights_registry.json`/`asset_manifest.json` как официальный источник.
+- **Music cue sheet / библиотека:** лежат в ветках `track/music-cue-sheet` и
+  `track/music-sfx-library`; до слияния в `main` ссылки на них в проектных
+  документах могут быть недоступны.
+- **Legal package и publish-day checklist:** лежат в ветках
+  `track/video-legal-package` и `track/publish-day-checklist`; после слияния
+  рекомендуется сослаться на них как на обязательные при публикации.
+- **Голос/TTS:** в `styles/corporate-falls.yaml` зафиксирован `edge-tts`
+  (`ru-RU-DmitryNeural`), но `documentary-2d-playbook.md` §5 предупреждает о
+  неопределённых коммерческих правах edge-tts и рекомендует проверить
+  Azure Speech F0 / Piper CC0 / запись человека. Финальный выбор — за владельцем
+  через `decision_log`.
+- **`styles/corporate-falls.yaml`** прочитан и принят как действующий канон;
+  в этой задаче не изменялся. Предложения из `proposed-changes.md` (hook_15s,
+  beat sheet, политики темпа/лицензий) остаются предложениями до отдельного
+  внедрения в код/схемы.
+- **Новизна/анти-слоп:** канал не должен превращаться в шаблон «одна и та же
+  структура с другим названием компании»; каждый выпуск проходит distinctness
+  review раздела 4 и сохраняет самостоятельную ценность (требование
+  `youtube-growth-policy.md` §7 — inauthentic content).
