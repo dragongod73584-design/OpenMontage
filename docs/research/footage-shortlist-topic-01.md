@@ -161,3 +161,154 @@ Wikimedia Commons, Internet Archive (Prelinger), Library of Congress, NARA, Pexe
 - **Дата материала / проверки:** ноябрь 1959 / 2026-12-19.
 - **Что на кадре:** пустая крытая галерея торгового центра: колонны, клумбы, скамейки, витрины по сторонам; людей нет; мелкие вывески магазинов в глубине не читаются (при необходимости — кроп по архитектуре/клумбам).
 - **Тип сцены:** `before/after` (ранний молл как «до»), `архивная вставка`, `abstract metaphor`.
+
+---
+
+## 4. NARA (National Archives Catalog) — 4 материала
+
+### N1. «Modern Shopping Center Site», Арлингтон, Вирджиния, 1950 (фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/205739356>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/030-n/general2/Box_144_30-n-50-2911_001.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`, `accessRestriction: Unrestricted`).
+- **Автор/источник:** S. Valis (фотограф, указан в подписи); NARA, Still Picture Records, запись 030-N; форма Land Use and Value Study № 114.
+- **Дата материала / проверки:** 1950-06-14 / 2026-12-19.
+- **Что на кадре:** смонтированный на форму архивный снимок пустого поля под будущий торговый центр с придорожным щитом (историческая дорожная/land-use вывеска, не бренд); людей нет. Для кадра **кропить только фотографию** (убрать бумажную форму с машинописным текстом) либо оставить форму как архивный документ.
+- **Тип сцены:** `before/after` (пустая площадка как «до» молла), `abstract metaphor`, `архивная вставка`.
+
+### N2. Патентный чертёж кассового аппарата J. & J. Ritty (1879)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/7451602>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/cartographic/rg-241/305888/RG241_Utility_221360_Page_1.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** U.S. Patent Office; изобретатели James Ritty и John Ritty; NARA, Record Group 241, «Utility Patent Drawings».
+- **Дата материала / проверки:** 1879-11-04 / 2026-12-19.
+- **Что на кадре:** лист 1 патента № 221,360 «Cash Register and Indicator»: чертёж механизма с клавишами-суммами (5–100), рычагами и кассовыми индикаторами; людей и логотипов брендов нет (только имена изобретателей и подписи свидетелей).
+- **Тип сцены:** `diagram/chart`, `архивная вставка` (технология розничной торговли).
+
+### N3. Патентный чертёж кассового аппарата J. Ritty & J. Birch (1883)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/518299817>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/cartographic/rg-241/305888/Batch0042/305888-799-Completed/305888-799-071.tif>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** U.S. Patent Office; изобретатели J. Ritty и J. Birch; NARA, Record Group 241, «Utility Patent Drawings».
+- **Дата материала / проверки:** 1883-01-30 / 2026-12-19.
+- **Что на кадре:** патентный лист с механизмом кассового аппарата и индикатора: валы, шестерни, рычаги, фигуры чертежа; без людей и логотипов брендов.
+- **Тип сцены:** `diagram/chart`, `архивная вставка`.
+
+### N4. Патентный чертёж кассового аппарата W. C. Vajen (1881)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/362229307>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/cartographic/rg-241/305888/Batch0029/305888-606-Completed/305888-606-217.tif>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** U.S. Patent Office; изобретатель W. C. Vajen; NARA, Record Group 241, «Utility Patent Drawings».
+- **Дата материала / проверки:** 1881-07-19 / 2026-12-19.
+- **Что на кадре:** лист патентного чертежа кассового аппарата с механизмом и фигурами; чистый технический рисунок, без людей и брендовых логотипов.
+- **Тип сцены:** `diagram/chart`, `архивная вставка`.
+
+---
+
+## 5. Pexels — 4 материала
+
+### P1. Манекены в витрине магазина, ч/б (фото)
+- **Прямая ссылка:** <https://www.pexels.com/photo/grayscale-photo-of-mannequins-on-display-window-6554171/>
+- **Лицензия:** Pexels License — <https://www.pexels.com/license/> (бесплатно, включая коммерческое использование; атрибуция не обязательна, можно изменять).
+- **Автор/источник:** Eduard Shuster, Pexels.
+- **Дата материала / проверки:** дата публикации на странице не указана / 2026-12-19.
+- **Что на кадре:** четыре манекена в тёмной витрине магазина, чёрно-белая гамма; живых людей и логотипов/вывесок нет.
+- **Тип сцены:** `abstract metaphor` (пустые «фигуры» вместо покупателей), `before/after`, `kinetic typography` (фон для текста).
+
+### P2. Заброшенный торговый центр с эскалаторами (фото)
+- **Прямая ссылка:** <https://www.pexels.com/photo/abandoned-shopping-mall-interior-with-escalators-35437543/>
+- **Лицензия:** Pexels License — <https://www.pexels.com/license/>.
+- **Автор/источник:** Giant Asparagus, Pexels.
+- **Дата материала / проверки:** дата публикации не указана / 2026-12-19.
+- **Что на кадре:** пустой атриум заброшенного молла: остановленные эскалаторы, обломки/мусор, закрытые ярусы; людей, вывесок и логотипов нет.
+- **Тип сцены:** `abstract metaphor`, `before/after`, `архивная вставка`.
+
+### P3. Видео: дрон-облёт пустого коридора торгового центра (video)
+- **Прямая ссылка:** <https://www.pexels.com/video/drone-video-of-an-empty-shopping-mall-corridor-14388669/>
+- **Лицензия:** Pexels License — <https://www.pexels.com/license/>.
+- **Автор/источник:** Matthias Groeneveld, Pexels.
+- **Дата материала / проверки:** дата публикации не указана / 2026-12-19.
+- **Что на кадре:** плавный пролёт камеры по пустому коридору молла с закрытыми витринами и рядом колонн; людей и читаемых логотипов нет.
+- **Тип сцены:** `abstract metaphor`, `before/after`, `архивная вставка`.
+
+### P4. Видео: рукописное объявление о закрытии на стекле (video)
+- **Прямая ссылка:** <https://www.pexels.com/video/closed-sign-hanging-in-window-13633619/>
+- **Лицензия:** Pexels License — <https://www.pexels.com/license/>.
+- **Автор/источник:** Erik Mclean, Pexels.
+- **Дата материала / проверки:** дата публикации не указана / 2026-12-19.
+- **Что на кадре:** крупный план листа на стекле с рукописным текстом «Closing Early Due to Unforeseen Circumstances… We greatly apologize for the inconvenience»; людей и логотипов нет.
+- **Тип сцены:** `kinetic typography`, `before/after`, `abstract metaphor` (закрытие точки).
+
+---
+
+## 6. Pixabay — 4 материала
+
+### B1. Табличка «CLOSED» на двери магазина (фото)
+- **Прямая ссылка:** <https://pixabay.com/photos/business-clock-closed-concept-day-3592133/>
+- **Лицензия:** Pixabay Content License — <https://pixabay.com/service/license-summary/> (бесплатно, атрибуция не обязательна, можно изменять; нельзя продавать/раздавать файл как standalone).
+- **Автор/источник:** igorovsyannykov, Pixabay.
+- **Дата материала / проверки:** дата публикации не указана / 2026-12-19.
+- **Что на кадре:** подвесная табличка «CLOSED / WILL RETURN 8:30 / Thank You! / Please Come Again!» на фоне размытой витрины; людей и брендов/логотипов нет.
+- **Тип сцены:** `kinetic typography` (готовый текстовый акцент «CLOSED»), `before/after`, `abstract metaphor`.
+
+### B2. Чёрно-белые пустые эскалаторы (фото)
+- **Прямая ссылка:** <https://pixabay.com/photos/black-white-the-escalator-mall-5176546/>
+- **Лицензия:** Pixabay Content License — <https://pixabay.com/service/license-summary/>.
+- **Автор/источник:** hm_yahyaa, Pixabay.
+- **Дата материала / проверки:** дата публикации не указана / 2026-12-19.
+- **Что на кадре:** пустые эскалаторы в современном интерьере, ч/б, графичные диагонали; людей нет; мелкая табличка в правом верхнем углу не читается (при желании — кроп).
+- **Тип сцены:** `abstract metaphor`, `архивная вставка`, `before/after`.
+
+### B3. Крупный план старинного кассового аппарата (фото)
+- **Прямая ссылка:** <https://pixabay.com/photos/cash-register-cashier-shop-vintage-7470993/>
+- **Лицензия:** Pixabay Content License — <https://pixabay.com/service/license-summary/>.
+- **Автор/источник:** ClickerHappy, Pixabay.
+- **Дата материала / проверки:** дата публикации не указана / 2026-12-19.
+- **Что на кадре:** макро-крупный план клавиш старинного кассового аппарата (номиналы, оранжевая клавиша «NO SALE»); людей и читаемых логотипов брендов нет.
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (касса/розница прошлого), `kinetic typography` (фон для цифр).
+
+### B4. Видео: пустой эскалатор (video)
+- **Прямая ссылка:** <https://pixabay.com/videos/escalator-ascent-urban-transit-6000/>
+- **Лицензия:** Pixabay Content License — <https://pixabay.com/service/license-summary/>.
+- **Автор/источник:** Alessandro89, Pixabay.
+- **Дата материала / проверки:** дата публикации не указана / 2026-12-19.
+- **Что на кадре:** пустой движущийся эскалатор с зелёными стеклянными ограждениями, уходящий вверх в светлый проём; людей и логотипов нет.
+- **Тип сцены:** `abstract metaphor`, `before/after`, `архивная вставка`.
+
+---
+
+## 7. Что отбраковано и почему
+
+- **NARA `234117807` «Shopping Center Parking Area» (1953):** в кадре читаемые вывески «L. Frank Co.», «P.J. Nee Co. Furniture», «Dreamhouse» — брендовые вывески, отклонено.
+- **NARA `520197167` «Turn-around behind shopping center» (1963):** на здании в глубине читается вывеска местного бизнеса; убрать без потери смысла сложно — отклонено.
+- **NARA `280389` «Royal's Department Store» (1938):** крупная вывеска «ROYAL'S DEPT STORE» на фасаде — отклонено.
+- **NARA `280256` «Davis store, interior view» (1937):** в кадре человек — отклонено.
+- **NARA `234117849` «Greenway Shopping Center Parking» (1942):** на фасаде читается вывеска магазина — отклонено.
+- **LoC `2017877954` «Christmas trees and wreaths in store window display» (1939):** в стекле виден силуэт/отражение человека — отклонено.
+- **LoC `2017816463` «Jewelry store display window. Payette, Idaho» (1941):** в верхней части стекла отражается голова фотографа (узнаваемое лицо) — отклонено.
+- **LoC `2018731256` «Cortez Plaza Shopping Center… Mid-mall» (1959):** читаемые вывески магазинов (Gordon's Jewelers и др.) — отклонено.
+- **LoC `2025160326` «Woodfield Mall… Interior» (1970):** покупатели в кадре и брендовые вывески (Florsheim, Kinney и др.) — отклонено.
+- **LoC `il0067` Schlesinger & Mayer Department Store:** толпа на улице и вывеска «CARSON PIRIE SCOTT & CO» — отклонено.
+- **LoC `dc0654` Lansburgh's Department Store:** крупные вывески «LANSBURGH'S» — отклонено.
+- **LoC `2018741502` оставлен, несмотря на название Mangel's:** в самом кадре вывески нет, только пустой интерьер; бренд виден лишь в архивной записи.
+- **Commons `Empty Store Mannequins.jpg`:** в проёме справа видна живая фигура человека — отклонено (выбран Pexels-кадр с манекенами без людей).
+- **Commons `DLT Department Store interiors 02.jpg`:** люди в зале и брендовые стойки — отклонено.
+- **Pexels `15491784` «Empty grocery store after closing»:** на полках товарные упаковки с потенциально читаемыми брендами — отклонено.
+- **Pexels `37175314` / `37104301` (пустые моллы):** цветные вывески магазинов в кадре — отклонено.
+- **Pixabay `4777407` «Modern shopping mall corridor»:** в конце коридора видна вывеска «KARSTADT» — отклонено.
+- **Pixabay `1065112` «Mannequins with autumn fashion»:** на заднем плане читается часть вывески «BURBERRY» — отклонено.
+- **Pixabay `4235556` «Boutique window display»:** на стекле текст кампании «SELECTED BY LENA» и отражения людей — отклонено.
+- **Pixabay `5011805` / `5433222`:** вывески «CHUCKS» / «Rudolf Schlapota» — отклонено.
+- **Pixabay `10500107` «Abandoned shopping mall interior»:** изображение выглядит синтетическим/AI-сгенерированным (характерные артефакты и неоновая надпись) — отклонено, так как нужны реальные съёмочные материалы.
+- **IA `FrontLin1965`:** почти все планы с крупными лицами и брендовыми продуктами (Heinz, Campbell's и др.) — отклонено.
+- **IA `American Fashion and Department Stores… Part II`:** крупные планы лиц и вывеска «MONTGOMERY WARD» — отклонено; в шорт-листе оставлена только архивная часть Part I без вывесок.
+- **IA `Shopping1957`:** в других фрагментах есть вывески Macy's, GallenKamp Shoes и лица покупателей — в карточке указан единственный безлюдный/безбрендовый отрезок 0:50–1:20.
+
+---
+
+## 8. Итог
+
+- **Найдено материалов:** **24** (18 фото/иллюстраций/сканов + 6 видео).
+- **Проверка:** все страницы и лицензии сверены **2026-12-19**; прямые медиафайлы (Commons/IA/LoC/NARA) — HTTP 200, страницы LoC/Pexels/Pixabay проверены через reader из-за Cloudflare-блокировки автоматического curl.
+- **Секреты:** API-ключи и приватные токены в документе не используются и не печатаются; ссылки только публичные.
+- **Бренды/люди:** логотип Sears и брендовые вывески в полезные кадры не включены; спорные кадры отбракованы или снабжены обязательным кропом (NCR-шильдик в LoC L1).
+- **Изменённый файл:** только `docs/research/footage-shortlist-topic-01.md`.
