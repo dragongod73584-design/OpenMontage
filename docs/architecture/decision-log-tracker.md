@@ -286,3 +286,150 @@ Kaggle/CPU-fallback.
 Remotion/FFmpeg — рассмотренные альтернативы; по `AGENT_GUIDE.md` смена
 рантайма возможна только через отдельное решение и `decision_log`, без
 тихой подмены).
+
+---
+
+## 3. Что изменится в проекте, если решение изменится
+
+Общие правила для любого из пунктов ниже:
+
+- Решение владельца фиксируется **добавлением новой записи** в
+  `projects/<id>/artifacts/decision_log.json` с той же парой `category` +
+  `subject` (старую запись не переписывать — журнал append-only, см.
+  `AGENT_GUIDE.md` и `docs/architecture/factory-architecture-v2.md` §5/§6).
+- Если меняется уже опубликованный/собранный выпуск — обновляются проектные
+  артефакты (`decision_log`, `asset_manifest`, `rights_registry`, `script`,
+  `scene_plan`, `edit_decisions`, `render_report`, `final_review`), затем
+  пересобирается `renders/final.mp4`, прогоняются `scripts/qa_check.py`,
+  `scripts/visual_diversity_check.py`, ручная проверка `ffprobe` + кадры
+  (`docs/architecture/publish-day-checklist.md`, ветка `track/publish-day-checklist`)
+  и обновляется `publish/metadata.json`/`publish_log.json`; публикация всё равно
+  проходит ручной гейт `awaiting_human` → approval.
+- Секреты/ключи (OAuth, Azure, Kaggle и т.п.) — только в переменных окружения;
+  в файлы, логи, коммиты и этот трекер не попадают.
+
+### 3.1. Если меняется выбор компаний/тем 01–05
+
+| Что меняется | Какие файлы/конфиги/артефакты обновить |
+|---|---|
+| Подтверждение набора A (Sears/WeWork/Nokia/пресса/Theranos) или B/C | `queue/topics.yaml`: `статус`, `заметка`, `project_id` для `corporate-falls-topic-01…05`; для отклонённых/отложенных — `pending`/`blocked` с причиной |
+| Смена кандидата в теме 01/02/03/05 | Переписать/дополнить `research/corporate-falls-topic-0X.md` (факты, источники, спорное, статус), `docs/research/packaging/topic-0X.md` (3 заголовка/превью/hook), `docs/research/ab-test-protocol.md` §1–5 (пары A/B для темы); проверить ссылки в `docs/research/packaging/` и `queue/topics.yaml` |
+| Тема 05 (Theranos) получает «да» | Отдельная правовая/фактчек-проверка красных флагов (`docs/NICHE_corporate-falls.md`), обновление `research/corporate-falls-topic-05.md` (статус, позиция защиты, право на ответ), `video-legal-package.md` (ветка `track/video-legal-package` — дисклеймер/кредиты), `queue/topics.yaml` (`статус: approved/pending`), календарь/план; без этого — оставить `pending/blocked` и не включать в календарь |
+| Тема 05 получает «нет»/паузу | `queue/topics.yaml` — `pending`/`blocked` с причиной; не удалять research-файл (история), но исключить из `docs/architecture/content-calendar-draft.md` (ветка `track/content-calendar`) и убрать из планов производства; при замене на другой кейс — новый research/packaging/AB-протокол |
+| Первое видео меняет тему (не 04) | Создать/инициализировать новый проект `projects/<new-id>/` (`lib.checkpoint.init_project`), перенести/заново собрать `research_brief`, `proposal_packet`, `script`, `scene_plan`, `asset_manifest`, `publish`; старый проект `projects/corporate-falls-topic-04` сохранить/архивировать; обновить `docs/architecture/series-bible-corporate-falls.md`, `docs/architecture/content-calendar-draft.md`, `docs/research/ab-test-protocol.md` и `docs/architecture/publish-day-checklist.md` (ветки) под новую тему |
+| Изменение порядка тем | `queue/topics.yaml` (порядок/статусы), `docs/architecture/content-calendar-draft.md` (ветка `track/content-calendar`), при необходимости `docs/research/ab-test-protocol.md` и план публикаций |
+| Подтверждение темы 04 как пилота/первого выпуска | Зафиксировать в `decision_log.json` (append), `queue/topics.yaml` оставить `completed`; если меняется решение о публикации — `publish_log.json`/`publish/metadata.json`, `docs/architecture/publish-day-checklist.md`; для 01–03/05 всё равно нужен отдельный выбор |
+
+### 3.2. Если меняется голос TTS
+
+Смена голоса/провайдера — не только правка одной строки: она меняет длительности
+аудио, тайминги сцен, субтитры, музыку и финальный файл.
+
+| Что меняется | Какие файлы/конфиги/артефакты обновить |
+|---|---|
+| Конфиг канала/шаблона | `styles/corporate-falls.yaml` → `audio.voice_style` (ru/en) и при необходимости `audio.voice_variation_allowed`; `templates/brief.corporate-falls.yaml` → `audio.tts_provider`, `audio.voice`; `docs/VOICES.md` — отметить выбранный голос/провайдер и дату проверки; `docs/architecture/factory-architecture-v2.md` (таблица стека/строка TTS) — привести в соответствие; при необходимости `docs/research/documentary-2d-playbook.md` §5 (рекомендации по лицензиям) и `docs/architecture/series-bible-corporate-falls.md` (ветка `track/series-bible`) |
+| Решение/аудит | `projects/<id>/artifacts/decision_log.json`: новая запись `category: "voice_selection"`, тот же `subject` (например, «Голос озвучки»), `options_considered` — все варианты (edge_tts/Azure/Piper/Silero/запись), `reason`, дата; при смене провайдера — также `provider_selection`/`approval_policy`, если нужно одобрение расходов/API |
+| Если выбран Azure Speech / платный API | Ключи/регион только в env (`AZURE_SPEECH_KEY`, регион — не в репозиторий); обновить инструкции запуска/`docs/VOICES.md`; при необходимости добавить зависимость/тул в `tools/audio/azure_tts.py` (уже есть) и проверить лицензию/тариф; заново синтезировать все сегменты |
+| Если выбран локальный Piper/запись | Указать модель/голос и проверить `MODEL_CARD`/лицензию (CC0/CC BY) и notice в `docs/VOICES.md`/credits; запись человека — добавить исходники/тайминги и права в `asset_manifest`/`rights_registry` |
+| Если выбран Silero `aidar` | Зафиксировать отдельным решением, что голос канала — Silero; проверить лицензию (в playbook §5 — non-commercial ограничение) и не использовать для монетизируемого выпуска без разрешения; обновить `styles`/`templates`/`docs/VOICES.md` и credits |
+| Перегенерация первого видео (обязательно при любой смене голоса) | Пересоздать все `projects/<id>/assets/audio/s01…sNN.*` и `*.timings.json`/`tts_text.json`; обновить `artifacts/script.json` (`voice_performance`, секции `start_seconds/end_seconds`, `source_ref` не трогать), `artifacts/scene_plan.json` (тайминги сцен), `artifacts/edit_decisions.json` (cuts, аудио-микс, субтитры), `artifacts/asset_manifest.json` (provider/model/дата у TTS), при наличии — `docs/research/music-cue-sheet-topic-04.md` (тайминги/паузы/silence beats, ветка `track/music-cue-sheet`), `assets/subtitles.srt`, `renders/final.mp4`, `artifacts/render_report.json`, `artifacts/final_review.json`, `artifacts/qa_report.json`, `artifacts/ffprobe_final.json`; перепрогнать `scripts/qa_check.py` и `scripts/visual_diversity_check.py`; обновить `publish/metadata.json`/`publish_log.json` (голос/credits, если указаны) и пройти ручную проверку перед публикацией |
+
+> Важно: при смене только голоса **визуальные ассеты** (SVG, архивные кадры,
+> графика) перегенерировать не нужно, но сцены/тайминги/субтитры и финальный
+> рендер придётся пересобрать, потому что длительность речи и паузы изменятся
+> (особенно при смене мужского/женского голоса или темпа).
+
+### 3.3. Если меняется стек: без ИИ-генерации ↔ гибрид с GPU
+
+| Решение | Какие файлы/конфиги/артефакты обновить |
+|---|---|
+| Подтвердить A (полностью без ИИ) | `decision_log.json` — append `provider_selection`/`generation_policy` (same subject) о закреплении non-AI; `docs/architecture/factory-architecture-v2.md` §0/§7 и `docs/architecture/series-bible-corporate-falls.md` (ветка) — зафиксировать как стандарт (сейчас уже CPU-first/GPU off by default); `docs/research/non-ai-2d-video-proposals.md` — отметить, что предложение принято/является политикой; `styles/corporate-falls.yaml` (`asset_generation`, `anti_patterns`, `quality_rules`) — убедиться, что AI-генерация запрещена по умолчанию; пересборка видео не нужна (первый выпуск уже non-AI) |
+| Перейти к B (гибрид с GPU по одобрению) | Обновить `docs/architecture/factory-architecture-v2.md` §7 (условия/список разрешённых сцен, approval, бюджет); `styles/corporate-falls.yaml` (`asset_generation`, `anti_patterns`/`quality_rules` — разрешить ограниченный `generated_ai` или оставить запрет с исключением по approval); `pipeline_defs/corporate-falls.yaml` (доступные инструменты/`review_focus` для `generated_ai`); `templates/brief.corporate-falls.yaml` (`visual.asset_source`/разрешение GPU); для каждой такой сцены — `scene_plan.json` (`visual_mode: generated_ai`, `metadata.ai_disclosure`), `decision_log.json` (`category: generation_policy`/`provider_selection`, approve на конкретную сцену, бюджет, альтернатива без GPU); `asset_manifest.json` (`provider/model/prompt/seed`, `ai_generated: true`, `disclosure`, происхождение) и `rights_registry.json`; перегенерировать затронутые ассеты, обновить `edit_decisions.json`, перерендерить `renders/final.mp4`, прогнать QA/visual diversity; обновить `publish/metadata.json`/`publish_log.json` (AI-disclosure/YouTube Attributes — Yes для реалистичного AI-контента), `docs/research/video-legal-package.md` §2 и `docs/architecture/publish-day-checklist.md` (ветки) |
+| Перейти к C (GPU-first) | Потребуется пересмотр всей архитектуры/бюджета/политики (`docs/architecture/factory-architecture-v2.md`, `styles/`, `pipeline_defs/`, `templates/`, `tools/`, `lib/`), пересборка визуала/источников и прав; не рекомендуется текущими документами; для первого видео — фактически новый производственный цикл и новая оценка стоимости/сроков |
+| Если GPU-сцены появляются в уже собранном видео | Помимо проектных артефактов и `final.mp4`, обновить `publish/metadata.json`, `video-legal-package`/`publish-day-checklist` (ветки), описание/титры (раскрытие AI), проверить, что никакой ассет не подменён тихо; `scripts/qa_check.py`/`visual_diversity_check.py` и ручная проверка — заново |
+
+### 3.4. Если меняется решение по CPU-fallback на Kaggle
+
+| Решение | Какие файлы/конфиги/артефакты обновить |
+|---|---|
+| A — ограниченный CPU-fallback | `docs/architecture/factory-architecture-v2.md` §7 — описать разрешённый CPU-режим (только черновые/вспомогательные статичные изображения, явная пометка `provider/mode: kaggle-cpu`, без автоподмены GPU-ассета, видео/hero — нет); `docs/KAGGLE_BRIDGE.md` — добавить CPU-режим и ограничения; `BLOCKERS.md`/`docs/KAGGLE_NOTEBOOK_WORKAROUND.md` — обновить статус; в коде: `tools/graphics/kaggle_image.py`/`kaggle_video.py` (сейчас `"enable_gpu": True` захардкожен, строки ~197/211) — добавить явный флаг/режим `enable_gpu: false` или отдельный CPU-инструмент/шаблон; `tools/graphics/_kaggle_kernel.py`/`kaggle/kernel_template.py` — CPU-шаблон (SD-Turbo/512×512) или отдельная ветка; `tests/contracts/test_kaggle_image.py`, `test_kaggle_video.py` — тесты CPU/GPU-режимов; `asset_manifest` (schema/записи) — поля `provider: kaggle-cpu`, `mode: cpu`, `model: sd-turbo`, `ai_generated: true`, дата/лицензия; для сцен — `scene_plan`/`metadata.ai_disclosure` и `publish/metadata.json` (AI disclosure), `decision_log` — approval на использование; ключи `KAGGLE_USERNAME`/`KAGGLE_KEY`/`KAGGLE_API_TOKEN` — только env, не в файлы |
+| B — не одобрять CPU-fallback | Никаких изменений кода/инструментов; зафиксировать решение в `decision_log.json`/`docs/architecture/decisions-needed.md`/трекере; обновить `BLOCKERS.md`/`KAGGLE_NOTEBOOK_WORKAROUND.md` формулировкой «CPU-путь не является разрешённой политикой; ждать GPU/альтернативный провайдер»; первый выпуск уже собран без Kaggle — пересборка не нужна |
+| C — разрешить широко | Потребуется переписать CPU/GPU-мост (`tools/graphics/kaggle_image.py`, `kaggle_video.py`, `kaggle/kernel_template.py`, `_kaggle_kernel.py`, тесты), политику качества/QA и `factory-architecture-v2.md`; резко вырастут время/риск качества/права; не рекомендуется, для видео на CPU практически неприемлемо |
+| Если CPU-fallback применяется к существующему видео | Использовать только для черновых/вспомогательных статичных изображений согласно A; перегенерировать затронутый ассет (`asset_manifest`, `rights_registry`), обновить `scene_plan`/`edit_decisions`, при необходимости `final.mp4`, QA, AI disclosure; для финального/hero-видео — только после отдельного approval (B) или другого GPU-провайдера |
+
+### 3.5. Если меняется render-движок (HyperFrames ↔ Remotion/FFmpeg)
+
+| Решение | Какие файлы/конфиги/артефакты обновить |
+|---|---|
+| A — закрепить HyperFrames | `decision_log.json` — append `render_runtime_selection` (same subject) с решением и `options_considered` (HyperFrames/Remotion/FFmpeg); `docs/architecture/decisions-needed.md`/этот трекер — статус «подтверждён»; `docs/architecture/factory-architecture-v2.md` (таблица рантайма/стадии compose), `docs/architecture/series-bible-corporate-falls.md` (ветка) — зафиксировать как стандарт; `templates/brief.corporate-falls.yaml` уже `render_runtime: hyperframes`; `pipeline_defs/corporate-falls.yaml`/`styles/corporate-falls.yaml` — проверить согласованность (atelier/HyperFrames); пересборка первого видео не нужна — оно уже на HyperFrames (но можно повторно прогнать QA) |
+| B — перейти на Remotion | Установить `remotion-composer/` зависимости (`npm install`, проверить `node_modules`), проверить лицензию Remotion (Free ≤3 человек; иначе платный тариф); **переписать композицию** в React/TSX (новый проект/entry под `remotion-composer/projects/<slug>/`, регистрация в `Root.tsx`/Studio; нельзя просто поменять флаг — atelier-стиль HyperFrames не переносится 1:1); обновить `proposal_packet.json` (`production_plan.render_runtime: remotion`), `templates/brief.corporate-falls.yaml`, `pipeline_defs/corporate-falls.yaml` (если нужно — tools/review), `styles/corporate-falls.yaml` (правила/лейбл atelier), `edit_decisions.json` (`render_runtime: remotion` — должен совпадать с proposal, иначе `video_compose` зафиксирует runtime swap); перерендерить `renders/final.mp4` через `video_compose` (`_remotion_render`), обновить `render_report.json`, `final_review.json`, `qa_report.json`, `ffprobe_final.json`; прогнать QA/visual diversity и ручную проверку; `decision_log` — append с рассмотрением обоих рантаймов |
+| C — не фиксировать глобально | Оставить выбор рантайма на `proposal` каждого проекта, но обязательно фиксировать `render_runtime_selection` в `decision_log` и не менять молча; обновить `docs/architecture/series-bible-corporate-falls.md`/`docs/architecture/factory-architecture-v2.md` (убрать формулировку «основной/зафиксированный»), `templates/brief.corporate-falls.yaml` (убрать дефолт или сделать нейтральным), `pipeline_defs/corporate-falls.yaml` (review_focus — проверять оба варианта); для каждого проекта — свой QA/визуальный контроль |
+| FFmpeg-only / отказ HyperFrames/Remotion | Смена рантайма на FFmpeg — только по явному решению владельца и через `decision_log` (AGENT_GUIDE запрещает тихую подмену); пересобрать/перерендерить `final.mp4`; учесть потерю HTML/SVG/GSAP-анимации и возможное падение качества/удержания; обновить `proposal_packet`/`edit_decisions`/`render_report`/`final_review` и QA |
+| Если меняется только решение по конкретному проекту, а не глобальный стандарт | Обновить `proposal_packet.production_plan.render_runtime`, `edit_decisions.render_runtime`, `decision_log` (`render_runtime_selection`, same subject), выполнить рендер выбранным движком, обновить `render_report`/`final_review`; глобальные `styles/`/`pipeline_defs/` не менять |
+
+### 3.6. Сводная матрица «решение → что перегенерировать»
+
+| Решение | Минимум артефактов/файлов | Что перегенерировать в проекте первого видео |
+|---|---|---|
+| Компании/темы 01–05 | `queue/topics.yaml`, research/packaging/ab-test, календарь/трекер | Новый проект и все стадии пайплайна (если меняется тема первого видео); для будущих тем — подготовка research/footage/music/packaging |
+| Голос TTS | `styles/`, `templates/`, `docs/VOICES.md`, `decision_log` | Все аудиосегменты + тайминги, SRT, `script`/`scene_plan`/`edit_decisions`, аудио-микс, `final.mp4`, QA, credits/publish metadata |
+| Стек без ИИ/гибрид | `factory-architecture-v2.md`, `styles/`, `pipeline_defs/`, `templates/`, `decision_log` | При подтверждении A — ничего; при B/C — новые/заменённые ассеты, `scene_plan`, `asset_manifest`, `edit_decisions`, `final.mp4`, QA, AI disclosure и credits |
+| CPU-fallback Kaggle | `factory-architecture-v2.md`, `KAGGLE_BRIDGE.md`, инструменты/шаблоны/тесты, `decision_log` | В первом видео не применялся; при применении — затронутые изображения/сцены, манифест, AI disclosure; финальный рендер пересобрать при изменении сцены |
+| Render-движок | `templates/brief`, `pipeline_defs`, `styles`, `proposal_packet`, `edit_decisions`, `decision_log` | При подтверждении HyperFrames — ничего; при смене на Remotion/FFmpeg — полный перенос композиции и перерендер `final.mp4`, `render_report`, `final_review`, QA |
+
+---
+
+## 4. Как зафиксировать ответ владельца (чек-лист)
+
+1. [ ] Владелец даёт явный ответ по каждому из пяти пунктов:
+       например `1A, 2C, 3A, 4A, 5A` (или свои правки) — с датой.
+2. [ ] Обновить статусы в этом трекере и `docs/architecture/decisions-needed.md`
+       (или сослаться на новую запись в `decision_log`), не удаляя историю.
+3. [ ] Добавить в проектный `decision_log.json` записи с теми же `category` +
+       `subject` (append-only), `options_considered` — все варианты, `reason`,
+       дату, кто утвердил; для GPU/платных API — `approval_policy`/бюджет.
+4. [ ] Внести изменения в конфиги по разделу 3 (только после решения; не
+       смешивать с этим трекером).
+5. [ ] Перегенерировать/пересобрать затронутые артефакты и `renders/final.mp4`,
+       прогнать `scripts/qa_check.py`, `scripts/visual_diversity_check.py`,
+       ручную проверку `ffprobe` + кадры/звук; проверить `publish/metadata.json`
+       и AI-disclosure.
+6. [ ] Провести secret scan диффа перед push; ключи — только в env, не в файлах.
+7. [ ] Публикация остаётся ручным гейтом (`publish` — `awaiting_human`), пока
+       владелец отдельно не одобрит её.
+
+---
+
+## 5. Источники, дата проверки и ограничения
+
+**Проверено 2026-12-19 по `origin/main` и материалам прогона первого видео:**
+
+| Источник | Что подтверждает | Доступность |
+|---|---|---|
+| `docs/architecture/decisions-needed.md` | Пять открытых пунктов и варианты A/B/C | `main` |
+| `docs/architecture/factory-architecture-v2.md` | CPU-first/GPU off default, гейты, `decision_log`, стадии, TTS-строка, §7 | `main` |
+| `queue/topics.yaml` | Статусы тем 01–05, `completed` только у 04 | `main` |
+| `research/corporate-falls-topic-01…05.md` | Черновые кандидаты Sears/WeWork/Nokia/пресса/Theranos и статусы draft | `main` |
+| `docs/research/packaging/topic-01…05.md`, `docs/research/ab-test-protocol.md` | Заготовки упаковки/A-B под кандидатов | `main` |
+| `styles/corporate-falls.yaml` | `voice_style` (Dmitry/Brian edge_tts), `composition_mode: atelier`, anti-AI/anti-slop правила | `main` |
+| `templates/brief.corporate-falls.yaml` | `render_runtime: hyperframes`, `composition_mode: atelier`, `tts_provider: edge_tts` / `voice: ru-RU-DmitryNeural` | `main` |
+| `pipeline_defs/corporate-falls.yaml` | Требования atelier/HyperFrames, стадии, инструменты | `main` |
+| `tools/video/video_compose.py` | Маршрутизация `render_runtime` (hyperframes/remotion/ffmpeg), запрет тихой смены | `main` |
+| `tools/graphics/kaggle_image.py`, `kaggle_video.py` | Жёстко заданный `"enable_gpu": True`; CPU-режима в этих инструментах нет | `main` |
+| `docs/VOICES.md`, `docs/GOAL_NICHE_REPORT.md`, `docs/GOAL_VISUAL_REPORT.md`, `docs/PROGRESS.md` | Факты пилота/голоса/движка, открытые вопросы владельцу | `main` |
+| `BLOCKERS.md`, `docs/KAGGLE_NOTEBOOK_WORKAROUND.md`, `docs/KAGGLE_LIVE_REPORT.md`, `docs/KAGGLE_BRIDGE.md` | GPU `QUEUED`, CPU-ноутбук `om-kaggle-cpu-gen`/sd-turbo 512×512, отсутствие политики CPU-fallback | `main` |
+| `docs/research/non-ai-2d-video-proposals.md`, `non-ai-2d-video-methods.md`, `documentary-2d-playbook.md` | Предложения по non-AI стеку, лицензии TTS/источников | `main` |
+| `docs/reports/first-video-nonai-defaults.md`, `docs/reports/first-video-nonai-run.md` | Временные дефолты пересобранного первого видео (тема 04, HyperFrames/atelier, edge_tts Svetlana, non-AI стек, без Kaggle, publish awaiting_human) | ветка `track/first-video-nonai` |
+| `projects/corporate-falls-topic-04/artifacts/decision_log.json` | d-001…d-011 текущего проекта: временные дефолты темы/runtime/стека/голоса/музыки/архива | локальный `projects/` (gitignored) |
+| `projects/corporate-falls-topic-04-pilot-2026-12-09/artifacts/decision_log.json` | Пилот 2026-12-09: Silero `aidar`, HyperFrames/atelier, publish manual | локальный `projects/` (gitignored) |
+
+**Ограничения:**
+
+- Явных ответов владельца в чате в рамках этого трекера нет; вывод «не решён /
+  временный» сделан по отсутствию зафиксированного окончательного решения в
+  коммитах/документах/`decision_log`. Если ответ был дан в чате вне репозитория —
+  его нужно перенести в `decision_log` и обновить этот файл.
+- `projects/` и ветка `track/first-video-nonai` не входят в `main` на дату
+  проверки; при слиянии/перемещении проектов ссылки и статусы нужно сверить.
+- `decisions-needed.md` и этот трекер — документация; они не меняют поведение
+  кода/пайплайна и не отменяют ручной publish-гейт.
