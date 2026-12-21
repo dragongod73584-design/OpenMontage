@@ -126,6 +126,39 @@ Wikimedia Commons, Internet Archive, Library of Congress, NARA, Pexels, Pixabay.
 - **Тип сцены:** `diagram/chart` (цикл работы машины/схема), `архивная вставка`.
 - **Примечание:** длительность ~17:51; технические подписи на схеме — общие термины, не логотипы.
 
+### IA4. «Learning to Set Type» (1959), ручной набор и наборные кассы (video)
+- **Прямая ссылка:** <https://archive.org/details/Learning1959>
+- **Прямой файл:** <https://archive.org/download/Learning1959/Learning1959_512kb.mp4>
+- **Лицензия:** Public domain (Prelinger Archives; `licenseurl: creativecommons.org/licenses/publicdomain/`).
+- **Автор/источник:** Whitten-Appleton, Inc. (при поддержке California Vocational Foundation); Prelinger Archives / Internet Archive.
+- **Дата материала / проверки:** 1959 / 2026-12-19.
+- **Что на кадре (только без лиц):** ч/б учебный фильм о ручном наборе: наборные кассы с ячейками литер, руки наборщика, верстатка и отдельные литеры. Чистые фрагменты без лиц: **1:15–1:35** (ячейки наборной кассы), **2:45–3:10** (руки и литеры), **5:00–5:55** (касса и руки), **8:15–9:40** (верстатка/литеры). Не брать планы с человеком у кассы (~0:45, 4:45, 6:15, 7:00).
+- **Тип:** видео (`archival_video`).
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (ручной набор как уходящая технология).
+- **Примечание:** длительность ~10:21; перед финальным монтажом проверить выбранные секунды покадрово.
+
+### IA5. «Typesetting: Linotype (Part II)» (ок. 1960), механизмы Linotype/Intertype (video)
+- **Прямая ссылка:** <https://archive.org/details/Typesett1960_2>
+- **Прямой файл:** <https://archive.org/download/Typesett1960_2/Typesett1960_2_512kb.mp4>
+- **Лицензия:** Public domain (Prelinger Archives; `licenseurl: creativecommons.org/licenses/publicdomain/`).
+- **Автор/источник:** Salesian Vocational and Technical Schools, Italy; Prelinger Archives / Internet Archive.
+- **Дата материала / проверки:** ок. 1960 / 2026-12-19.
+- **Что на кадре (без лиц):** ч/б продолжение фильма о строкоотливных машинах: крупные планы отливного/наборного механизма, матриц, шестерён, схемы-разрезы и перфолента. Чистые фрагменты: **0:45–1:45** (механизмы), **2:00–3:45** (схемы/разрез машины), **6:00–7:45** (механизмы), **8:30–11:45** (матрицы/механизмы), **13:15–14:15** (перфолента/механизмы), **15:30–16:30** (машина). Не использовать финальные титры с благодарностями компаниям (~16:45–17:11).
+- **Тип:** видео (`archival_video`).
+- **Тип сцены:** `diagram/chart` (схемы работы машины), `архивная вставка`.
+- **Примечание:** длительность ~17:11; технические подписи — общие термины, не бренды; проверить выбранные секунды покадрово.
+
+### IA6. «Industry on Parade: Paperman's Paper…» (ок. 1950-х), бумагоделательное производство (video)
+- **Прямая ссылка:** <https://archive.org/details/papermans_paper>
+- **Прямой файл:** <https://archive.org/download/papermans_paper/papermans_paper_512kb.mp4>
+- **Лицензия:** Public domain (Prelinger Archives; `licenseurl: creativecommons.org/licenses/publicdomain/`).
+- **Автор/источник:** National Association of Manufacturers (серия «Industry on Parade», PA8190); Prelinger Archives / Internet Archive.
+- **Дата материала / проверки:** ок. 1950-х (точная дата в метаданных IA не указана) / 2026-12-19.
+- **Что на кадре (без лиц и мастхедов):** ч/б выпуск о бумажном производстве: аэросъёмка бумажного комбината и бумагоделательная машина с рулонами. Чистые фрагменты: **2:40–2:55** (аэроплан комбината, без людей), **6:20–6:55** (машина и рулоны бумаги, без лиц). Не использовать планы с людьми, а также мастхеды «THE LOG» (~1:20) и «Ingalls News» (~4:20).
+- **Тип:** видео (`archival_video`).
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (поток бумаги и промышленный масштаб).
+- **Примечание:** длительность ~9:36; проверить выбранные секунды покадрово.
+
 ---
 
 ## 3. Library of Congress — 4 материала
@@ -205,6 +238,126 @@ Wikimedia Commons, Internet Archive, Library of Congress, NARA, Pexels, Pixabay.
 - **Дата материала / проверки:** 1844-07-30 / 2026-12-19.
 - **Что на кадре:** патентный чертёж № 3687 большой печатной машины с зубчатым колесом и цилиндром; черно-белая техническая графика, без людей и логотипов брендов; по краям — архивные пометы, которые можно обрезать.
 - **Тип сцены:** `diagram/chart`, `архивная вставка`.
+
+### N5. «Press Used for Printing the Copies» (1976, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/6922207>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/064/518163/6922201/64_pf_4-11-76-a_005_a.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** National Archives and Records Administration; NARA, Record Group 64, серия «Photographs Documenting National Archives Program Activities, Ceremonies, and Observances».
+- **Дата материала / проверки:** 1976-04-13 / 2026-12-19.
+- **Что на кадре:** ч/б снимок небольшого ручного/плоскостного печатного станка в помещении (печать копий с медной пластины); людей, вывесок и логотипов нет.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (старый печатный станок).
+
+### N6. «Exterior of Printing Plant, Mount Hope» (фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/100997056>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/185-G/99290311/185-G-1238.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** NARA, Record Group 185 (Records of the Panama Canal), серия «Photographs of the Construction of the Panama Canal».
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана (архивная запись Mount Hope) / 2026-12-19.
+- **Что на кадре:** длинное деревянное промышленное здание типографии у железнодорожных путей; людей, читаемых вывесок и логотипов нет.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `before/after`, `архивная вставка` (печатное производство как объект).
+
+### N7. «Printing and Bookbinding Shop», La Boca Occupational High School (1948, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/202800641>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/185-cz/185-cz-12-13-n-52-004h.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** NARA, Record Group 185 (Records of the Panama Canal), серия «Photographs Related to the Operation and Development of the Panama Canal Zone».
+- **Дата материала / проверки:** 1948-07-20 / 2026-12-19.
+- **Что на кадре:** пустой цех печати и переплёта: печатные станки, столы, стулья, оборудование; людей и логотипов нет.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (пустеющий/учебный печатный цех).
+
+### N8. «View of the Printing Shop at Washington-Lee High School» (фото, ракурс 1)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/159139084>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/philadelphia/rg-021/279096/567892_2018-060.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** NARA, Record Group 21 (Records of District Courts of the United States), серия «Civil Case Files» (судебный exhibit по делу Constance Carter et al.).
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана / 2026-12-19.
+- **Что на кадре:** пустая школьная типографская мастерская: наборные кассы, столы, печатное/переплётное оборудование; людей и читаемых брендов нет.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `архивная вставка`, `before/after` (учебная типография).
+
+### N9. «View of the Printing Shop at Washington-Lee High School» (фото, ракурс 2)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/159139082>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/philadelphia/rg-021/279096/567892_2018-059.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** NARA, Record Group 21 (Records of District Courts of the United States), серия «Civil Case Files» (судебный exhibit по делу Constance Carter et al.).
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана / 2026-12-19.
+- **Что на кадре:** тот же пустой печатный класс с другого ракурса: печатные станки, столы, инструменты; людей и логотипов нет.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (мастерская без учеников).
+
+### N10. «Photograph of a Paper Mill» (фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/162123774>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/242-hf/242-HF-1029_001.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** NARA, Record Group 242 (National Archives Collection of Foreign Records Seized), серия «Miscellaneous Photographs».
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана / 2026-12-19.
+- **Что на кадре:** крупный план бумагоделательной машины: валы, ролики, металлические конструкции и бумажное полотно; людей и читаемых логотипов нет.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (производство бумаги).
+
+### N11. «Polluted Androscoggin River above Paper Mill at Cascade» (1973, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/550694>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/412-da/Batch0001/Box_21/412-DA-8209.tif>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** DOCUMERICA / U.S. Environmental Protection Agency; NARA, Record Group 412, серия DOCUMERICA.
+- **Дата материала / проверки:** 1973-06-01 / 2026-12-19.
+- **Что на кадре:** цветной пейзаж реки с бумажным комбинатом и трубой на берегу, пенистые стоки на воде; людей и логотипов нет (TIFF большого размера — для монтажа сделать рабочий JPEG-прокси).
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `before/after`, `abstract metaphor` (экологическая цена бумажной промышленности).
+
+### N12. «Pulp & Paper Mills — Abandoned Pulp/Paper Mill» (карточка 130, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/7059210>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/095-gp/1001-1100/Box1021/5869/95-GP-5869-Box1021_130_001_AC.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** U.S. Forest Service; NARA, Record Group 95, серия «Photographs Relating to National Forests, Resource Management Practices, Personnel, and Cultural and Economic History».
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана (архивная карточка Forest Service) / 2026-12-19.
+- **Что на кадре:** карточка USDA с ч/б фотографией заброшенной бумажной фабрики (деревянное здание в траве); людей и коммерческих логотипов нет. **Кроп:** использовать правую часть с фотографией, убрав поле карточки с печатью USDA и рукописными подписями (или оставить карточку как архивный документ).
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `before/after`, `abstract metaphor` (заброшенное производство).
+
+### N13. «Pulp & Paper Mills — Abandoned Pulp/Paper Mill» (карточка 120, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/7059200>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/095-gp/1001-1100/Box1021/5869/95-GP-5869-Box1021_120_001_AC.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** U.S. Forest Service; NARA, Record Group 95, серия «Photographs Relating to National Forests, Resource Management Practices, Personnel, and Cultural and Economic History».
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана (архивная карточка Forest Service) / 2026-12-19.
+- **Что на кадре:** карточка USDA с фотографией заброшенного участка бумажной фабрики/заводи; людей и коммерческих логотипов нет. **Кроп:** правая часть с фотографией, без поля карточки.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `before/after`, `abstract metaphor` (опустевшая промышленная площадка).
+
+### N14. «Pulp & Paper Mills — Abandoned Pulp/Paper Mill» (карточка 118, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/7059198>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/095-gp/1001-1100/Box1021/5869/95-GP-5869-Box1021_118_001_AC.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** U.S. Forest Service; NARA, Record Group 95, серия «Photographs Relating to National Forests, Resource Management Practices, Personnel, and Cultural and Economic History».
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана (архивная карточка Forest Service) / 2026-12-19.
+- **Что на кадре:** заброшенные деревянные постройки старой бумажной фабрики на пустыре; людей и коммерческих логотипов нет. **Кроп:** правая часть с фотографией, без поля карточки.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `before/after`, `abstract metaphor` (упадок бумажной промышленности).
+
+### N15. «Pulp & Paper Mills — Abandoned Pulp/Paper Mill» (карточка 117, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/7059197>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/stillpix/095-gp/1001-1100/Box1021/5869/95-GP-5869-Box1021_117_001_AC.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** U.S. Forest Service; NARA, Record Group 95, серия «Photographs Relating to National Forests, Resource Management Practices, Personnel, and Cultural and Economic History».
+- **Дата материала / проверки:** дата съёмки в метаданных NARA не указана (архивная карточка Forest Service) / 2026-12-19.
+- **Что на кадре:** ч/б вид реки с остатками старой плотины/лесосплава и промышленными постройками вдали; людей и коммерческих логотипов нет. **Кроп:** правая часть с фотографией, без поля карточки.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `before/after`, `abstract metaphor` (остатки бумажного производства).
+
+### N16. «Unloading Crane at Bowaters Paper Mill» (1954, фото)
+- **Прямая ссылка:** <https://catalog.archives.gov/id/214442256>
+- **Прямой файл:** <https://catalog.archives.gov/medialz/atlanta/rg-142/7130538/213234574/213234574-K-3236.jpg>
+- **Лицензия:** Public domain (работа Правительства США; `useRestriction: Unrestricted`).
+- **Автор/источник:** Tennessee Valley Authority; NARA, Record Group 142 (Records of the Tennessee Valley Authority), серия «Historic Photographs».
+- **Дата материала / проверки:** 1954-06-30 / 2026-12-19.
+- **Что на кадре:** грейферный кран разгружает древесину/щепу с баржи на реке; на барже внизу видна мелкая фигура рабочего (лицо не читается). **Кроп:** оставить верхнюю часть с краном/грейфером и рекой либо правый план баржи, исключив фигуру и регистрационные надписи на борту.
+- **Тип:** фото (`archival_photo`).
+- **Тип сцены:** `архивная вставка`, `abstract metaphor` (сырьё для бумаги).
 
 ---
 
@@ -302,3 +455,10 @@ Wikimedia Commons, Internet Archive, Library of Congress, NARA, Pexels, Pixabay.
 - **Проверка:** все страницы и лицензии сверены **2026-12-19**; прямые медиафайлы (Commons/IA/LoC/NARA) — HTTP 200, страницы LoC/Pexels/Pixabay проверены через reader из-за Cloudflare-блокировки автоматического curl.
 - **Секреты:** API-ключи и приватные токены в документе не используются и не печатаются; ссылки только публичные.
 - **Изменённый файл:** только `docs/research/footage-shortlist-topic-04.md`.
+
+## 9. Дополнение 2026-12-19 — расширение шорт-листа до 39 материалов
+
+- **Добавлено 15 материалов:** **3** новых `archival_video` (IA4–IA6, Internet Archive/Prelinger, public domain) и **12** архивных фото (N5–N16, NARA, public domain, `Unrestricted`). Итого в шорт-листе **39 материалов** (24 + 15), из них **10 видео** (IA1–IA6, P3–P4, B3; B4 — анимированная типографика, не реальное видео) и **29 фото/иллюстраций/сканов**.
+- **Проверка:** все новые страницы, лицензии и прямые файлы проверены **2026-12-19**; прямые MP4/JPEG/TIFF отдавали HTTP 200.
+- **Ограничения:** в новых материалах нет узнаваемых лиц и логотипов компаний; для видео указаны чистые таймкоды, для карточек NARA и фото с фигурой — обязательный кроп. Перед финальным монтажом проверить выбранные фрагменты покадрово.
+- **Append-only:** старые строки не изменялись и не удалялись; новые записи добавлены в конец разделов 2 и 4 и в конец файла.
