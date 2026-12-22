@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Pre-commit secret scan for OpenMontage.
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+PY="${PYTHON:-python3}"
+exec "$PY" "$ROOT/scripts/secret_scan.py"
