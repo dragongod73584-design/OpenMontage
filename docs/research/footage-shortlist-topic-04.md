@@ -302,3 +302,36 @@ Wikimedia Commons, Internet Archive, Library of Congress, NARA, Pexels, Pixabay.
 - **Проверка:** все страницы и лицензии сверены **2026-12-19**; прямые медиафайлы (Commons/IA/LoC/NARA) — HTTP 200, страницы LoC/Pexels/Pixabay проверены через reader из-за Cloudflare-блокировки автоматического curl.
 - **Секреты:** API-ключи и приватные токены в документе не используются и не печатаются; ссылки только публичные.
 - **Изменённый файл:** только `docs/research/footage-shortlist-topic-04.md`.
+
+---
+
+## 9. Повторная проверка источников (2026-12-22)
+
+Повторный проход по тем же источникам с паузами между запросами (45–60 с) и повторными попытками при 429/403/бот-политике. Дата повторной проверки: **2026-12-22**.
+
+### Статус источников
+
+| Источник | Статус повторной проверки | Новых материалов |
+|---|---|---|
+| Internet Archive | Все запросы (metadata для `Printing1947`, `NewspaperStory`, `Typesett1960`; advancedsearch; прямые файлы) возвращали **429 Too Many Requests** на каждую попытку; за окно повторных попыток (~20 мин на endpoint) доступность не восстановилась. IA4–IA6 не скачаны. | 0 |
+| Wikimedia Commons | API (`action=query`) периодически отвечал 200; повторно проверены страницы/лицензии исходных файлов C1–C5 — совпадает с таблицей разделов 1–5 (C1 Public domain, C2 CC BY-SA 2.0, C3 Public domain, C4 Public domain, C5 CC BY 2.0). По поиску (`linotype`, `rotary press`) найдены новые файлы с лицензией Public domain, но прямые загрузки файлов (upload.wikimedia.org) в этой сессии заблокированы (HTTP 403); контент-кроп и проверка живых лиц не применялись, файлы в шорт-лист не включены. | 0 (кандидаты ниже) |
+| Library of Congress | Страницы item через `r.jina.ai` возвращали 200 (как и ранее); прямые запросы `tile.loc.gov` — 403 (Cloudflare). Новые материалы не получены. | 0 |
+| NARA | Catalog API (`/proxy/records/search`, naId) — HTTP 200; записи N01–N30 (naId ...) доступны; moving-image (видео) записи помечены `Restricted - Possibly`; новых unrestricted материалов не найдено. | 0 |
+
+### Новые Commons-кандидаты (лицензия подтверждена по extmetadata; прямая загрузка недоступна)
+
+| № | Файл | Источник | Лицензия | Дата |
+|---|---|---|---|---|
+| C6 | `File:Linotype machines, Anthony Hordern and Sons department store, c. 1935.jpg` | <https://commons.wikimedia.org/wiki/File:Linotype_machines,_Anthony_Hordern_and_Sons_department_store,_c._1935.jpg> | Public domain | circa 1935 |
+| C7 | `File:Linotype Machine.jpg` | <https://commons.wikimedia.org/wiki/File:Linotype_Machine.jpg> | Public domain | ca. 1903 |
+| C8 | `File:Sketch of Linotype (1909).png` | <https://commons.wikimedia.org/wiki/File:Sketch_of_Linotype_(1909).png> | Public domain | 1909 |
+| C9 | `File:Linotype-Matrizen.JPG` | <https://commons.wikimedia.org/wiki/File:Linotype-Matrizen.JPG> | Public domain | — |
+| C10 | `File:Linotype distributor.png` | <https://commons.wikimedia.org/wiki/File:Linotype_distributor.png> | Public domain | — |
+| C11 | `File:Linotype line of matrices.jpg` | <https://commons.wikimedia.org/wiki/File:Linotype_line_of_matrices.jpg> | Public domain | 1912 |
+
+Кандидаты C6–C11 **не включены** в шорт-лист: прямой загрузки файлов в этой сессии не удалось (upload.wikimedia.org — HTTP 403), поэтому проверка содержимого (отсутствие живых лиц и логотипов, кропы) не пройдена. Повторить включение возможно при восстановлении доступа к upload.wikimedia.org.
+
+### Итог повторной проверки
+
+- **Новых уникальных материалов, доступных для сборки, не найдено.**
+- До этого документа шорт-лист содержит **24** материала (17 фото/иллюстраций/сканов + 7 видео) из разделов 1–6; в сборку встроены только материалы с подтверждёнными правами (NARA N01–N30 и т.п.).
