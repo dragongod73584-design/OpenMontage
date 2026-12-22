@@ -14,7 +14,7 @@
 - `visual_diversity_check`: **PASS** (4 типа подачи; максимальная доля одного типа 36.4% ≤ 40%; kinetic-тип 23.2% ≤ 25%).
 - Язык: `en`; TTS: Kokoro (`af_bella`); субтитры: нет (0 subtitle streams).
 - `publish_status`: `awaiting_human` (сухой прогон, загрузка не выполнялась).
-- Статус push: см. финальный отчёт сессии.
+- Статус push: ветка `track/topic04-quality-overhaul` обновлена (push fast-forward, без force push).
 
 ## Материалы (исходники и лицензии)
 
