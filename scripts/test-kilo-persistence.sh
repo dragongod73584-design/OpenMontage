@@ -70,6 +70,20 @@ else
   bad "prestart hook exited nonzero"
 fi
 
+# The hook must wire the source line from /mnt/workspace/.bash_profile_custom
+# into the rc files and /etc/profile.d (idempotent block).
+rc_source_ok=1
+for f in /root/.bashrc /root/.profile /etc/profile.d/kilo-persist.sh; do
+  if ! grep -q '^source /mnt/workspace/.bash_profile_custom$' "$f" 2>/dev/null; then
+    rc_source_ok=0
+  fi
+done
+if [ "$rc_source_ok" -eq 1 ] && [ -f /mnt/workspace/.bash_profile_custom ]; then
+  ok "rc files and profile.d source /mnt/workspace/.bash_profile_custom"
+else
+  bad "rc files do not source /mnt/workspace/.bash_profile_custom"
+fi
+
 # 2. New interactive non-login terminal (sources ~/.bashrc automatically).
 out="$(bash -ic 'command -v kilo >/dev/null && kilo --version' 2>/dev/null)"
 if printf '%s' "$out" | grep -q "$EXPECTED_VERSION"; then

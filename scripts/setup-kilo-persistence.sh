@@ -43,7 +43,7 @@ install -m 0755 "$HOOK_SRC" "$HOOK_DST"
 
 # Wire the bootstrap into rc files (idempotent, marker-based).
 BLOCK='# >>> kilo-cli-persistence >>>
-[ -f /mnt/workspace/kilo-persistence.sh ] && . /mnt/workspace/kilo-persistence.sh
+source /mnt/workspace/.bash_profile_custom
 # <<< kilo-cli-persistence <<<'
 for rc in /root/.bashrc /root/.profile; do
   [ -f "$rc" ] || continue
@@ -56,7 +56,7 @@ done
 # Login-shell hook (/etc/profile sources /etc/profile.d/*.sh).
 cat > /etc/profile.d/kilo-persist.sh <<'PROFILEEOF'
 # Kilo CLI persistence (recreated by DSW prestart on container start).
-[ -f /mnt/workspace/kilo-persistence.sh ] && . /mnt/workspace/kilo-persistence.sh
+source /mnt/workspace/.bash_profile_custom
 PROFILEEOF
 chmod 0644 /etc/profile.d/kilo-persist.sh
 

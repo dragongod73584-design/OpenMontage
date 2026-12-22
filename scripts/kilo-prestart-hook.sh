@@ -14,7 +14,7 @@ WS=/mnt/workspace
 BOOT="$WS/kilo-persistence.sh"
 REPO_BOOT="/mnt/workspace/projects/OpenMontage/scripts/kilo-persistence-bootstrap.sh"
 BLOCK='# >>> kilo-cli-persistence >>>
-[ -f /mnt/workspace/kilo-persistence.sh ] && . /mnt/workspace/kilo-persistence.sh
+source /mnt/workspace/.bash_profile_custom
 # <<< kilo-cli-persistence <<<'
 
 # Ensure the bootstrap exists. Prefer the repo copy (it is the source of truth);
@@ -51,7 +51,7 @@ done
 mkdir -p /etc/profile.d 2>/dev/null || true
 cat > /etc/profile.d/kilo-persist.sh <<'PROFILEEOF'
 # Kilo CLI persistence (recreated by DSW prestart on container start).
-[ -f /mnt/workspace/kilo-persistence.sh ] && . /mnt/workspace/kilo-persistence.sh
+source /mnt/workspace/.bash_profile_custom
 PROFILEEOF
 chmod 0644 /etc/profile.d/kilo-persist.sh 2>/dev/null || true
 
