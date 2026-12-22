@@ -128,3 +128,7 @@ logs/
 # Generic rendered media (regenerable — never commit)
 *.wav
 *.mp3
+
+# ModelScope runtime artifacts (checkpoints and workdirs — never commit)
+.modelscope-checkpoints/
+.modelscope-work/
