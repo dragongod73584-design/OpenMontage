@@ -1,9 +1,9 @@
 name: corporate-falls
 version: '2.0'
-description: 'Ниша «Взлёты и падения» (corporate-falls): документальные истории
+  description: 'Ниша «Взлёты и падения» (corporate-falls): документальные истории
   о подъёме, пике и падении компаний, брендов и отраслей. База — animated-explainer
   (research -> script -> scene_plan -> assets -> edit -> compose), визуал: плоская
-  2D-анимация, графики, сквозной таймлайн. Язык по умолчанию ru, подготовлен en.
+  2D-анимация, графики, сквозной таймлайн. Язык по умолчанию en (выпуски на английском).
   composition_mode: atelier (обязателен для ниши; HyperFrames inherently atelier).
   Visual diversity quota: ≥4 типов подачи на видео >90s, ни один тип >40%.'
 category: generated

@@ -221,6 +221,16 @@ The style playbook constrains your visual choices:
 - [ ] Image descriptions are specific enough for FLUX/GPT Image prompt engineering
 - [ ] No scene requires tools that aren't in the tool registry
 
+### Anti-slop rules (additive — from docs/architecture/anti-slop-style-guide.md)
+
+Apply these in addition to the playbook checks above:
+
+- **R3 — No dominant background color:** no single background color may cover > 40% of duration; use ≥ 3 distinct color treatments per video (dark for „fall“, light for „rise“, neutral for context). No default „AI-blue/purple gradient“.
+- **R5 — Kinetic typography capped:** total ≤ 25% of duration; only as a 1.5–3 s accent on a key fact, never as the only motion in a scene.
+- **R6 — Every frame matches narration:** each visual beat illustrates exactly what the voice says at that second; no generic filler.
+- **R11 — Distinctness:** before accepting a scene, ask „could this be mistaken for another episode of this channel?“. If yes, rework.
+
+
 ### Step 7: Self-Evaluate
 
 Score (1-5):

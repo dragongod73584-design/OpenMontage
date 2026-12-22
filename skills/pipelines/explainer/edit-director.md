@@ -60,12 +60,12 @@ Each cut defines what visual is shown and when:
 
 ### Step 3: Configure Subtitles
 
-Subtitles are mandatory for all explainer content:
+Subtitles are NOT burned into the final render by default — YouTube generates automatic captions, so embedded subtitles are unnecessary. Keep `enabled: false` unless the user explicitly requests burned-in subtitles. If enabled, configure per the playbook; otherwise emit subtitle assets as a sidecar file only (do not mux/burn).
 
 ```json
 {
   "subtitles": {
-    "enabled": true,
+    "enabled": false,
     "style": "word-by-word",
     "font": "Inter",
     "font_size": 48,
@@ -77,9 +77,9 @@ Subtitles are mandatory for all explainer content:
 }
 ```
 
-**Subtitle timing**: Derive from narration audio timestamps. Each word should highlight as it's spoken (word-by-word style) or display in phrase chunks (phrase style).
+**Subtitle timing** (when enabled): derive from narration audio timestamps. Each word should highlight as it's spoken (word-by-word style) or display in phrase chunks (phrase style).
 
-Use the playbook's typography for font choices.
+Use the playbook's typography for font choices. See `docs/architecture/anti-slop-style-guide.md` rule R12 (no burned-in subtitles by default) and `skills/pipelines/animated-explainer/anti-slop-visual-director.md`.
 
 ### Step 4: Configure Audio Layers
 
@@ -140,8 +140,8 @@ Adjust cut timing if any violates these rules.
 - [ ] Music ducking is configured
 
 **Subtitles:**
-- [ ] Subtitles enabled
-- [ ] Subtitle style uses playbook-compatible fonts and colors
+- [ ] Subtitles disabled by default (`enabled: false`) — not burned into final render
+- [ ] If enabled, subtitle style uses playbook-compatible fonts and colors
 
 ### Step 7: Self-Evaluate
 

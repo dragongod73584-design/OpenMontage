@@ -209,12 +209,15 @@ Call the `audio_mixer` tool to:
 5. Output the final mixed audio track
 The video_compose tool will mux this with the video.
 
-### Step 5b: Generate Subtitles (Mandatory)
+### Step 5b: Subtitles (not burned by default)
 
-Subtitles are mandatory for all explainer content. Generate them from the narration audio — do NOT skip this step.
+Subtitles are NOT burned into the final render by default — YouTube generates automatic captions, so embedded subtitles are unnecessary (`docs/architecture/anti-slop-style-guide.md` rule R12; `skills/pipelines/animated-explainer/anti-slop-visual-director.md` rule R12).
 
-**Remotion path (DEFAULT — when using Remotion render):**
+Set `edit_decisions.subtitles.enabled = false` and pass `options.subtitle_burn = false` to `video_compose`. Subtitle assets may still be produced as a sidecar file for accessibility but are not muxed/burned into the deliverable.
 
+Burn subtitles only when the user explicitly requests it:
+
+**Remotion path (word-level captions via CaptionOverlay):**
 1. **Transcribe** the full narration using the `transcriber` tool (whisperx):
    ```python
    from tools.analysis.transcriber import Transcriber
@@ -251,13 +254,9 @@ Subtitles are mandatory for all explainer content. Generate them from the narrat
    }
    ```
 
-   Remotion's CaptionOverlay renders these as word-by-word highlighted captions with the theme's
-   `captionHighlightColor` and `captionBackgroundColor`. This is superior to FFmpeg SRT burn because
-   it produces animated word-level highlighting synchronized to narration.
+   Remotion's CaptionOverlay renders these as word-by-word highlighted captions with the theme's `captionHighlightColor` and `captionBackgroundColor`.
 
-**FFmpeg fallback (ONLY when Remotion is unavailable):**
-
-If Remotion is not available, fall back to SRT generation + FFmpeg burn:
+**FFmpeg fallback (ONLY when Remotion is unavailable and user explicitly requests burn):**
    ```python
    from tools.subtitle.subtitle_gen import SubtitleGen
    SubtitleGen().execute({
@@ -270,7 +269,7 @@ If Remotion is not available, fall back to SRT generation + FFmpeg burn:
    # Then burn with video_compose operation='burn_subtitles'
    ```
 
-**The final deliverable MUST have subtitles** — either via Remotion captions or FFmpeg burn.
+**The final deliverable does NOT require subtitles** unless explicitly requested — do not add them silently.
 
 ### Step 5c: Pre-Render Validation (Mandatory)
 
