@@ -19,7 +19,8 @@ VISUAL_MODES: tuple[str, ...] = (
     "abstract_2d",
     "kinetic_type",
     "comparison",
-    "archival",
+    "archival_video",
+    "archival_photo",
 )
 
 MAX_SCENE_SECONDS = 8.0
@@ -30,7 +31,8 @@ MODE_LABELS_RU: dict[str, str] = {
     "abstract_2d": "абстрактная 2D-сцена/метафора",
     "kinetic_type": "кинетическая типографика",
     "comparison": "сравнительная раскладка (было/стало)",
-    "archival": "нейтральная архивная атмосферная съёмка",
+    "archival_video": "ARCHIVAL — видео (рейтинг/ходьба)",
+    "archival_photo": "ARCHIVAL — фото (кенбернс)",
 }
 
 # Маппинг канонических типов сцен OpenMontage на визуальные типы ниши.
@@ -40,7 +42,7 @@ _SCENE_TYPE_FALLBACK: dict[str, str] = {
     "animation": "abstract_2d",
     "generated": "abstract_2d",
     "character_scene": "abstract_2d",
-    "broll": "archival",
+    "broll": "archival_video",
     "talking_head": "archival",
     "screen_recording": "diagram",
     "transition": "",  # не учитывается
