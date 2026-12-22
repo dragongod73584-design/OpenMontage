@@ -12,6 +12,9 @@ Bootstrap для `PATH` жил в `/root/.bashrc` (тоже overlay) и подк
 `source /mnt/workspace/.bash_profile_custom` в актуальном `/root/.bashrc`
 не было (пустой `grep`), а сам `~/.bashrc` исчезает при пересоздании.
 То есть автоподключение не работало и после пересоздания не могло работать.
+После настройки блок с этой строкой присутствует в `/root/.bashrc` и
+`/root/.profile`; он восстанавливается скриптом prestart-хука при каждом
+контейнерном старте (см. раздел «Что исправлено»).
 
 Дополнительная причина: `kilo` — это Node-скрипт (`#!/usr/bin/env node`).
 В `/usr/bin/node` нет; node есть только в `/root/.nvm` (эфемерный) и в
@@ -51,9 +54,12 @@ Bootstrap для `PATH` жил в `/root/.bashrc` (тоже overlay) и подк
    `node` не найден (нет `/root/.nvm`) — добавляет `/etc/dsw/runtime/export_bin`.
 3. `/etc/dsw/bin/prestart/99_kilo_cli_persist.sh` — prestart-хук.
    `entrypoint-main` при каждом старте контейнера выполняет все скрипты
-   `/etc/dsw/bin/prestart/*_*`. Хук восстанавливает bootstrap, дописывает
-   идемпотентный блок в `/root/.bashrc` и `/root/.profile`, создаёт
-   `/etc/profile.d/kilo-persist.sh` (login-шеллы) и симлинки
+   `/etc/dsw/bin/prestart/*_*`. Хук восстанавливает bootstrap,
+   `/mnt/workspace/.bash_profile_custom` (shim, который источает
+   `/mnt/workspace/kilo-persistence.sh`), дописывает в `/root/.bashrc` и
+   `/root/.profile` блок с строкой `source /mnt/workspace/.bash_profile_custom`,
+   создаёт `/etc/profile.d/kilo-persist.sh` (login-шеллы, источует
+   `/mnt/workspace/.bash_profile_custom`) и симлинки
    `/etc/dsw/runtime/export_bin/{kilo,kilocode}` (шеллы, которые не читают rc).
    Благодаря этому новые терминалы получают правильный `PATH` без ручного
    `source`.
@@ -64,8 +70,9 @@ Bootstrap для `PATH` жил в `/root/.bashrc` (тоже overlay) и подк
    * `scripts/kilo-prestart-hook.sh` — канонический prestart-хук;
    * `scripts/test-kilo-persistence.sh` — тест.
 
-`/mnt/workspace/.bash_profile_custom` оставлен для совместимости и теперь
-только делегирует в канонический bootstrap.
+`/mnt/workspace/.bash_profile_custom` — точка входа для rc-файлов и
+`/etc/profile.d/kilo-persist.sh`: он источает канонический bootstrap
+`/mnt/workspace/kilo-persistence.sh`.
 
 ## Как проверено
 
@@ -106,7 +113,8 @@ $ bash -lc 'npm config get prefix' 2>/dev/null | grep /mnt/workspace
 
 ## Ручной fallback (если /etc/dsw и /root сброшены при пересоздании инстанса)
 
-Одна-две команды, выполняются в новом терминале:
+Одна-две команды, выполняются в новом терминале (работает, пока node ещё
+доступен, например из `/etc/dsw/runtime/export_bin` внутри того же pod):
 
 ```bash
 export PATH=/mnt/workspace/.npm-global/bin:/etc/dsw/runtime/export_bin:$PATH
@@ -115,6 +123,10 @@ kilo --version
 
 Первая строка добавляет и CLI, и node (DSW-сборку); вторая — проверка.
 Для `kilocode` используется тот же prefix.
+
+Ограничение: node сами по себе не живут в `/mnt/workspace` — после полного
+пересоздания инстанса (pod тоже удалён) node нужно будет переустановить
+вручную; сам CLI при этом остаётся в `/mnt/workspace/.npm-global`.
 
 Восстановление полных автопухов (необязательно, если нужно вернуть автоматический
 режим после потери `/etc/dsw`):
