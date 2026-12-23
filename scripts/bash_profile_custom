@@ -1,0 +1,39 @@
+# Kilo CLI entry point (sourced by rc files and /etc/profile.d).
+# Backward-compatible shim: source the canonical bootstrap.
+
+# Source the canonical bootstrap if present: it puts
+# /mnt/workspace/.npm-global/bin on PATH and sets NPM_CONFIG_PREFIX.
+if [ -f /mnt/workspace/kilo-persistence.sh ]; then
+  . /mnt/workspace/kilo-persistence.sh
+fi
+
+# Kilo CLI self-heal fallback: on every new terminal that sources this file,
+# quickly check whether the CLI is available; if not, install it into the
+# persistent prefix /mnt/workspace/.npm-global (idempotent, no owner
+# involvement). Re-source the bootstrap afterwards so the prefix bin
+# directory is on PATH.
+if ! command -v kilo >/dev/null 2>&1; then
+  if [ -f /mnt/workspace/kilo-persistence.sh ]; then
+    . /mnt/workspace/kilo-persistence.sh
+  fi
+  if ! command -v kilo >/dev/null 2>&1; then
+    PREFIX="/mnt/workspace/.npm-global"
+    if [ -x /etc/dsw/runtime/export_bin/npm ]; then
+      NPM="/etc/dsw/runtime/export_bin/npm"
+    elif command -v npm >/dev/null 2>&1; then
+      NPM="$(command -v npm)"
+    else
+      NPM=""
+    fi
+    if [ -n "$NPM" ]; then
+      "$NPM" install -g --prefix "$PREFIX" "@kilocode/cli" || true
+    fi
+    case ":$PATH:" in
+      *":$PREFIX/bin:"*) ;;
+      *) export PATH="$PREFIX/bin:$PATH" ;;
+    esac
+    if [ -f /mnt/workspace/kilo-persistence.sh ]; then
+      . /mnt/workspace/kilo-persistence.sh
+    fi
+  fi
+fi

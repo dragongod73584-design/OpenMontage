@@ -84,6 +84,29 @@ else
   bad "rc files do not source /mnt/workspace/.bash_profile_custom"
 fi
 
+# .bash_profile_custom must contain the self-heal fallback: a fast
+# `command -v kilo` check plus an automatic npm install into the
+# persistent prefix.
+prof_ok=1
+if [ -f /mnt/workspace/.bash_profile_custom ]; then
+  grep -q 'command -v kilo' /mnt/workspace/.bash_profile_custom || prof_ok=0
+  grep -q 'install -g --prefix' /mnt/workspace/.bash_profile_custom || prof_ok=0
+else
+  prof_ok=0
+fi
+if [ "$prof_ok" -eq 1 ]; then
+  ok ".bash_profile_custom contains kilo check + npm install self-heal"
+else
+  bad ".bash_profile_custom missing self-heal fallback"
+fi
+
+# The official Custom Startup Script content must exist and be valid sh.
+if sh -n "$REPO_DIR/scripts/kilo-custom-startup.sh" 2>/dev/null; then
+  ok "scripts/kilo-custom-startup.sh syntax OK"
+else
+  bad "scripts/kilo-custom-startup.sh syntax error"
+fi
+
 # 2. New interactive non-login terminal (sources ~/.bashrc automatically).
 out="$(bash -ic 'command -v kilo >/dev/null && kilo --version' 2>/dev/null)"
 if printf '%s' "$out" | grep -q "$EXPECTED_VERSION"; then
